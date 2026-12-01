@@ -86,11 +86,12 @@ function sourceName(text) {
     live_inferred:archived?"Inferred from an archived stop prediction":"Inferred from a live stop prediction", same_location:"Same location",
     timetable:"Timetable", schedule:"Timetable", live:archived?"Archived vehicle feed":"Live service update", same_stop:"Same stop",
     replay:"Archived GPS", gps_replay:"Archived GPS", ordered_stops:"Stop sequence",
-    gtfs_shape:"Published route shape", gps:"GPS", osm:"OpenStreetMap footpaths"};
+    gtfs_shape:"Published route shape", gps:"GPS", gps_passage_history:"Past GPS sightings at this stop", osm:"OpenStreetMap footpaths"};
   return [...new Set(String(text || "").split(",").map(s => s.trim()).filter(Boolean)
     .map(s => labels[s] || s.replaceAll("_"," ")))].join(" · ");
 }
 function boardingBasis(source) {
+  if (source==="gps_passage_history") return "Typical wait from previous GPS sightings";
   if (source==="upstream_gps") return "Estimated from this bus’s GPS";
   if (source==="live") return "Operator stop prediction";
   if (source==="live_inferred") return "Estimated from an operator update";
@@ -98,6 +99,11 @@ function boardingBasis(source) {
   if (source==="gps_live_segment" || source==="gps_historical_recent") return "Estimated from recent bus travel times";
   if (source==="gps_historical" || source==="gps_replay" || source==="replay") return "Estimated from past bus travel times";
   return sourceName(source);
+}
+function busLines(leg, compact=false) {
+  const names=[...new Set((leg.boarding_routes || []).map(item=>item.route).filter(Boolean))];
+  if (compact && names.length>2) return names[0]+" +"+(names.length-1)+" more";
+  return names.length?names.join(" or "):String(leg.route || leg.route_id || "Bus");
 }
 function boardingObservation(position) {
   return position ? "Bus GPS recorded upstream at "+exactTime(position.observed_at)+
@@ -535,7 +541,7 @@ function routeLegend(journey) {
     item.append(element("i",style),label);
     box.append(item);
   }
-  if (buses.length) buses.forEach((leg,i)=>key(leg.route || "Bus",i%2?"key-bus second":"key-bus"));
+  if (buses.length) buses.forEach((leg,i)=>key(busLines(leg,true),i%2?"key-bus second":"key-bus"));
   else if (!journey) key("Bus","key-bus");
   if (!journey || journey.legs?.some(leg=>leg.mode==="walk" && leg.seconds>0)) key("Walk","key-walk");
   if (buses.some(leg=>leg.geometry_source==="ordered_stops")) key("Approximate path","key-approx");
@@ -571,7 +577,7 @@ function selectedSummary(journey) {
   if (board) {
     boardLine.append(icon("bus"),element("span",null,conditional?
       board.route+" departure forecast "+exactTime(journey.boardingAlert.predicted_departure):
-      "Board "+(board.route || "bus")+" at "+clock(board.departure)));
+      "Board "+busLines(board,true)+(board.boarding_estimate?" around ":" at ")+clock(board.departure)));
   } else if (onFoot) {
     boardLine.append(icon("walk"),element("span",null,"Assumed pace "+journey.legs[0].assumed_pace_m_s+" m/s"));
   }
@@ -607,7 +613,7 @@ function showRoute(journey, nearbyStop=null) {
     L.polyline(coords,{pane:"atlasRoutes",weight:walking?7:8,color:"#fff",opacity:.94,interactive:false}).addTo(routeLayer);
     const line=L.polyline(coords,{pane:"atlasRoutes",color,weight:walking?4:5.5,dashArray:walking?"2 7":approximate?"9 6":undefined,
       opacity:1,lineCap:"round",lineJoin:"round"}).addTo(routeLayer);
-    line.bindTooltip(element("span",null,walking?"Walk to "+leg.to.name:"Bus "+leg.route+" to "+leg.to.name+(approximate?" · Approximate path":"")));
+    line.bindTooltip(element("span",null,walking?"Walk to "+leg.to.name:"Bus "+leg.route+" to "+leg.to.name+(leg.boarding_routes?.length>1?" · Example bus path":"")+(approximate?" · Approximate path":"")));
     bounds.extend(line.getBounds());
     if (!walking) {
       for (const stop of [leg.from,leg.to]) {
@@ -616,7 +622,7 @@ function showRoute(journey, nearbyStop=null) {
           .addTo(routeLayer).bindTooltip(element("span",null,stop.name));
       }
       if (++transferCount>1 && leg.from?.lat!=null) {
-        const label=element("span",null,"Change to "+leg.route);
+        const label=element("span",null,"Change to "+busLines(leg));
         L.circleMarker([leg.from.lat,leg.from.lon],{pane:"atlasRoutes",radius:6.5,weight:3,color:"#fff",fillColor:color,fillOpacity:1})
           .addTo(routeLayer).bindTooltip(label,{className:"transfer-label",permanent:true,direction:"right",offset:[9,5]});
       }
@@ -640,7 +646,7 @@ function showRoute(journey, nearbyStop=null) {
 }
 function routeChip(leg,i) {
   const chip=element("span","route-chip"+(i%2?" alt":""));
-  chip.append(icon("bus"),String(leg.route || leg.route_id || "Bus"));
+  chip.append(icon("bus"),busLines(leg,true));
   return chip;
 }
 function sameBoardingJourney(journey, other) {
@@ -693,7 +699,7 @@ function choices() {
     const bottom=element("div","choice-bottom"), chain=element("span","route-chain");
     const buses=(journey.legs || []).filter(l=>l.mode==="bus");
     if (buses.length) choice.setAttribute("aria-label","Journey "+(index+1)+", arrival "+arrivalText(journey.departure,journey.arrival)+
-      ", "+duration(journey.duration_seconds)+", board "+buses[0].route+" at "+timeText(buses[0].departure)+
+      ", "+duration(journey.duration_seconds)+", board "+busLines(buses[0])+(buses[0].boarding_estimate?" around ":" at ")+timeText(buses[0].departure)+
       ", total wait "+waitDuration(journey.wait_seconds)+", "+duration(journey.walk_seconds)+" on foot");
     buses.forEach((leg,i) => chain.append(routeChip(leg,i)));
     if (!chain.children.length) chain.append(icon("walk"),"Walk");
@@ -704,6 +710,12 @@ function choices() {
     }
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
+    if (buses.length && ui.data?.limits?.max_walk_m > 1100) {
+      const approach = "Longer walk · " + duration(journey.access_walk_seconds) + " to the bus · " +
+        duration(journey.egress_walk_seconds) + " after getting off";
+      choice.append(element("div","choice-tradeoff",approach));
+      choice.setAttribute("aria-label",choice.getAttribute("aria-label")+", "+approach);
+    }
     let tradeoff="";
     if (index===policy?.less_walking_index) {
       tradeoff="Less walking";
@@ -716,8 +728,8 @@ function choices() {
       choice.setAttribute("aria-label",choice.getAttribute("aria-label")+", "+tradeoff);
     }
     if (buses.length) {
-      const basis=[boardingBasis(buses[0].calls?.[0]?.source),departureStatus(buses[0].origin_departure)].filter(Boolean).join(" · ");
-      choice.append(element("div","choice-boarding","Board "+timeText(buses[0].departure)+
+      const basis=[boardingBasis(buses[0].boarding_estimate?.source || buses[0].calls?.[0]?.source),departureStatus(buses[0].origin_departure)].filter(Boolean).join(" · ");
+      choice.append(element("div","choice-boarding",(buses[0].boarding_estimate?"Typical boarding ":"Board ")+timeText(buses[0].departure)+
         " · "+waitDuration(journey.wait_seconds)+" total wait · "+duration(journey.walk_seconds)+" on foot"));
       if (basis) {
         choice.append(element("div","choice-boarding",basis));
@@ -749,7 +761,7 @@ function nearbyAlightingChoice() {
   const steps=element("ol","platform-services");
   for (const leg of journey.legs) {
     if (leg.mode==="bus") {
-      steps.append(element("li",null,"Take "+(leg.route || leg.route_id)+" from "+leg.from.name+" at "+
+      steps.append(element("li",null,"Take "+busLines(leg)+" from "+leg.from.name+(leg.boarding_estimate?" around ":" at ")+
         arrivalText(journey.departure,leg.departure)+" to "+leg.to.name+"."));
     } else if (leg.mode==="walk" && leg.seconds>0) {
       steps.append(element("li",null,"Walk "+duration(leg.seconds)+" to "+leg.to.name+"."));
@@ -966,6 +978,14 @@ function details(journey) {
     stats.append(item);
   });
   panel.append(stats);
+  const evidence=journey.reliability;
+  if (evidence?.source==="gps_passage_history") {
+    let description="On "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days, GPS saw a bus at each place you would board.";
+    if (evidence.cautious_arrival) description+=" Using the estimated walks and rides, about four in five of those trips would finish by "+arrivalText(journey.departure,evidence.cautious_arrival)+".";
+    panel.append(element("p","leg-source",description));
+  } else if (evidence?.source==="timetable_fallback") {
+    panel.append(element("p","leg-source","Too few comparable days had GPS sightings for this journey. Boarding times come from the timetable."));
+  }
   const stages=element("dl","walk-stages");
   function walkStage(label,seconds,zero) {
     if (!Number.isFinite(seconds)) return;
@@ -983,12 +1003,28 @@ function details(journey) {
     const row=element("li"), marker=element("span","leg-icon "+leg.mode), body=element("div");
     marker.append(icon(leg.mode==="wait"?"clock":leg.mode));
     const header=element("div","leg-title"), start=leg.from?.name || "", end=leg.to?.name || "";
-    const title=leg.mode==="bus"?"Bus "+(leg.route || leg.route_id || ""):leg.mode==="wait"?"Wait at "+start:"Walk to "+end;
+    const title=leg.mode==="bus"?(leg.boarding_routes?.length>3?"Take the first available bus to "+end:
+      (leg.boarding_routes?.length>1?"Take the first of ":"Bus ")+busLines(leg)):leg.mode==="wait"?"Wait at "+start:"Walk to "+end;
     const times=journey.boardingAlert?clock(leg.departure)+"–"+clock(leg.arrival):timeRange(leg.departure,leg.arrival);
     header.append(element("span",null,title),element("time",null,times));
     body.append(header);
     const description=leg.mode==="bus"?start+" → "+end:leg.mode==="walk"?"From "+start:"";
     if (description) body.append(element("p","leg-destination",description));
+    if (leg.boarding_estimate) {
+      body.append(element("p","leg-source","The boarding estimate uses past buses seen at this stop."));
+      if (leg.boarding_routes?.length>1) {
+        body.append(element("p","leg-source","These lines serve both stops. The map shows the path for "+leg.route+"."));
+        const lines=element("details","service-list");
+        lines.append(element("summary",null,"Which buses can I take?"));
+        const list=element("ul","platform-services");
+        for (const member of leg.boarding_routes) {
+          const ride=Number.isFinite(member.ride_seconds)?" · about "+duration(member.ride_seconds)+" on board":"";
+          list.append(element("li",null,member.route+ride));
+        }
+        lines.append(list);
+        body.append(lines);
+      }
+    }
     const meta=[leg.mode==="wait"?waitDuration(leg.seconds):duration(leg.seconds)];
     if (leg.distance_m>0) meta.push(leg.distance_m<1000?Math.round(leg.distance_m)+" m":(leg.distance_m/1000).toFixed(1)+" km");
     if (leg.source) meta.push(sourceName(leg.source));
@@ -1006,8 +1042,8 @@ function details(journey) {
       const accessNote=pedestrianAccessNote(leg);
       if (accessNote) body.append(element("p","leg-source",accessNote));
     }
-    if (leg===firstBus && leg.from?.id && leg.route_id) body.append(platformArrival(leg));
-    if (leg===firstBus && !conditional && journey.access_walk_seconds>0) {
+    if (leg===firstBus && leg.from?.id && leg.route_id && !leg.boarding_estimate) body.append(platformArrival(leg));
+    if (leg===firstBus && !conditional && !leg.boarding_estimate && journey.access_walk_seconds>0) {
       const margin=Math.round((Date.parse(leg.departure)-Date.parse(journey.departure))/1000)-journey.access_walk_seconds;
       if (margin>=0 && margin<=60) {
         body.append(element("p","boarding-assumption",margin===0
@@ -1015,7 +1051,7 @@ function details(journey) {
           :"Tight connection: the bus is due "+segmentTime(margin)+" after your estimated walk to this stop."));
       }
     }
-    if (leg.same_platform_services?.length) {
+    if (leg.same_platform_services?.length && !leg.boarding_estimate) {
       const sameStops=element("details","service-list");
       const chosen={route:leg.route, departure_at:leg.departure, alight_at:leg.arrival,
         departure_source:leg.calls?.[0]?.source, boarding_position:leg.boarding_position};
@@ -1026,9 +1062,9 @@ function details(journey) {
         serviceRows(departures,journey.departure));
       body.append(sameStops);
     }
-    const schedule=leg.mode==="bus" ? stopSchedule(leg,clock) : null;
+    const schedule=leg.mode==="bus" && !leg.boarding_estimate ? stopSchedule(leg,clock) : null;
     if (schedule) body.append(schedule);
-    else if (leg.stop_count) body.append(element("p","leg-source",leg.stop_count+" stops"));
+    else if (leg.stop_count && !(leg.boarding_routes?.length>1)) body.append(element("p","leg-source",leg.stop_count+" stops"));
     row.append(marker,body);
     list.append(row);
   });

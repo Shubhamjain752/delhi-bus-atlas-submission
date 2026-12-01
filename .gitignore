@@ -14,6 +14,7 @@ __pycache__/
 *.log
 /data/*
 !/data/walk.npz
+!/data/boarding-history.npz
 !/data/walk-meta.json
 !/data/walk-crossings.json
 !/data/walk-estimates.json

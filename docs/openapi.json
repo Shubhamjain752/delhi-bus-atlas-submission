@@ -196,6 +196,26 @@
             }
           },
           {
+            "name": "max_walk_m",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1600,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum mapped walking distance at each end in metres. Setting it disables the automatic longer-walk retry.",
+              "title": "Max Walk M"
+            },
+            "description": "Maximum mapped walking distance at each end in metres. Setting it disables the automatic longer-walk retry."
+          },
+          {
             "name": "compare_hour",
             "in": "query",
             "required": false,
@@ -643,6 +663,63 @@
         ],
         "title": "BoardingAlert"
       },
+      "BoardingLine": {
+        "properties": {
+          "route_id": {
+            "type": "string",
+            "title": "Route Id"
+          },
+          "route": {
+            "type": "string",
+            "title": "Route"
+          },
+          "ride_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ride Seconds"
+          },
+          "stop_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Count"
+          },
+          "stop_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Ids",
+            "description": "Ordered calls for this member of the line group."
+          }
+        },
+        "type": "object",
+        "required": [
+          "route_id",
+          "route"
+        ],
+        "title": "BoardingLine"
+      },
       "BoardingPosition": {
         "properties": {
           "observed_stop_id": {
@@ -735,6 +812,31 @@
           "trip_id": {
             "type": "string",
             "title": "Trip Id"
+          },
+          "boarding_routes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BoardingLine"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boarding Routes",
+            "description": "Lines eligible for first-available boarding at the indicated platform and exit."
+          },
+          "boarding_estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HistoricalBoarding"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "boarding_position": {
             "anyOf": [
@@ -913,6 +1015,16 @@
           "transfers": {
             "type": "integer",
             "title": "Transfers"
+          },
+          "reliability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JourneyEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "walk_seconds": {
             "type": "integer",
@@ -1157,6 +1269,49 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "HistoricalBoarding": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "gps_passage_history",
+            "title": "Source"
+          },
+          "sample_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sample Days",
+            "description": "Historical days with sufficiently observed boarding opportunities for the whole itinerary."
+          },
+          "eligible_days": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Eligible Days"
+          },
+          "scheduled_reference_departure": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Scheduled Reference Departure",
+            "description": "Timetable reference for the representative service. Boarding uses the historical estimate."
+          },
+          "ride_time_basis": {
+            "type": "string",
+            "enum": [
+              "representative_line_same_stops",
+              "specific_line_in_historical_scenario"
+            ],
+            "title": "Ride Time Basis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "sample_days",
+          "eligible_days",
+          "scheduled_reference_departure",
+          "ride_time_basis"
+        ],
+        "title": "HistoricalBoarding"
+      },
       "Itinerary": {
         "properties": {
           "departure": {
@@ -1179,6 +1334,16 @@
           "transfers": {
             "type": "integer",
             "title": "Transfers"
+          },
+          "reliability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JourneyEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "walk_seconds": {
             "type": "integer",
@@ -1247,6 +1412,72 @@
           "legs"
         ],
         "title": "Itinerary"
+      },
+      "JourneyEvidence": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "gps_passage_history",
+              "timetable_fallback"
+            ],
+            "title": "Source"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "insufficient_history"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "witnessed_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Witnessed Days"
+          },
+          "eligible_days": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Eligible Days"
+          },
+          "typical_arrival": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typical Arrival"
+          },
+          "cautious_arrival": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cautious Arrival",
+            "description": "80th percentile of traced historical scenarios, when at least 80% of comparable days qualify. Walks and rides remain estimated."
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "witnessed_days",
+          "eligible_days"
+        ],
+        "title": "JourneyEvidence"
       },
       "JourneyResult": {
         "properties": {

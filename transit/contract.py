@@ -139,12 +139,39 @@ class PlatformService(BaseModel):
     boarding_position: BoardingPosition | None = None
 
 
+class BoardingLine(BaseModel):
+    route_id: str
+    route: str
+    ride_seconds: int | None = Field(default=None, ge=0)
+    stop_count: int | None = Field(default=None, ge=1)
+    stop_ids: list[str] | None = Field(default=None, description="Ordered calls for this member of the line group.")
+
+
+class HistoricalBoarding(BaseModel):
+    source: Literal["gps_passage_history"]
+    sample_days: int = Field(ge=0, description="Historical days with sufficiently observed boarding opportunities for the whole itinerary.")
+    eligible_days: int = Field(ge=1)
+    scheduled_reference_departure: AwareDatetime = Field(description="Timetable reference for the representative service. Boarding uses the historical estimate.")
+    ride_time_basis: Literal["representative_line_same_stops", "specific_line_in_historical_scenario"]
+
+
+class JourneyEvidence(BaseModel):
+    source: Literal["gps_passage_history", "timetable_fallback"]
+    status: Literal["insufficient_history"] | None = None
+    witnessed_days: int = Field(ge=0)
+    eligible_days: int = Field(ge=1)
+    typical_arrival: AwareDatetime | None = None
+    cautious_arrival: AwareDatetime | None = Field(default=None, description="80th percentile of traced historical scenarios, when at least 80% of comparable days qualify. Walks and rides remain estimated.")
+
+
 class Bus(Leg):
     mode: Literal["bus"]
     route_id: str
     route: str = Field(description="Route label shown to the rider.")
     agency: str
     trip_id: str
+    boarding_routes: list[BoardingLine] | None = Field(default=None, description="Lines eligible for first-available boarding at the indicated platform and exit.")
+    boarding_estimate: HistoricalBoarding | None = None
     boarding_position: BoardingPosition | None = Field(default=None, description="Upstream position used to predict boarding time for this trip.")
     origin_departure: OriginDeparture | None = Field(default=None, description="Dated GPS evidence at the first public stop. A downstream sighting alone cannot confirm the departure there. Absence of a matched report leaves the start unconfirmed.")
     live_run_id: str | None = Field(default=None, description="Opaque vehicle-run identifier when multiple corroborated vehicles share this scheduled trip.")
@@ -162,6 +189,7 @@ class Itinerary(BaseModel):
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
     transfers: int
+    reliability: JourneyEvidence | None = None
     walk_seconds: int
     access_walk_seconds: int = Field(description="Origin to first boarding platform. Zero when already there.")
     transfer_walk_seconds: int

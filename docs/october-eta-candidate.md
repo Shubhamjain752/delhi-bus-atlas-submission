@@ -48,3 +48,13 @@ python tools/check_eta_candidate_routes.py "$etaScratch/candidate-results/novemb
 ```
 
 Use a fresh output directory for a new evaluation. The output includes a summary of accuracy on the seven held-out dates and separate weekday and weekend profiles for each fit. The final command asks the router to plan four trips with each model, using identical timetables and walking routes. These are retrospective estimates. The registered field study preserves the original predictions made before the trips.
+
+### Rebuild the historical boarding estimates
+
+The planner also records the minutes when GPS saw a bus on a particular line at a particular platform. The file contains no vehicle IDs. It uses the timetable checksum to select the matching platform and route definitions. Rebuild it from the same verified October labels used above.
+
+```powershell
+python tools/fit_boarding_history.py --labels "$etaScratch/labels" --gtfs delhi_buses_static_gtfs_v1.zip --output data/boarding-history.npz
+```
+
+For searches on 25–31 October, only observations received before 25 October can supply this history. From 1 November the full October record is available. On dates before the first cutoff, the planner keeps the existing boarding calculation.

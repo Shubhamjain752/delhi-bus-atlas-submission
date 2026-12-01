@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from test_router import feed
 from transit.router import IST, Router, _Query
@@ -76,6 +77,55 @@ class StopNamesTest(unittest.TestCase):
         far = plan_with_stop_names(self.router, "A", "F", self.at)
         self.assertFalse(far["journeys"])
         self.assertIsNone(nearby_alighting_option(self.router, far, self.at))
+
+    def test_rounded_platform_coordinates_work_at_both_ends(self):
+        # Coordinates entered through the public map have five decimal places.
+        # This feed fixture has no pedestrian network, like a disconnected stop.
+        self.router.stops["A"].update(lat=28.6000043, lon=77.2000032)
+        self.router.stops["C"].update(lat=28.60000043, lon=77.24000032)
+        result = plan_with_stop_names(self.router, "28.60000,77.20000", "28.600000,77.240000",
+                                      self.at, max_walk_m=0)
+        pinned = plan_with_stop_names(self.router, "A", "C", self.at)
+        self.assertTrue(result["journeys"])
+        self.assertEqual(result["journeys"][0]["arrival"], pinned["journeys"][0]["arrival"])
+        self.assertEqual(result["journeys"][0]["access_walk_seconds"], 0)
+        self.assertEqual(result["journeys"][0]["egress_walk_seconds"], 0)
+        self.assertIsNone(result["origin"]["id"])
+        self.assertIsNone(result["destination"]["id"])
+        # A close but independently placed pin still needs a walking path.
+        self.assertFalse(plan_with_stop_names(self.router, "28.600003,77.200002", "C", self.at)["journeys"])
+
+    def test_a_pin_cannot_choose_between_colocated_platforms(self):
+        self.router.stops["Q"].update(lat=28.6, lon=77.24)
+        self.assertFalse(plan_with_stop_names(self.router, "A", "28.6,77.24", self.at)["journeys"])
+        self.assertTrue(plan_with_stop_names(self.router, "A", "C", self.at)["journeys"])
+
+    def test_longer_approach_uses_a_mapped_walk_and_respects_the_explicit_limit(self):
+        origin = (28.6, 77.186)
+        class MappedApproach:
+            def route(self, start, end, *, max_distance_m=None):
+                if start == origin and end == (28.6, 77.2) and max_distance_m >= 1400:
+                    return {"seconds":1120, "distance_m":1400, "geometry":[list(start), list(end)], "source":"walking_graph"}
+
+        self.router.walking = MappedApproach()
+        depart = self.at.replace(minute=30)
+        explicit = plan_with_stop_names(self.router, origin, "B", depart, preference="balanced", max_walk_m=1100)
+        self.assertFalse(explicit["journeys"])
+        recovered = plan_with_stop_names(self.router, origin, "B", depart, preference="balanced")
+        self.assertEqual(recovered["journeys"][0]["access_walk_seconds"], 1120)
+        self.assertEqual(recovered["limits"]["max_walk_m"], 1600)
+        self.assertIn("longer walk", recovered["warnings"][0])
+        for field in ("boarding_alerts", "earlier_boarding_options", "direct_from_nearby_platforms"):
+            self.assertEqual(recovered[field], explicit[field])
+        self.assertFalse(plan_with_stop_names(self.router, origin, "B", depart, preference="earliest")["journeys"])
+        with patch.object(self.router, "journeys", wraps=self.router.journeys) as searches:
+            normal = plan_with_stop_names(self.router, "A", "B", depart, preference="balanced")
+        self.assertTrue(normal["journeys"])
+        self.assertEqual(searches.call_count, 1)
+        self.router.walking = None
+        blocked = plan_with_stop_names(self.router, origin, "B", depart, preference="balanced")
+        self.assertFalse(blocked["journeys"])
+        self.assertEqual(blocked["limits"]["max_walk_m"], 1100)
 
     def test_inaccessible_stops_do_not_use_up_transfer_search_places(self):
         query = _Query(self.router, self.at, {})

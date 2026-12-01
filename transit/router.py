@@ -17,6 +17,7 @@ from pathlib import Path
 from .schedule import cache_schedule, rows
 from .preferences import balanced_selection
 from .boarding import PlatformPath
+from .boarding_history import BoardingHistory, BoardingForecast
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -31,6 +32,8 @@ NEARBY_PLATFORM_COUNT = 2
 DEPARTURE_BOARD_SECONDS = 30 * 60
 POSITION_BOARD_STOPS = 8
 POSITION_BOARD_SECONDS = 20 * 60
+# The map rounds pins to five decimal places (under one metre in Delhi).
+PLATFORM_PIN_RADIUS_M = 1
 
 
 def normalized(text):
@@ -88,6 +91,7 @@ class Router:
     def __init__(self, gtfs_path, data_dir, walking, eta):
         self.gtfs_path = gtfs_path
         self.cache_path = cache_schedule(gtfs_path, data_dir)
+        self.boarding_history = BoardingHistory.load(data_dir, self.cache_path)
         self.walking, self.eta = walking, eta
         self.patterns, self.at = [], defaultdict(list)
         with closing(sqlite3.connect(self.cache_path)) as db:
@@ -291,9 +295,26 @@ class _Query:
             if offset == 1 and self.horizon < 86400 and day not in forecast_days:
                 continue
             self.days.append((86400*offset, day, self.r._active(day)))
+        history = getattr(router, "boarding_history", None)
+        self.boarding_forecast = (BoardingForecast(self, history)
+                                  if history and options.get("use_boarding_history", True) else None)
 
     def walk(self, a, b):
         ca, cb = coords(a), coords(b)
+        if (a["id"] is None) != (b["id"] is None) and approximate_m(ca, cb) <= PLATFORM_PIN_RADIUS_M:
+            pin, platform = (a, b) if a["id"] is None else (b, a)
+            if not pin.get("entrance_id"):
+                pin_coords, platform_coords = coords(pin), coords(platform)
+                if pin_coords == platform_coords or any(
+                    (round(platform["lat"], digits), round(platform["lon"], digits)) == pin_coords
+                    for digits in range(5, 16)
+                ):
+                    matches = self.r._nearby(pin_coords, PLATFORM_PIN_RADIUS_M)
+                    if len(matches) == 1 and matches[0][1] == platform["id"]:
+                        return {"seconds": 0, "distance_m": 0, "geometry": [list(platform_coords)], "source": "same_stop"}
+                    if pin_coords == platform_coords:
+                        # A pin shared by different platforms cannot identify a boarding side.
+                        return None
         if ca == cb:
             if a["id"] and b["id"] and a["id"] != b["id"]:
                 # Different boarding platforms with only a shared coordinate have no verified crossing.
@@ -306,7 +327,9 @@ class _Query:
 
     def endpoint(self, place, outgoing):
         # An explicit platform can always be used, even if it has no mapped footpath.
-        nearby = self.r._nearby(coords(place), self.max_walk)
+        # The map can round a platform pin even when the walking allowance is zero.
+        radius = self.max_walk if place["id"] is not None or place.get("entrance_id") else max(self.max_walk, PLATFORM_PIN_RADIUS_M)
+        nearby = self.r._nearby(coords(place), radius)
         if place["id"] in self.r.at:
             nearby = [(0,place["id"])] + [e for e in nearby if e[1] != place["id"]]
         result = {}
@@ -736,6 +759,14 @@ class _Query:
         unverified = self.remaining_direct_links(access, egress)
         ranked = sorted(self.itineraries.values(),key=lambda v:v[0])
         distinct = self.distinct_choices(ranked)
+        alert_choices = ranked
+        if self.boarding_forecast:
+            revised = self.boarding_forecast.rank(distinct)
+            if revised is not distinct:
+                # Compare just-due buses with the revised feasible arrivals
+                # shown to the passenger. Keep all original fallbacks otherwise.
+                alert_choices = revised
+            distinct = revised
         policy = None
         if self.preference == "balanced":
             # Route IDs can differ between operators using the same public line.
@@ -750,6 +781,16 @@ class _Query:
             choices = [(arr-self.start,walk,len(item[1])-1) for (arr,walk),item in distinct]
             indexes, policy = balanced_selection(choices,self.limit)
             selected = [distinct[i] for i in indexes]
+            if self.boarding_forecast:
+                revised = self.boarding_forecast.prefer_evidence(selected,distinct)
+                for label in ("less_walking_index","faster_index"):
+                    if label in policy:
+                        item = selected[policy.pop(label)][1]
+                        position = next((i for i,e in enumerate(revised) if e[1] is item),None)
+                        if position is not None:
+                            policy[label] = position
+                selected = revised
+                policy["primary_count"] = min(3,len(selected))
         else:
             selected = distinct[:self.limit]
             if self.limit > 1 and selected and all(len(item[1][1]) > 1 for item in selected):
@@ -764,7 +805,7 @@ class _Query:
             warnings.append("No catchable itinerary found within the search time, walking and transfer limits.")
         if any(re.search(r"SPL|SPECIAL",leg.get("route",""),re.I) for p in plans for leg in p["legs"]):
             warnings.append("Special service appears in these results. Confirm eligibility with the operator.")
-        alerts = self.boarding_alerts(access, destinations, ranked)
+        alerts = self.boarding_alerts(access, destinations, alert_choices)
         platform_options = self.nearby_platform_options(unverified) if not plans or plans[0]["transfers"] else []
         result = self.result(plans,warnings,alerts,platform_options)
         if policy is not None:
@@ -1000,7 +1041,9 @@ class _Query:
 
     def render_feasible(self, item):
         plan = self.render(item)
-        if plan["transfers"] == 0:
+        if self.boarding_forecast:
+            self.boarding_forecast.decorate(plan, item)
+        if plan["transfers"] == 0 and plan.get("reliability", {}).get("source") != "gps_passage_history":
             services = self.same_platform_services(item)
             if services:
                 bus = next(leg for leg in plan["legs"] if leg["mode"] == "bus")

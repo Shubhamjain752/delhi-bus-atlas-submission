@@ -93,7 +93,8 @@ class Planner:
         self.last_interest = time.monotonic()
         self.interest.set()
 
-    def query(self, origin, destination, dt, limit, transfers, replay=None, *, include_nearby=True, preference="earliest"):
+    def query(self, origin, destination, dt, limit, transfers, replay=None, *, include_nearby=True,
+              preference="earliest", max_walk_m=None):
         now = datetime.now(IST)
         if not replay and abs((dt - now).total_seconds()) < 3600:
             self.touch()
@@ -101,6 +102,8 @@ class Planner:
         issue = now if not replay and timedelta(0) <= dt-now <= timedelta(minutes=45) else dt
         overlay, recording = self.archived_feed(int(issue.timestamp())) if replay else (self.live, None)
         options = dict(limit=limit, max_transfers=transfers, asof=issue, eta=overlay, preference=preference)
+        if max_walk_m is not None:
+            options["max_walk_m"] = max_walk_m
         result = plan_with_stop_names(self.router, origin, destination, dt, **options)
         if include_nearby and not result["journeys"]:
             nearby = nearby_alighting_option(self.router, result, dt, **options)
@@ -160,6 +163,7 @@ def journeys(origin: str = Query(alias="from", min_length=1, max_length=160,
              limit: int = Query(3, ge=1, le=6),
              preference: Literal["earliest","balanced"] = Query("earliest", description="Choose earliest arrival or weigh extra walking against the time saved. The public map uses balanced."),
              max_transfers: int = Query(1, ge=0, le=1),
+             max_walk_m: int | None = Query(None, ge=0, le=1600, description="Maximum mapped walking distance at each end in metres. Setting it disables the automatic longer-walk retry."),
              compare_hour: int | None = Query(None, ge=0, le=23),
              replay: Literal["nov21"] | None = Query(None, description="Use feeds received by the requested November capture clock.")):
     """Plan from a stop ID, stop name or latitude,longitude. Optionally compare another hour on the same date."""
@@ -168,10 +172,12 @@ def journeys(origin: str = Query(alias="from", min_length=1, max_length=160,
         dt = ist_departure(depart)
         if replay and compare_hour is not None:
             raise ValueError("The November capture covers part of one hour. Omit compare_hour for this replay.")
-        result = planner.query(origin.strip(), destination.strip(), dt, limit, max_transfers, replay, preference=preference)
+        result = planner.query(origin.strip(), destination.strip(), dt, limit, max_transfers, replay,
+                               preference=preference, max_walk_m=max_walk_m)
         if compare_hour is not None:
             other = dt.replace(hour=compare_hour, minute=0, second=0, microsecond=0)
-            compare = planner.query(result["origin"], result["destination"], other, 1, max_transfers, include_nearby=False)
+            compare = planner.query(result["origin"], result["destination"], other, 1, max_transfers,
+                                    include_nearby=False, max_walk_m=max_walk_m)
             fastest = next(iter(compare["journeys"]), {})
             result["comparison"] = {"departure":other.isoformat(), "fastest_seconds":fastest.get("duration_seconds"),
                                     "arrival":fastest.get("arrival"), "warnings":compare.get("warnings", [])}

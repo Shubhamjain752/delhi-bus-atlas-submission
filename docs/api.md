@@ -25,7 +25,19 @@ The map displays the first three choices together and up to two under **More opt
 
 For each bus leg, `calls[0]` gives the predicted boarding time and its source. The `same_platform_services` list shows other direct lines serving both of the selected stops. An estimate labelled `upstream_gps` in a journey uses a recent reading from this particular bus. Its `boarding_position` supplies the observed upstream stop, when the vehicle reported it, and when Atlas received the reading. Matched provider stop predictions are labelled `live`.
 
-Each bus leg also includes `origin_departure` for its dated run. `scheduled_at` is the scheduled time at the first public stop. The leg’s `departure` is the estimated pickup at the passenger’s stop. `as_of` records the latest time at which the planner could have received evidence. The status applies to that run alone.
+### When the passenger can take whichever bus comes first
+
+Several bus lines may leave from the same platform and reach the passenger’s exit by different streets. Atlas can offer the first suitable bus when earlier GPS sightings give enough evidence. Each member of `boarding_routes` gives its route, stop IDs and estimated riding time. Atlas checks the service day, direction and stopping patterns. It excludes a line when a short-running version could turn back before the exit. The map shows the line taken in the historical scenario used for the displayed estimate.
+
+When `boarding_estimate.source` is `gps_passage_history`, the boarding time is an estimate from comparable days. At a change, Atlas carries forward the first ride, the connecting walk and the time allowed to change before looking for the next bus on that historical day. The journey's `reliability.witnessed_days` counts days with a suitable sighting for every boarding. `eligible_days` includes comparable days with gaps in GPS. Neither measures the probability that a bus ran.
+
+`typical_arrival` is the middle simulated arrival on the days with enough evidence. If at least four in five comparable days have evidence, `cautious_arrival` gives the 80th percentile of the simulated arrivals on those traced days. Walking times and ride durations remain estimates. When there is too little history, the timetable can still supply a choice. A recent update for a particular bus takes priority over this historical boarding model.
+
+With `preference=balanced`, a journey backed by GPS history can move ahead of a timetable-only first choice if it takes at most 10% longer, adds at most two minutes on foot and requires no extra change. If a balanced search finds no journey within the usual 1.1 km walking distance at either end, it can try up to 1.6 km at each end. The response and the passenger's route card show the longer walk. A search with an explicit walking ceiling keeps that ceiling.
+
+### GPS evidence for an individual departure
+
+For a specific scheduled run, `origin_departure` describes the first public stop. `scheduled_at` is the scheduled departure there. The leg’s `departure` is the estimated pickup at the passenger’s platform. `as_of` records the latest time at which the planner could have received evidence. The status applies to that run alone.
 
 | Status | What the GPS evidence supports |
 | --- | --- |
