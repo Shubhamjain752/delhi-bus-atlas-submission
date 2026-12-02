@@ -6,6 +6,8 @@ Delhi Bus Atlas plans trips on Delhi’s existing bus routes, including the time
 
 Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2026. [Proposal](submission/01-proposal.pdf) · [Illustrated technical note](submission/02-technical-note.pdf) · [Validation report](submission/05-validation.pdf)
 
+This branch includes the December improvements. Passengers can take the first suitable bus from a list of lines serving their exact stops. The planner shows how many comparable days support the wait estimate. The public site and video above show the competition submission. [See the GPS comparison with Raftaar and Promon’s published results](docs/passenger-replay.md) · [Run this version locally](#run)
+
 ## What a passenger sees
 
 For an 8:45 a.m. departure from Rohini Sector 22 to Azadpur on 15 October, Atlas offered these two choices among its results. Both used the timetable for the ride estimates.
@@ -27,11 +29,13 @@ flowchart TD
     walk --> search["Check direct buses and trips with one change"]
     timetable["Delhi timetable and service dates"] --> search
     history["Past GPS travel times and recent bus reports"] --> search
+    sightings["Past bus sightings at each boarding platform"] --> search
     search --> result["Compare the full walk, wait and ride on the map or through the API"]
 ```
 
-- **Getting to the bus.** An A* search follows OpenStreetMap streets, crossings and stairs to the correct side of the road. Atlas compares platforms within a 1.1 km mapped walk of each end. At a change, it adds the walk between platforms and a 90-second allowance before checking the onward departure. [Walking method](docs/walking.md)
+- **Getting to the bus.** An A* search follows OpenStreetMap streets, crossings and stairs to the correct side of the road. Atlas first checks platforms within a 1.1 km mapped walk of each end. When Recommended finds no bus, it can look up to 1.6 km and show the longer walk. An explicit walking limit takes priority. At a change it adds the walk between platforms and a 90-second allowance before checking the onward departure. [Walking method](docs/walking.md)
 - **Estimating the ride.** Bus GPS gives typical travel times between consecutive stops in each direction, by two-hour window and weekday or weekend. Recent observations can adjust the estimate. Sparse observations draw on the route’s history or the timetable. November journeys use all 31 days of October history. October replays use only history available at the time. [Model and test dates](docs/october-eta-candidate.md)
+- **Choosing what to board.** When several lines serve your boarding and exit stops, Atlas can show which ones to take and estimate the wait for the first to arrive. For a connection, it checks both boardings on the same historical day and allows time to change. Open a bus leg to see its eligible lines and how many days had GPS evidence. If a shorter walking search finds no journey, the recommended search can also show an option with a longer mapped walk. [Passenger directions and API fields](docs/api.md#when-the-passenger-can-take-whichever-bus-comes-first)
 - **Showing uncertainty.** A bus stays available when GPS has yet to confirm its scheduled start. Atlas marks a start as confirmed once it has tracked that run from its first passenger stop to its second. A historical search can recreate an estimate. Checking what happened requires GPS recorded at the time. [Departure example](docs/november-departure-audit.md)
 
 ## What we tested
@@ -90,7 +94,7 @@ To check the router, run `python -m unittest discover -s tests -p test_router.py
 
 ## What to improve
 
-The next field test is to ride peak and off-peak journeys and record the walks, waits and changes. Two engineering priorities are estimating waits when scheduled buses run irregularly and verifying walking connections at station entrances. [Bus departure study](docs/november-departure-audit.md) · [Walking audit](docs/gate-audit/README.md)
+Pickup time is still the largest error in the November replay. Atlas did worse on general city trips than on busy corridors. With live GPS, a bus reporting elsewhere on a line can also influence which service is recommended. The next change to test is whether a report about a different run should affect the passenger’s boarding choice. On the street, we still need timed walks and boardings to check the full journey. [Passenger replay](docs/passenger-replay.md) · [Bus departure study](docs/november-departure-audit.md) · [Walking audit](docs/gate-audit/README.md)
 
 ## Team and licence
 

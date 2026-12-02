@@ -1,0 +1,1448 @@
+{
+  "strict": {
+    "fresh": {
+      "submitted": {
+        "all": {
+          "searched": 756,
+          "offered": 489,
+          "complete": 55,
+          "status_counts": {
+            "no_bus_option": 267,
+            "complete": 55,
+            "same_bus_exit_unobserved": 193,
+            "first_bus_branch_uncertain": 40,
+            "no_witnessed_pickup_within_horizon": 163,
+            "first_bus_order_uncertain": 5,
+            "pickup_seen_without_approach": 25,
+            "readiness_overlaps_pickup_interval": 5,
+            "bus_returned_to_boarding_stop_before_exit": 3
+          },
+          "first_board": {
+            "scorable": 307,
+            "median_signed_minutes": -19.78,
+            "median_absolute_minutes": 20.11,
+            "within_five_minutes": 55,
+            "later_than_forecast_by_over_ten_minutes": 208
+          },
+          "transfer_after_traced_first_leg": {
+            "checked": 123,
+            "ready_after_predicted_departure": 92,
+            "ready_by_predicted_departure": 31
+          },
+          "mean_absolute_minutes": 52.09,
+          "median_absolute_minutes": 37.05,
+          "p90_absolute_minutes": 122.65,
+          "median_signed_minutes": -37.05,
+          "within_ten_minutes": 10,
+          "over_ten_minutes_later_than_forecast": 44,
+          "over_ten_minutes_earlier_than_forecast": 1,
+          "median_extra_wait_minutes": 35.48,
+          "median_extra_ride_minutes": 1.31,
+          "mean_extra_wait_minutes": 47.21,
+          "mean_extra_ride_minutes": 4.21
+        },
+        "first_bus_itineraries": 489,
+        "first_offers_with_multiple_routes": 0,
+        "first_offers_with_historical_wait": 0,
+        "by_band": {
+          "01:15": {
+            "searched": 126,
+            "offered": 31,
+            "complete": 5,
+            "status_counts": {
+              "no_bus_option": 95,
+              "complete": 5,
+              "no_witnessed_pickup_within_horizon": 21,
+              "same_bus_exit_unobserved": 4,
+              "first_bus_branch_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 11,
+              "median_signed_minutes": -33.97,
+              "median_absolute_minutes": 33.97,
+              "within_five_minutes": 1,
+              "later_than_forecast_by_over_ten_minutes": 9
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 4,
+              "ready_by_predicted_departure": 2,
+              "ready_after_predicted_departure": 2
+            },
+            "mean_absolute_minutes": 35.38,
+            "median_absolute_minutes": 26.19,
+            "p90_absolute_minutes": 61.02,
+            "median_signed_minutes": -26.19,
+            "within_ten_minutes": 0,
+            "over_ten_minutes_later_than_forecast": 5,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 28.76,
+            "median_extra_ride_minutes": 0.68,
+            "mean_extra_wait_minutes": 33.98,
+            "mean_extra_ride_minutes": 1.4
+          },
+          "07:45": {
+            "searched": 126,
+            "offered": 94,
+            "complete": 13,
+            "status_counts": {
+              "same_bus_exit_unobserved": 34,
+              "no_bus_option": 32,
+              "first_bus_branch_uncertain": 10,
+              "complete": 13,
+              "no_witnessed_pickup_within_horizon": 26,
+              "pickup_seen_without_approach": 8,
+              "readiness_overlaps_pickup_interval": 2,
+              "first_bus_order_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 58,
+              "median_signed_minutes": -15.5,
+              "median_absolute_minutes": 15.5,
+              "within_five_minutes": 12,
+              "later_than_forecast_by_over_ten_minutes": 34
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 29,
+              "ready_after_predicted_departure": 19,
+              "ready_by_predicted_departure": 10
+            },
+            "mean_absolute_minutes": 63.12,
+            "median_absolute_minutes": 58.27,
+            "p90_absolute_minutes": 137.27,
+            "median_signed_minutes": -58.27,
+            "within_ten_minutes": 3,
+            "over_ten_minutes_later_than_forecast": 9,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 54.67,
+            "median_extra_ride_minutes": -0.01,
+            "mean_extra_wait_minutes": 58.35,
+            "mean_extra_ride_minutes": 1.97
+          },
+          "09:45": {
+            "searched": 126,
+            "offered": 94,
+            "complete": 17,
+            "status_counts": {
+              "no_bus_option": 32,
+              "same_bus_exit_unobserved": 38,
+              "no_witnessed_pickup_within_horizon": 22,
+              "first_bus_branch_uncertain": 7,
+              "complete": 17,
+              "first_bus_order_uncertain": 2,
+              "pickup_seen_without_approach": 6,
+              "bus_returned_to_boarding_stop_before_exit": 1,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 65,
+              "median_signed_minutes": -15.72,
+              "median_absolute_minutes": 16.57,
+              "within_five_minutes": 17,
+              "later_than_forecast_by_over_ten_minutes": 38
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 25,
+              "ready_after_predicted_departure": 17,
+              "ready_by_predicted_departure": 8
+            },
+            "mean_absolute_minutes": 34.33,
+            "median_absolute_minutes": 28.32,
+            "p90_absolute_minutes": 80.47,
+            "median_signed_minutes": -28.32,
+            "within_ten_minutes": 5,
+            "over_ten_minutes_later_than_forecast": 12,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 21.88,
+            "median_extra_ride_minutes": 0.32,
+            "mean_extra_wait_minutes": 31.02,
+            "mean_extra_ride_minutes": 3.31
+          },
+          "13:15": {
+            "searched": 126,
+            "offered": 94,
+            "complete": 5,
+            "status_counts": {
+              "no_bus_option": 32,
+              "same_bus_exit_unobserved": 43,
+              "no_witnessed_pickup_within_horizon": 34,
+              "first_bus_branch_uncertain": 7,
+              "complete": 5,
+              "pickup_seen_without_approach": 4,
+              "bus_returned_to_boarding_stop_before_exit": 1
+            },
+            "first_board": {
+              "scorable": 59,
+              "median_signed_minutes": -24.87,
+              "median_absolute_minutes": 24.87,
+              "within_five_minutes": 9,
+              "later_than_forecast_by_over_ten_minutes": 42
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 16,
+              "ready_after_predicted_departure": 14,
+              "ready_by_predicted_departure": 2
+            },
+            "mean_absolute_minutes": 37.34,
+            "median_absolute_minutes": 18.74,
+            "p90_absolute_minutes": 87.0,
+            "median_signed_minutes": -18.74,
+            "within_ten_minutes": 2,
+            "over_ten_minutes_later_than_forecast": 3,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 17.82,
+            "median_extra_ride_minutes": 0.92,
+            "mean_extra_wait_minutes": 33.97,
+            "mean_extra_ride_minutes": 3.37
+          },
+          "17:30": {
+            "searched": 126,
+            "offered": 86,
+            "complete": 9,
+            "status_counts": {
+              "no_bus_option": 40,
+              "complete": 9,
+              "same_bus_exit_unobserved": 33,
+              "no_witnessed_pickup_within_horizon": 29,
+              "first_bus_order_uncertain": 1,
+              "first_bus_branch_uncertain": 8,
+              "readiness_overlaps_pickup_interval": 1,
+              "pickup_seen_without_approach": 5
+            },
+            "first_board": {
+              "scorable": 57,
+              "median_signed_minutes": -20.6,
+              "median_absolute_minutes": 20.6,
+              "within_five_minutes": 7,
+              "later_than_forecast_by_over_ten_minutes": 43
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 27,
+              "ready_by_predicted_departure": 4,
+              "ready_after_predicted_departure": 23
+            },
+            "mean_absolute_minutes": 78.65,
+            "median_absolute_minutes": 65.81,
+            "p90_absolute_minutes": 137.5,
+            "median_signed_minutes": -65.81,
+            "within_ten_minutes": 0,
+            "over_ten_minutes_later_than_forecast": 9,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 64.5,
+            "median_extra_ride_minutes": 7.16,
+            "mean_extra_wait_minutes": 65.84,
+            "mean_extra_ride_minutes": 12.8
+          },
+          "19:30": {
+            "searched": 126,
+            "offered": 90,
+            "complete": 6,
+            "status_counts": {
+              "same_bus_exit_unobserved": 41,
+              "complete": 6,
+              "no_bus_option": 36,
+              "no_witnessed_pickup_within_horizon": 31,
+              "bus_returned_to_boarding_stop_before_exit": 1,
+              "first_bus_branch_uncertain": 7,
+              "pickup_seen_without_approach": 2,
+              "first_bus_order_uncertain": 1,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 57,
+              "median_signed_minutes": -25.76,
+              "median_absolute_minutes": 26.58,
+              "within_five_minutes": 9,
+              "later_than_forecast_by_over_ten_minutes": 42
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 22,
+              "ready_after_predicted_departure": 17,
+              "ready_by_predicted_departure": 5
+            },
+            "mean_absolute_minutes": 64.89,
+            "median_absolute_minutes": 72.28,
+            "p90_absolute_minutes": 82.47,
+            "median_signed_minutes": -72.28,
+            "within_ten_minutes": 0,
+            "over_ten_minutes_later_than_forecast": 6,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 69.37,
+            "median_extra_ride_minutes": -1.18,
+            "mean_extra_wait_minutes": 63.11,
+            "mean_extra_ride_minutes": 1.79
+          }
+        },
+        "by_bus_count": {
+          "0": {
+            "searched": 267,
+            "offered": 0,
+            "complete": 0,
+            "status_counts": {
+              "no_bus_option": 267
+            }
+          },
+          "1": {
+            "searched": 108,
+            "offered": 108,
+            "complete": 27,
+            "status_counts": {
+              "complete": 27,
+              "first_bus_branch_uncertain": 10,
+              "no_witnessed_pickup_within_horizon": 26,
+              "same_bus_exit_unobserved": 38,
+              "pickup_seen_without_approach": 6,
+              "first_bus_order_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 65,
+              "median_signed_minutes": -17.82,
+              "median_absolute_minutes": 17.82,
+              "within_five_minutes": 9,
+              "later_than_forecast_by_over_ten_minutes": 46
+            },
+            "mean_absolute_minutes": 39.79,
+            "median_absolute_minutes": 30.07,
+            "p90_absolute_minutes": 87.22,
+            "median_signed_minutes": -30.07,
+            "within_ten_minutes": 7,
+            "over_ten_minutes_later_than_forecast": 20,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 17.82,
+            "median_extra_ride_minutes": 0.32,
+            "mean_extra_wait_minutes": 35.44,
+            "mean_extra_ride_minutes": 4.35
+          },
+          "2": {
+            "searched": 381,
+            "offered": 381,
+            "complete": 28,
+            "status_counts": {
+              "same_bus_exit_unobserved": 155,
+              "complete": 28,
+              "no_witnessed_pickup_within_horizon": 137,
+              "first_bus_branch_uncertain": 30,
+              "first_bus_order_uncertain": 4,
+              "pickup_seen_without_approach": 19,
+              "readiness_overlaps_pickup_interval": 5,
+              "bus_returned_to_boarding_stop_before_exit": 3
+            },
+            "first_board": {
+              "scorable": 242,
+              "median_signed_minutes": -21.0,
+              "median_absolute_minutes": 22.17,
+              "within_five_minutes": 46,
+              "later_than_forecast_by_over_ten_minutes": 162
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 123,
+              "ready_after_predicted_departure": 92,
+              "ready_by_predicted_departure": 31
+            },
+            "mean_absolute_minutes": 63.94,
+            "median_absolute_minutes": 62.04,
+            "p90_absolute_minutes": 127.37,
+            "median_signed_minutes": -62.04,
+            "within_ten_minutes": 3,
+            "over_ten_minutes_later_than_forecast": 24,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 57.97,
+            "median_extra_ride_minutes": 1.82,
+            "mean_extra_wait_minutes": 58.57,
+            "mean_extra_ride_minutes": 4.08
+          }
+        }
+      },
+      "candidate": {
+        "all": {
+          "searched": 756,
+          "offered": 526,
+          "complete": 54,
+          "status_counts": {
+            "same_bus_exit_unobserved": 210,
+            "complete": 54,
+            "no_bus_option": 230,
+            "no_witnessed_pickup_within_horizon": 157,
+            "first_bus_branch_uncertain": 57,
+            "pickup_seen_without_approach": 27,
+            "first_bus_order_uncertain": 11,
+            "readiness_overlaps_pickup_interval": 8,
+            "bus_returned_to_boarding_stop_before_exit": 2
+          },
+          "first_board": {
+            "scorable": 325,
+            "median_signed_minutes": -9.38,
+            "median_absolute_minutes": 11.18,
+            "within_five_minutes": 98,
+            "later_than_forecast_by_over_ten_minutes": 158
+          },
+          "transfer_after_traced_first_leg": {
+            "checked": 117,
+            "ready_after_predicted_departure": 66,
+            "ready_by_predicted_departure": 49,
+            "interval_overlaps_prediction": 2
+          },
+          "mean_absolute_minutes": 38.35,
+          "median_absolute_minutes": 16.78,
+          "p90_absolute_minutes": 128.11,
+          "median_signed_minutes": -13.09,
+          "within_ten_minutes": 20,
+          "over_ten_minutes_later_than_forecast": 30,
+          "over_ten_minutes_earlier_than_forecast": 4,
+          "median_extra_wait_minutes": 3.05,
+          "median_extra_ride_minutes": 2.48,
+          "mean_extra_wait_minutes": 28.92,
+          "mean_extra_ride_minutes": 6.16
+        },
+        "first_bus_itineraries": 526,
+        "first_offers_with_multiple_routes": 146,
+        "first_offers_with_historical_wait": 172,
+        "by_band": {
+          "01:15": {
+            "searched": 126,
+            "offered": 43,
+            "complete": 6,
+            "status_counts": {
+              "same_bus_exit_unobserved": 6,
+              "complete": 6,
+              "no_bus_option": 83,
+              "no_witnessed_pickup_within_horizon": 30,
+              "first_bus_branch_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 15,
+              "median_signed_minutes": -24.54,
+              "median_absolute_minutes": 27.28,
+              "within_five_minutes": 2,
+              "later_than_forecast_by_over_ten_minutes": 9
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 5,
+              "ready_after_predicted_departure": 2,
+              "ready_by_predicted_departure": 3
+            },
+            "mean_absolute_minutes": 26.59,
+            "median_absolute_minutes": 21.65,
+            "p90_absolute_minutes": 52.96,
+            "median_signed_minutes": -11.47,
+            "within_ten_minutes": 1,
+            "over_ten_minutes_later_than_forecast": 3,
+            "over_ten_minutes_earlier_than_forecast": 2,
+            "median_extra_wait_minutes": 11.3,
+            "median_extra_ride_minutes": 1.17,
+            "mean_extra_wait_minutes": 13.75,
+            "mean_extra_ride_minutes": 2.71
+          },
+          "07:45": {
+            "searched": 126,
+            "offered": 98,
+            "complete": 7,
+            "status_counts": {
+              "same_bus_exit_unobserved": 38,
+              "no_bus_option": 28,
+              "first_bus_branch_uncertain": 11,
+              "pickup_seen_without_approach": 13,
+              "no_witnessed_pickup_within_horizon": 23,
+              "complete": 7,
+              "first_bus_order_uncertain": 5,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 63,
+              "median_signed_minutes": -8.26,
+              "median_absolute_minutes": 9.11,
+              "within_five_minutes": 18,
+              "later_than_forecast_by_over_ten_minutes": 28
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 34,
+              "ready_after_predicted_departure": 17,
+              "ready_by_predicted_departure": 17
+            },
+            "mean_absolute_minutes": 24.08,
+            "median_absolute_minutes": 14.45,
+            "p90_absolute_minutes": 52.75,
+            "median_signed_minutes": -8.67,
+            "within_ten_minutes": 3,
+            "over_ten_minutes_later_than_forecast": 3,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 6.42,
+            "median_extra_ride_minutes": 1.82,
+            "mean_extra_wait_minutes": 17.28,
+            "mean_extra_ride_minutes": 1.52
+          },
+          "09:45": {
+            "searched": 126,
+            "offered": 100,
+            "complete": 8,
+            "status_counts": {
+              "no_bus_option": 26,
+              "same_bus_exit_unobserved": 45,
+              "no_witnessed_pickup_within_horizon": 27,
+              "first_bus_branch_uncertain": 13,
+              "pickup_seen_without_approach": 4,
+              "complete": 8,
+              "first_bus_order_uncertain": 2,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 62,
+              "median_signed_minutes": -3.13,
+              "median_absolute_minutes": 8.45,
+              "within_five_minutes": 28,
+              "later_than_forecast_by_over_ten_minutes": 23
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 19,
+              "ready_after_predicted_departure": 8,
+              "ready_by_predicted_departure": 10,
+              "interval_overlaps_prediction": 1
+            },
+            "mean_absolute_minutes": 29.17,
+            "median_absolute_minutes": 3.08,
+            "p90_absolute_minutes": 83.43,
+            "median_signed_minutes": 1.29,
+            "within_ten_minutes": 5,
+            "over_ten_minutes_later_than_forecast": 2,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": -1.49,
+            "median_extra_ride_minutes": 1.81,
+            "mean_extra_wait_minutes": 21.11,
+            "mean_extra_ride_minutes": 1.6
+          },
+          "13:15": {
+            "searched": 126,
+            "offered": 95,
+            "complete": 7,
+            "status_counts": {
+              "no_bus_option": 31,
+              "same_bus_exit_unobserved": 42,
+              "no_witnessed_pickup_within_horizon": 31,
+              "first_bus_branch_uncertain": 8,
+              "complete": 7,
+              "pickup_seen_without_approach": 4,
+              "readiness_overlaps_pickup_interval": 2,
+              "bus_returned_to_boarding_stop_before_exit": 1
+            },
+            "first_board": {
+              "scorable": 60,
+              "median_signed_minutes": -13.19,
+              "median_absolute_minutes": 13.64,
+              "within_five_minutes": 18,
+              "later_than_forecast_by_over_ten_minutes": 33
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 17,
+              "ready_after_predicted_departure": 12,
+              "ready_by_predicted_departure": 5
+            },
+            "mean_absolute_minutes": 65.54,
+            "median_absolute_minutes": 30.24,
+            "p90_absolute_minutes": 156.85,
+            "median_signed_minutes": -30.24,
+            "within_ten_minutes": 2,
+            "over_ten_minutes_later_than_forecast": 5,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 20.65,
+            "median_extra_ride_minutes": 0.1,
+            "mean_extra_wait_minutes": 63.73,
+            "mean_extra_ride_minutes": 1.81
+          },
+          "17:30": {
+            "searched": 126,
+            "offered": 95,
+            "complete": 18,
+            "status_counts": {
+              "no_bus_option": 31,
+              "same_bus_exit_unobserved": 33,
+              "no_witnessed_pickup_within_horizon": 23,
+              "first_bus_order_uncertain": 2,
+              "complete": 18,
+              "first_bus_branch_uncertain": 14,
+              "readiness_overlaps_pickup_interval": 2,
+              "pickup_seen_without_approach": 3
+            },
+            "first_board": {
+              "scorable": 62,
+              "median_signed_minutes": -10.1,
+              "median_absolute_minutes": 10.95,
+              "within_five_minutes": 17,
+              "later_than_forecast_by_over_ten_minutes": 32
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 25,
+              "ready_by_predicted_departure": 7,
+              "ready_after_predicted_departure": 18
+            },
+            "mean_absolute_minutes": 47.33,
+            "median_absolute_minutes": 21.53,
+            "p90_absolute_minutes": 154.91,
+            "median_signed_minutes": -21.53,
+            "within_ten_minutes": 4,
+            "over_ten_minutes_later_than_forecast": 14,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 2.67,
+            "median_extra_ride_minutes": 7.36,
+            "mean_extra_wait_minutes": 33.52,
+            "mean_extra_ride_minutes": 13.27
+          },
+          "19:30": {
+            "searched": 126,
+            "offered": 95,
+            "complete": 8,
+            "status_counts": {
+              "same_bus_exit_unobserved": 46,
+              "first_bus_order_uncertain": 2,
+              "complete": 8,
+              "no_bus_option": 31,
+              "no_witnessed_pickup_within_horizon": 23,
+              "bus_returned_to_boarding_stop_before_exit": 1,
+              "first_bus_branch_uncertain": 10,
+              "pickup_seen_without_approach": 3,
+              "readiness_overlaps_pickup_interval": 2
+            },
+            "first_board": {
+              "scorable": 63,
+              "median_signed_minutes": -11.05,
+              "median_absolute_minutes": 17.03,
+              "within_five_minutes": 15,
+              "later_than_forecast_by_over_ten_minutes": 33
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 17,
+              "ready_after_predicted_departure": 9,
+              "ready_by_predicted_departure": 7,
+              "interval_overlaps_prediction": 1
+            },
+            "mean_absolute_minutes": 24.82,
+            "median_absolute_minutes": 5.75,
+            "p90_absolute_minutes": 70.33,
+            "median_signed_minutes": -4.85,
+            "within_ten_minutes": 5,
+            "over_ten_minutes_later_than_forecast": 3,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 0.67,
+            "median_extra_ride_minutes": 4.62,
+            "mean_extra_wait_minutes": 17.5,
+            "mean_extra_ride_minutes": 5.17
+          }
+        },
+        "by_bus_count": {
+          "0": {
+            "searched": 230,
+            "offered": 0,
+            "complete": 0,
+            "status_counts": {
+              "no_bus_option": 230
+            }
+          },
+          "1": {
+            "searched": 119,
+            "offered": 119,
+            "complete": 28,
+            "status_counts": {
+              "complete": 28,
+              "first_bus_branch_uncertain": 15,
+              "same_bus_exit_unobserved": 48,
+              "pickup_seen_without_approach": 6,
+              "no_witnessed_pickup_within_horizon": 20,
+              "readiness_overlaps_pickup_interval": 1,
+              "first_bus_order_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 76,
+              "median_signed_minutes": -4.7,
+              "median_absolute_minutes": 7.6,
+              "within_five_minutes": 27,
+              "later_than_forecast_by_over_ten_minutes": 29
+            },
+            "mean_absolute_minutes": 22.41,
+            "median_absolute_minutes": 11.03,
+            "p90_absolute_minutes": 57.02,
+            "median_signed_minutes": -7.23,
+            "within_ten_minutes": 12,
+            "over_ten_minutes_later_than_forecast": 13,
+            "over_ten_minutes_earlier_than_forecast": 3,
+            "median_extra_wait_minutes": 0.88,
+            "median_extra_ride_minutes": 1.89,
+            "mean_extra_wait_minutes": 12.35,
+            "mean_extra_ride_minutes": 5.44
+          },
+          "2": {
+            "searched": 407,
+            "offered": 407,
+            "complete": 26,
+            "status_counts": {
+              "same_bus_exit_unobserved": 162,
+              "no_witnessed_pickup_within_horizon": 137,
+              "pickup_seen_without_approach": 21,
+              "first_bus_branch_uncertain": 42,
+              "first_bus_order_uncertain": 10,
+              "complete": 26,
+              "readiness_overlaps_pickup_interval": 7,
+              "bus_returned_to_boarding_stop_before_exit": 2
+            },
+            "first_board": {
+              "scorable": 249,
+              "median_signed_minutes": -11.48,
+              "median_absolute_minutes": 13.94,
+              "within_five_minutes": 71,
+              "later_than_forecast_by_over_ten_minutes": 129
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 117,
+              "ready_after_predicted_departure": 66,
+              "ready_by_predicted_departure": 49,
+              "interval_overlaps_prediction": 2
+            },
+            "mean_absolute_minutes": 55.52,
+            "median_absolute_minutes": 22.28,
+            "p90_absolute_minutes": 155.22,
+            "median_signed_minutes": -22.28,
+            "within_ten_minutes": 8,
+            "over_ten_minutes_later_than_forecast": 17,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 23.26,
+            "median_extra_ride_minutes": 2.73,
+            "mean_extra_wait_minutes": 46.77,
+            "mean_extra_ride_minutes": 6.93
+          }
+        }
+      },
+      "paired": {
+        "paired": 27,
+        "first_only_complete": 28,
+        "second_only_complete": 27,
+        "first_mae_min": 49.66,
+        "second_mae_min": 31.04,
+        "difference_min": -18.62,
+        "second_closer": 17,
+        "tied": 6,
+        "first_closer": 4,
+        "second_route_arrived_earlier": 9,
+        "first_route_arrived_earlier": 2,
+        "same_arrival": 16,
+        "first_within_ten": 6,
+        "second_within_ten": 11,
+        "scored_dates": 7,
+        "exploratory_date_bootstrap_95pct_difference_min": [
+          -43.64,
+          1.42
+        ]
+      }
+    }
+  },
+  "same_vehicle_branch_sensitivity": {
+    "fresh": {
+      "submitted": {
+        "all": {
+          "searched": 756,
+          "offered": 489,
+          "complete": 62,
+          "status_counts": {
+            "no_bus_option": 267,
+            "complete": 62,
+            "same_bus_exit_unobserved": 224,
+            "no_witnessed_pickup_within_horizon": 165,
+            "first_bus_order_uncertain": 5,
+            "pickup_seen_without_approach": 25,
+            "readiness_overlaps_pickup_interval": 5,
+            "bus_returned_to_boarding_stop_before_exit": 3
+          },
+          "first_board": {
+            "scorable": 337,
+            "median_signed_minutes": -20.23,
+            "median_absolute_minutes": 20.65,
+            "within_five_minutes": 60,
+            "later_than_forecast_by_over_ten_minutes": 230
+          },
+          "transfer_after_traced_first_leg": {
+            "checked": 127,
+            "ready_after_predicted_departure": 96,
+            "ready_by_predicted_departure": 31
+          },
+          "mean_absolute_minutes": 53.56,
+          "median_absolute_minutes": 40.77,
+          "p90_absolute_minutes": 123.08,
+          "median_signed_minutes": -40.77,
+          "within_ten_minutes": 10,
+          "over_ten_minutes_later_than_forecast": 50,
+          "over_ten_minutes_earlier_than_forecast": 2,
+          "median_extra_wait_minutes": 39.33,
+          "median_extra_ride_minutes": 1.11,
+          "mean_extra_wait_minutes": 48.69,
+          "mean_extra_ride_minutes": 3.91
+        },
+        "first_bus_itineraries": 489,
+        "first_offers_with_multiple_routes": 0,
+        "first_offers_with_historical_wait": 0,
+        "by_band": {
+          "01:15": {
+            "searched": 126,
+            "offered": 31,
+            "complete": 6,
+            "status_counts": {
+              "no_bus_option": 95,
+              "complete": 6,
+              "no_witnessed_pickup_within_horizon": 21,
+              "same_bus_exit_unobserved": 4
+            },
+            "first_board": {
+              "scorable": 12,
+              "median_signed_minutes": -29.25,
+              "median_absolute_minutes": 29.25,
+              "within_five_minutes": 1,
+              "later_than_forecast_by_over_ten_minutes": 9
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 4,
+              "ready_by_predicted_departure": 2,
+              "ready_after_predicted_departure": 2
+            },
+            "mean_absolute_minutes": 31.43,
+            "median_absolute_minutes": 25.71,
+            "p90_absolute_minutes": 56.1,
+            "median_signed_minutes": -25.71,
+            "within_ten_minutes": 0,
+            "over_ten_minutes_later_than_forecast": 5,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 26.65,
+            "median_extra_ride_minutes": -0.89,
+            "mean_extra_wait_minutes": 27.32,
+            "mean_extra_ride_minutes": 0.21
+          },
+          "07:45": {
+            "searched": 126,
+            "offered": 94,
+            "complete": 14,
+            "status_counts": {
+              "same_bus_exit_unobserved": 43,
+              "no_bus_option": 32,
+              "complete": 14,
+              "no_witnessed_pickup_within_horizon": 26,
+              "pickup_seen_without_approach": 8,
+              "readiness_overlaps_pickup_interval": 2,
+              "first_bus_order_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 64,
+              "median_signed_minutes": -16.62,
+              "median_absolute_minutes": 16.62,
+              "within_five_minutes": 13,
+              "later_than_forecast_by_over_ten_minutes": 39
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 30,
+              "ready_after_predicted_departure": 20,
+              "ready_by_predicted_departure": 10
+            },
+            "mean_absolute_minutes": 65.51,
+            "median_absolute_minutes": 67.46,
+            "p90_absolute_minutes": 135.33,
+            "median_signed_minutes": -67.46,
+            "within_ten_minutes": 3,
+            "over_ten_minutes_later_than_forecast": 10,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 57.97,
+            "median_extra_ride_minutes": 0.9,
+            "mean_extra_wait_minutes": 60.79,
+            "mean_extra_ride_minutes": 2.13
+          },
+          "09:45": {
+            "searched": 126,
+            "offered": 94,
+            "complete": 20,
+            "status_counts": {
+              "no_bus_option": 32,
+              "same_bus_exit_unobserved": 41,
+              "no_witnessed_pickup_within_horizon": 23,
+              "complete": 20,
+              "first_bus_order_uncertain": 2,
+              "pickup_seen_without_approach": 6,
+              "bus_returned_to_boarding_stop_before_exit": 1,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 70,
+              "median_signed_minutes": -16.49,
+              "median_absolute_minutes": 18.65,
+              "within_five_minutes": 18,
+              "later_than_forecast_by_over_ten_minutes": 42
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 26,
+              "ready_after_predicted_departure": 18,
+              "ready_by_predicted_departure": 8
+            },
+            "mean_absolute_minutes": 35.99,
+            "median_absolute_minutes": 35.67,
+            "p90_absolute_minutes": 74.12,
+            "median_signed_minutes": -35.67,
+            "within_ten_minutes": 5,
+            "over_ten_minutes_later_than_forecast": 15,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 32.45,
+            "median_extra_ride_minutes": 0.36,
+            "mean_extra_wait_minutes": 32.48,
+            "mean_extra_ride_minutes": 3.51
+          },
+          "13:15": {
+            "searched": 126,
+            "offered": 94,
+            "complete": 6,
+            "status_counts": {
+              "no_bus_option": 32,
+              "same_bus_exit_unobserved": 49,
+              "no_witnessed_pickup_within_horizon": 34,
+              "complete": 6,
+              "pickup_seen_without_approach": 4,
+              "bus_returned_to_boarding_stop_before_exit": 1
+            },
+            "first_board": {
+              "scorable": 64,
+              "median_signed_minutes": -29.93,
+              "median_absolute_minutes": 29.93,
+              "within_five_minutes": 9,
+              "later_than_forecast_by_over_ten_minutes": 47
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 17,
+              "ready_after_predicted_departure": 15,
+              "ready_by_predicted_departure": 2
+            },
+            "mean_absolute_minutes": 38.09,
+            "median_absolute_minutes": 24.49,
+            "p90_absolute_minutes": 83.36,
+            "median_signed_minutes": -24.49,
+            "within_ten_minutes": 2,
+            "over_ten_minutes_later_than_forecast": 4,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 19.24,
+            "median_extra_ride_minutes": 0.51,
+            "mean_extra_wait_minutes": 35.29,
+            "mean_extra_ride_minutes": 2.8
+          },
+          "17:30": {
+            "searched": 126,
+            "offered": 86,
+            "complete": 9,
+            "status_counts": {
+              "no_bus_option": 40,
+              "complete": 9,
+              "same_bus_exit_unobserved": 41,
+              "no_witnessed_pickup_within_horizon": 29,
+              "first_bus_order_uncertain": 1,
+              "readiness_overlaps_pickup_interval": 1,
+              "pickup_seen_without_approach": 5
+            },
+            "first_board": {
+              "scorable": 64,
+              "median_signed_minutes": -19.65,
+              "median_absolute_minutes": 19.65,
+              "within_five_minutes": 9,
+              "later_than_forecast_by_over_ten_minutes": 47
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 27,
+              "ready_by_predicted_departure": 4,
+              "ready_after_predicted_departure": 23
+            },
+            "mean_absolute_minutes": 78.65,
+            "median_absolute_minutes": 65.81,
+            "p90_absolute_minutes": 137.5,
+            "median_signed_minutes": -65.81,
+            "within_ten_minutes": 0,
+            "over_ten_minutes_later_than_forecast": 9,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 64.5,
+            "median_extra_ride_minutes": 7.16,
+            "mean_extra_wait_minutes": 65.84,
+            "mean_extra_ride_minutes": 12.8
+          },
+          "19:30": {
+            "searched": 126,
+            "offered": 90,
+            "complete": 7,
+            "status_counts": {
+              "same_bus_exit_unobserved": 46,
+              "complete": 7,
+              "no_bus_option": 36,
+              "no_witnessed_pickup_within_horizon": 32,
+              "bus_returned_to_boarding_stop_before_exit": 1,
+              "pickup_seen_without_approach": 2,
+              "first_bus_order_uncertain": 1,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 63,
+              "median_signed_minutes": -24.43,
+              "median_absolute_minutes": 25.76,
+              "within_five_minutes": 10,
+              "later_than_forecast_by_over_ten_minutes": 46
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 23,
+              "ready_after_predicted_departure": 18,
+              "ready_by_predicted_departure": 5
+            },
+            "mean_absolute_minutes": 79.81,
+            "median_absolute_minutes": 74.33,
+            "p90_absolute_minutes": 117.68,
+            "median_signed_minutes": -74.33,
+            "within_ten_minutes": 0,
+            "over_ten_minutes_later_than_forecast": 7,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 71.42,
+            "median_extra_ride_minutes": -1.28,
+            "mean_extra_wait_minutes": 78.53,
+            "mean_extra_ride_minutes": 1.28
+          }
+        },
+        "by_bus_count": {
+          "0": {
+            "searched": 267,
+            "offered": 0,
+            "complete": 0,
+            "status_counts": {
+              "no_bus_option": 267
+            }
+          },
+          "1": {
+            "searched": 108,
+            "offered": 108,
+            "complete": 29,
+            "status_counts": {
+              "complete": 29,
+              "same_bus_exit_unobserved": 46,
+              "no_witnessed_pickup_within_horizon": 26,
+              "pickup_seen_without_approach": 6,
+              "first_bus_order_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 75,
+              "median_signed_minutes": -19.04,
+              "median_absolute_minutes": 19.04,
+              "within_five_minutes": 10,
+              "later_than_forecast_by_over_ten_minutes": 54
+            },
+            "mean_absolute_minutes": 39.26,
+            "median_absolute_minutes": 30.07,
+            "p90_absolute_minutes": 85.24,
+            "median_signed_minutes": -30.07,
+            "within_ten_minutes": 7,
+            "over_ten_minutes_later_than_forecast": 21,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 17.82,
+            "median_extra_ride_minutes": 0.1,
+            "mean_extra_wait_minutes": 34.64,
+            "mean_extra_ride_minutes": 3.82
+          },
+          "2": {
+            "searched": 381,
+            "offered": 381,
+            "complete": 33,
+            "status_counts": {
+              "same_bus_exit_unobserved": 178,
+              "complete": 33,
+              "no_witnessed_pickup_within_horizon": 139,
+              "first_bus_order_uncertain": 4,
+              "pickup_seen_without_approach": 19,
+              "readiness_overlaps_pickup_interval": 5,
+              "bus_returned_to_boarding_stop_before_exit": 3
+            },
+            "first_board": {
+              "scorable": 262,
+              "median_signed_minutes": -21.89,
+              "median_absolute_minutes": 22.56,
+              "within_five_minutes": 50,
+              "later_than_forecast_by_over_ten_minutes": 176
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 127,
+              "ready_after_predicted_departure": 96,
+              "ready_by_predicted_departure": 31
+            },
+            "mean_absolute_minutes": 66.12,
+            "median_absolute_minutes": 58.27,
+            "p90_absolute_minutes": 131.57,
+            "median_signed_minutes": -58.27,
+            "within_ten_minutes": 3,
+            "over_ten_minutes_later_than_forecast": 29,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 54.67,
+            "median_extra_ride_minutes": 1.82,
+            "mean_extra_wait_minutes": 61.03,
+            "mean_extra_ride_minutes": 3.99
+          }
+        }
+      },
+      "candidate": {
+        "all": {
+          "searched": 756,
+          "offered": 526,
+          "complete": 64,
+          "status_counts": {
+            "same_bus_exit_unobserved": 253,
+            "complete": 64,
+            "no_bus_option": 230,
+            "no_witnessed_pickup_within_horizon": 161,
+            "pickup_seen_without_approach": 27,
+            "first_bus_order_uncertain": 11,
+            "readiness_overlaps_pickup_interval": 8,
+            "bus_returned_to_boarding_stop_before_exit": 2
+          },
+          "first_board": {
+            "scorable": 368,
+            "median_signed_minutes": -10.04,
+            "median_absolute_minutes": 13.02,
+            "within_five_minutes": 105,
+            "later_than_forecast_by_over_ten_minutes": 185
+          },
+          "transfer_after_traced_first_leg": {
+            "checked": 123,
+            "ready_after_predicted_departure": 71,
+            "ready_by_predicted_departure": 50,
+            "interval_overlaps_prediction": 2
+          },
+          "mean_absolute_minutes": 41.37,
+          "median_absolute_minutes": 18.96,
+          "p90_absolute_minutes": 135.16,
+          "median_signed_minutes": -17.16,
+          "within_ten_minutes": 22,
+          "over_ten_minutes_later_than_forecast": 38,
+          "over_ten_minutes_earlier_than_forecast": 4,
+          "median_extra_wait_minutes": 9.3,
+          "median_extra_ride_minutes": 2.33,
+          "mean_extra_wait_minutes": 33.09,
+          "mean_extra_ride_minutes": 5.27
+        },
+        "first_bus_itineraries": 526,
+        "first_offers_with_multiple_routes": 146,
+        "first_offers_with_historical_wait": 172,
+        "by_band": {
+          "01:15": {
+            "searched": 126,
+            "offered": 43,
+            "complete": 7,
+            "status_counts": {
+              "same_bus_exit_unobserved": 6,
+              "complete": 7,
+              "no_bus_option": 83,
+              "no_witnessed_pickup_within_horizon": 30
+            },
+            "first_board": {
+              "scorable": 16,
+              "median_signed_minutes": -19.02,
+              "median_absolute_minutes": 25.91,
+              "within_five_minutes": 2,
+              "later_than_forecast_by_over_ten_minutes": 10
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 5,
+              "ready_after_predicted_departure": 2,
+              "ready_by_predicted_departure": 3
+            },
+            "mean_absolute_minutes": 23.88,
+            "median_absolute_minutes": 20.07,
+            "p90_absolute_minutes": 47.41,
+            "median_signed_minutes": -7.56,
+            "within_ten_minutes": 2,
+            "over_ten_minutes_later_than_forecast": 3,
+            "over_ten_minutes_earlier_than_forecast": 2,
+            "median_extra_wait_minutes": 13.31,
+            "median_extra_ride_minutes": 0.68,
+            "mean_extra_wait_minutes": 13.68,
+            "mean_extra_ride_minutes": 1.5
+          },
+          "07:45": {
+            "searched": 126,
+            "offered": 98,
+            "complete": 7,
+            "status_counts": {
+              "same_bus_exit_unobserved": 49,
+              "no_bus_option": 28,
+              "pickup_seen_without_approach": 13,
+              "no_witnessed_pickup_within_horizon": 23,
+              "complete": 7,
+              "first_bus_order_uncertain": 5,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 69,
+              "median_signed_minutes": -9.21,
+              "median_absolute_minutes": 9.24,
+              "within_five_minutes": 19,
+              "later_than_forecast_by_over_ten_minutes": 32
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 34,
+              "ready_after_predicted_departure": 17,
+              "ready_by_predicted_departure": 17
+            },
+            "mean_absolute_minutes": 24.08,
+            "median_absolute_minutes": 14.45,
+            "p90_absolute_minutes": 52.75,
+            "median_signed_minutes": -8.67,
+            "within_ten_minutes": 3,
+            "over_ten_minutes_later_than_forecast": 3,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 6.42,
+            "median_extra_ride_minutes": 1.82,
+            "mean_extra_wait_minutes": 17.28,
+            "mean_extra_ride_minutes": 1.52
+          },
+          "09:45": {
+            "searched": 126,
+            "offered": 100,
+            "complete": 13,
+            "status_counts": {
+              "no_bus_option": 26,
+              "same_bus_exit_unobserved": 52,
+              "no_witnessed_pickup_within_horizon": 28,
+              "complete": 13,
+              "pickup_seen_without_approach": 4,
+              "first_bus_order_uncertain": 2,
+              "readiness_overlaps_pickup_interval": 1
+            },
+            "first_board": {
+              "scorable": 71,
+              "median_signed_minutes": -4.2,
+              "median_absolute_minutes": 9.38,
+              "within_five_minutes": 29,
+              "later_than_forecast_by_over_ten_minutes": 28
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 21,
+              "ready_after_predicted_departure": 9,
+              "ready_by_predicted_departure": 11,
+              "interval_overlaps_prediction": 1
+            },
+            "mean_absolute_minutes": 34.86,
+            "median_absolute_minutes": 17.09,
+            "p90_absolute_minutes": 71.23,
+            "median_signed_minutes": -2.87,
+            "within_ten_minutes": 6,
+            "over_ten_minutes_later_than_forecast": 6,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 0.19,
+            "median_extra_ride_minutes": 2.11,
+            "mean_extra_wait_minutes": 27.57,
+            "mean_extra_ride_minutes": 2.04
+          },
+          "13:15": {
+            "searched": 126,
+            "offered": 95,
+            "complete": 8,
+            "status_counts": {
+              "no_bus_option": 31,
+              "same_bus_exit_unobserved": 49,
+              "no_witnessed_pickup_within_horizon": 31,
+              "complete": 8,
+              "pickup_seen_without_approach": 4,
+              "readiness_overlaps_pickup_interval": 2,
+              "bus_returned_to_boarding_stop_before_exit": 1
+            },
+            "first_board": {
+              "scorable": 66,
+              "median_signed_minutes": -13.64,
+              "median_absolute_minutes": 15.59,
+              "within_five_minutes": 18,
+              "later_than_forecast_by_over_ten_minutes": 38
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 18,
+              "ready_after_predicted_departure": 13,
+              "ready_by_predicted_departure": 5
+            },
+            "mean_absolute_minutes": 62.58,
+            "median_absolute_minutes": 36.06,
+            "p90_absolute_minutes": 152.65,
+            "median_signed_minutes": -36.06,
+            "within_ten_minutes": 2,
+            "over_ten_minutes_later_than_forecast": 6,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 31.29,
+            "median_extra_ride_minutes": 0.02,
+            "mean_extra_wait_minutes": 61.01,
+            "mean_extra_ride_minutes": 1.57
+          },
+          "17:30": {
+            "searched": 126,
+            "offered": 95,
+            "complete": 19,
+            "status_counts": {
+              "no_bus_option": 31,
+              "same_bus_exit_unobserved": 45,
+              "no_witnessed_pickup_within_horizon": 24,
+              "first_bus_order_uncertain": 2,
+              "complete": 19,
+              "readiness_overlaps_pickup_interval": 2,
+              "pickup_seen_without_approach": 3
+            },
+            "first_board": {
+              "scorable": 74,
+              "median_signed_minutes": -10.04,
+              "median_absolute_minutes": 10.43,
+              "within_five_minutes": 21,
+              "later_than_forecast_by_over_ten_minutes": 38
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 26,
+              "ready_by_predicted_departure": 7,
+              "ready_after_predicted_departure": 19
+            },
+            "mean_absolute_minutes": 45.62,
+            "median_absolute_minutes": 21.07,
+            "p90_absolute_minutes": 154.76,
+            "median_signed_minutes": -21.07,
+            "within_ten_minutes": 4,
+            "over_ten_minutes_later_than_forecast": 15,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 4.51,
+            "median_extra_ride_minutes": 7.34,
+            "mean_extra_wait_minutes": 32.28,
+            "mean_extra_ride_minutes": 12.82
+          },
+          "19:30": {
+            "searched": 126,
+            "offered": 95,
+            "complete": 10,
+            "status_counts": {
+              "same_bus_exit_unobserved": 52,
+              "first_bus_order_uncertain": 2,
+              "complete": 10,
+              "no_bus_option": 31,
+              "no_witnessed_pickup_within_horizon": 25,
+              "bus_returned_to_boarding_stop_before_exit": 1,
+              "pickup_seen_without_approach": 3,
+              "readiness_overlaps_pickup_interval": 2
+            },
+            "first_board": {
+              "scorable": 72,
+              "median_signed_minutes": -13.65,
+              "median_absolute_minutes": 17.18,
+              "within_five_minutes": 16,
+              "later_than_forecast_by_over_ten_minutes": 39
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 19,
+              "ready_after_predicted_departure": 11,
+              "ready_by_predicted_departure": 7,
+              "interval_overlaps_prediction": 1
+            },
+            "mean_absolute_minutes": 49.16,
+            "median_absolute_minutes": 14.63,
+            "p90_absolute_minutes": 128.28,
+            "median_signed_minutes": -14.63,
+            "within_ten_minutes": 5,
+            "over_ten_minutes_later_than_forecast": 5,
+            "over_ten_minutes_earlier_than_forecast": 0,
+            "median_extra_wait_minutes": 3.67,
+            "median_extra_ride_minutes": 2.38,
+            "mean_extra_wait_minutes": 44.09,
+            "mean_extra_ride_minutes": 3.35
+          }
+        },
+        "by_bus_count": {
+          "0": {
+            "searched": 230,
+            "offered": 0,
+            "complete": 0,
+            "status_counts": {
+              "no_bus_option": 230
+            }
+          },
+          "1": {
+            "searched": 119,
+            "offered": 119,
+            "complete": 33,
+            "status_counts": {
+              "complete": 33,
+              "same_bus_exit_unobserved": 58,
+              "pickup_seen_without_approach": 6,
+              "no_witnessed_pickup_within_horizon": 20,
+              "readiness_overlaps_pickup_interval": 1,
+              "first_bus_order_uncertain": 1
+            },
+            "first_board": {
+              "scorable": 91,
+              "median_signed_minutes": -6.59,
+              "median_absolute_minutes": 10.03,
+              "within_five_minutes": 28,
+              "later_than_forecast_by_over_ten_minutes": 40
+            },
+            "mean_absolute_minutes": 25.28,
+            "median_absolute_minutes": 11.08,
+            "p90_absolute_minutes": 57.38,
+            "median_signed_minutes": -7.71,
+            "within_ten_minutes": 14,
+            "over_ten_minutes_later_than_forecast": 16,
+            "over_ten_minutes_earlier_than_forecast": 3,
+            "median_extra_wait_minutes": 1.58,
+            "median_extra_ride_minutes": 1.65,
+            "mean_extra_wait_minutes": 16.42,
+            "mean_extra_ride_minutes": 4.44
+          },
+          "2": {
+            "searched": 407,
+            "offered": 407,
+            "complete": 31,
+            "status_counts": {
+              "same_bus_exit_unobserved": 195,
+              "no_witnessed_pickup_within_horizon": 141,
+              "pickup_seen_without_approach": 21,
+              "complete": 31,
+              "first_bus_order_uncertain": 10,
+              "readiness_overlaps_pickup_interval": 7,
+              "bus_returned_to_boarding_stop_before_exit": 2
+            },
+            "first_board": {
+              "scorable": 277,
+              "median_signed_minutes": -12.88,
+              "median_absolute_minutes": 14.28,
+              "within_five_minutes": 77,
+              "later_than_forecast_by_over_ten_minutes": 145
+            },
+            "transfer_after_traced_first_leg": {
+              "checked": 123,
+              "ready_after_predicted_departure": 71,
+              "ready_by_predicted_departure": 50,
+              "interval_overlaps_prediction": 2
+            },
+            "mean_absolute_minutes": 58.5,
+            "median_absolute_minutes": 35.56,
+            "p90_absolute_minutes": 155.97,
+            "median_signed_minutes": -35.56,
+            "within_ten_minutes": 8,
+            "over_ten_minutes_later_than_forecast": 22,
+            "over_ten_minutes_earlier_than_forecast": 1,
+            "median_extra_wait_minutes": 29.43,
+            "median_extra_ride_minutes": 2.54,
+            "mean_extra_wait_minutes": 50.82,
+            "mean_extra_ride_minutes": 6.15
+          }
+        }
+      },
+      "paired": {
+        "paired": 35,
+        "first_only_complete": 27,
+        "second_only_complete": 29,
+        "first_mae_min": 52.15,
+        "second_mae_min": 36.66,
+        "difference_min": -15.49,
+        "second_closer": 19,
+        "tied": 11,
+        "first_closer": 5,
+        "second_route_arrived_earlier": 10,
+        "first_route_arrived_earlier": 3,
+        "same_arrival": 22,
+        "first_within_ten": 6,
+        "second_within_ten": 12,
+        "scored_dates": 7,
+        "exploratory_date_bootstrap_95pct_difference_min": [
+          -33.71,
+          -0.07
+        ]
+      }
+    }
+  }
+}
