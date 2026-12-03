@@ -1,0 +1,95 @@
+{
+  "promon_commit": "7bf81e2515930de00d97e2205192be6000e0c038",
+  "atlas_baseline_commit": "bee140a9cbfab3165c9259d44bfb020c29548451",
+  "atlas_revised_local_commit": "33243dd85f0e2c09890133abc8ef27f6343a1adc",
+  "baseline_source_sha256": {
+    "__init__.py": "93f3b4e8ea7d3d660899d0e99c4ae9e85b0b038a85ce82737d34ded4121b7590",
+    "api.py": "0630c2d452f222f69fc090cb2d9a31164bfaddfc3965a8483d2e9199b40a2161",
+    "arrivals.py": "e04154d64fb32c599b4f923d81353c14635eb84cc02bd32230aa5bfd4420771d",
+    "boarding.py": "e9edc637315f685936366aafe5a3034f907f9ee4e5c54cc45b89daff2f8bcb0a",
+    "boarding_history.py": "e701da6a9aeb8929ac503fb712e57343339133867ad1c6ebf3844b2d041899a5",
+    "contract.py": "c064a6cc309ce7223ffcfe7ecf533d48a72c970352eb380b12b2608ca72e42e4",
+    "endpoints.py": "b2ddc98120fed184cd98f9560e06c427d3f846c50a8271a2b3384566190570c2",
+    "eta.py": "e060d63c27359c5f973344c42997e71555d56b9d6cbf42242b5836006536487d",
+    "field_trials.py": "ef5d4e5672db908c8c3c05e435e8adb4ed886685bbd78c98a7ee0e97f240ff4c",
+    "live.py": "d44275dfd436a147ea1953ce1b86094852a78d1bdf921fcc4992663c176c0bcb",
+    "preferences.py": "afb166105681b29557a51846b6cbc5fec00d1f17684f2a78ff5744c280c8088c",
+    "replay.py": "75318eb564f2ff19cde55720d5f3ed5a455821f2a83f73eb8bc01b9ab2773b1a",
+    "route_observation.py": "2cd2276599afb8fa86056d7d6cf9760da36e0fa6bb22097e5f5abc941ce75b94",
+    "router.py": "89f89a5426a92d253cacedec38e70d07d6b8d4d5524690ca71e2e7be415e5315",
+    "schedule.py": "73e7530d90457cbca1fe907d015440d9c040b61cdb6ce19ad85b27bf3d25dd8a",
+    "walking.py": "daaa0f71276cef15c215f127c16598b4b2b7590f79a42fe664d34a5b777d1e08",
+    "walking_option.py": "50374e54ebc196f2c70def31c4fca179a5b2194e9abab03a52bca835ee98bc5f"
+  },
+  "candidate_source_sha256": {
+    "__init__.py": "71c92cbb0967c8a0eba5a749cd99533986c9ed846722523a659fbf1fb079429a",
+    "api.py": "0630c2d452f222f69fc090cb2d9a31164bfaddfc3965a8483d2e9199b40a2161",
+    "arrivals.py": "e04154d64fb32c599b4f923d81353c14635eb84cc02bd32230aa5bfd4420771d",
+    "boarding.py": "cd9d88ba64ad4e63e0e3fb456fe6e83e5f4fa939c3727e3f160f03c1c7f20caa",
+    "boarding_history.py": "d2daf0839635b772f40dfb224eff24657c2be7f00d9dbaa05209a4cbdbdd8328",
+    "contract.py": "1a7644664d2edae8cbb24fe6d4e6dfabbe9ba2c3536157ad8b8903f64b8159aa",
+    "endpoints.py": "b2ddc98120fed184cd98f9560e06c427d3f846c50a8271a2b3384566190570c2",
+    "eta.py": "33ca8bc1f115d86fff7c0ee3e683bb1ce8c8b5a14b0fb8cc6dd2633e6fd2a449",
+    "field_trials.py": "2db435a8b8253757d17223d1ff14de2cf422d3caecf1bfe32511f1c897e5e83e",
+    "live.py": "d44275dfd436a147ea1953ce1b86094852a78d1bdf921fcc4992663c176c0bcb",
+    "preferences.py": "72890bc026d5f1948d6e0a84f913e6248d347629ae72f4fd35e39acea3751240",
+    "replay.py": "5047b7e05904011c93268f47794cb659facdaaf1441daa419f361bf4f21788ca",
+    "route_observation.py": "47acdd2cf22d1b7e4f79392d997727492306f6ae48c05996b8e4522130e65b7b",
+    "router.py": "36f19fd2a80bec4ab1158ca3dbe49a4416aa2a4344a330c2e827a87633cdbc8a",
+    "schedule.py": "910e4005934e157c842d07dd8a889fd537f91df63cbbb7ab74e8fe49c7ceb3ea",
+    "walking.py": "4bee4c7daf9842bae2579fed3b715e2a4341eb98cbdc32cecfa7fee9f5054f06",
+    "walking_option.py": "c91990a7aa3faaf56223df9795ba90aa9ae7b4530adb4b197ba226a3b8993b13"
+  },
+  "candidate_source_manifest_sha256": "da77398a66666a2dfc58c9e7e5b5a2664a18c47f53b07000665b87ef31654382",
+  "case_manifest_sha256": {
+    "october": "6c786b142041f4d14960f77e0d0997e668e00ab38c5ceda8eb2e2b5374bfb9c0",
+    "november_including_demo": "f22305120c64a986d6fcdce29c20efc84cd82337471cc74bf416e40460f86964"
+  },
+  "forecast_assets_sha256": {
+    "delhi_buses_static_gtfs_v1.zip": "8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05",
+    "data/boarding-history.npz": "24cf8bb9d4ef97295ab04593cf1ad9c7b47bc6381872644482ff67adf3284dec",
+    "data/metro-entrances.json": "a18a76364b5b1ea25a413644a127074bebd617ba60d4018439ae8c529a76671f",
+    "data/walk-crossings.json": "3dfe2e6b77244d1ff683fdd1819f9e28cdfc9885d0a9273e6cd43b3fa575b0e2",
+    "data/walk-estimates.json": "fa863a70cd3563d1a46dda9c2632498472beedf28b82b3f4a3f6e8ef3868cbad",
+    "data/walk-meta.json": "949ed648271ccfe2805c4feea440bc99365a5a0f16116b8325326d202581e782",
+    "data/walk-station-access.json": "8fcb26e7e9691fd6c7663889c745c181b98ac1d39eebd591dc45527d6dbed965",
+    "data/walk-surface.json": "9f639e1a0c97a6d73ac642299b1726b418f9cb3be50a8356239be39408485b17",
+    "data/walk.npz": "6d385312b9be4ccad97ebbfd8386082c2c673d06e2752ddce3bb1b70e2026404",
+    "data/eta_model.json.gz": "10966c5d60d1fa409249800029b68c0957dd4990c87c20947f23c465d76975e6",
+    "data/from-2026-11/eta_model.json.gz": "58d4128fcef195ba3c93449a6481c25012f927720aafee381a104f6774673c2e",
+    "data/from-2026-11/weekend/eta_model.json.gz": "54c2bd2ea484cef48ba23c59751f3851b99300f721cdaefea81cc99daf174c98",
+    "data/weekend/eta_model.json.gz": "d0933f0ddebf2b86a2927b8c27ba890bebc6b0edf0b3bf0ed25bb45a7e5ed02b"
+  },
+  "candidate_forecast_tool_sha256": "e8cf1e0aa2acadaa27ba521deaeb118e5d964640230ca478d40a350b230e56ad",
+  "gps_index_sha256": {
+    "2026-10-25.npz": "5a7e4c03c1225234b62af5b8be5fe7e30219d6088f97f5d980cbaa36edc6340d",
+    "2026-10-26.npz": "74a18f712f6af21401645139eac1705c4138c43b44d9ace237aa2464a1e076c3",
+    "2026-10-27.npz": "64dc9a3f43c23329f3824215c5083ca2445147abd8c8e4deaba585560bc80604",
+    "2026-10-28.npz": "d4c6274b3219ee3d9a6ce3fcb794768472727f68a93c37fc91d39e03621d2e84",
+    "2026-10-29.npz": "79975d0f345d01ce3127b5e781eb2a39331421215482609ad2934b3c50cc2340",
+    "2026-10-30.npz": "9a33742231fb710e5b8c0ea7ab52b6e9f3fbf2009f38d98f7cbc77545473d19c",
+    "2026-10-31.npz": "35c1f0ca78f440da5f2b53230c26dd4ea891f62f42e7bdf50b61c16ababbe160"
+  },
+  "scoring_sha256": {
+    "score_heldout_journeys.py": "97b49cdd3b3675531b507723c0b7c76f888c8fc871ced0a1612fd7d98d326a72",
+    "score_simulated_rides.py": "15f4e576ac724246d2d0a770420d0dce10617892d241560d089b8953950c371e",
+    "promon_boarding_checks.py": "1294c6c5e5f84feda66c08fd01ded9ed950588e7b8eb9ccad0782c55a2f0dd4a"
+  },
+  "raw_forecasts_sha256": {
+    "october-bee140a.jsonl": "d36ec0e9a4e5d2c354f2e7828059c6e19f2482ee3afa91dce9b86df452eb4259",
+    "november-bee140a.jsonl": "8af8e2fd2f568bd29ea8fb6f3dec88d4304bd0a8cde0688a34eba7a0a9b4c3c0",
+    "october-through.jsonl": "0ddec2f83b5866bd7df606687db0c462aa1e3ccec82d20cd8df7b20ab54e9b3a",
+    "november-through.jsonl": "c7ba33da0d4b4a9ef34b23198e16c0fc69bc90940081774c1f2ee65b1096df78"
+  },
+  "raw_gps_and_deadline_checks_sha256": {
+    "october-gps.jsonl": "004f2e65c259863ec7067cb13696b9a0df96939751d9661723067ce9a656cbd8",
+    "october-through-gps.jsonl": "81f5a42b0bd4b7fe3360b7533a25b4ada7f00cdfc474b5bb0e8b49015645f479",
+    "checks-baseline.jsonl": "4d92d48bd2221e728b45072218c2776134eadf47b5d4cc1216cc709f757bcbf3",
+    "checks-through.jsonl": "19c198dfdf5ffaab76e8c30e9b0cab2c00384eb05415bf6ed7145377c2491f84"
+  },
+  "published_csv_sha256": {
+    "promon-baseline-journey-times.csv": "3771c40181eecfe748c7ff597dbdaecebff0f3ad35814c142fea34c498224670",
+    "promon-journey-times.csv": "354045b0a81e51e5e2fda87a3407ece0ce67d3d83e4e8b0904fd0fd6fe5b6d99"
+  },
+  "note": "Candidate source, case and asset digests were checked before writing each cohort. Baseline source, GPS index and published CSV digests were recorded for this final report."
+}

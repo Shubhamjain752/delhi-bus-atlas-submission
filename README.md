@@ -8,7 +8,7 @@ Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2
 
 This branch includes the December improvements. Passengers can take the first suitable bus from a list of lines serving their exact stops. The planner shows how many comparable days support the wait estimate. The public site and video above show the competition submission. [See the GPS comparison with Raftaar and Promon’s published results](docs/passenger-replay.md) · [Run this version locally](#run)
 
-The pickup study traces the cases where waiting for one line cost passengers the most time. It also explains how Atlas handles a tracked bus when another suitable line could arrive first. [Trip evidence](docs/pickup-case-traces.md) · [What changed in the search](docs/pickup-method.md)
+At INS Hostel, waiting for the single line Atlas originally suggested could have cost a passenger nearly two hours. We followed the buses, changed how Atlas chooses a pickup, and tested the change on other dates. The new comparisons show where it helped and where Raftaar still did better. [The original trips](docs/pickup-case-traces.md) · [How the search changed](docs/pickup-method.md) · [November results](docs/november-pickup-revision.md) · [Tests on separate dates](docs/holdout-fresh-results.md) · [Atlas times on Promon’s requests](docs/promon-journey-times.md)
 
 ## What a passenger sees
 
@@ -96,7 +96,7 @@ To check the router, run `python -m unittest discover -s tests -p test_router.py
 
 ## What to improve
 
-Pickup time is still the largest error in the November replay. Atlas did worse on general city trips than on busy corridors. With live GPS, a bus reporting elsewhere on a line can also influence which service is recommended. The next change to test is whether a report about a different run should affect the passenger’s boarding choice. On the street, we still need timed walks and boardings to check the full journey. [Passenger replay](docs/passenger-replay.md) · [Bus departure study](docs/november-departure-audit.md) · [Walking audit](docs/gate-audit/README.md)
+Pickup time is still the largest source of error in the November comparison. At Kirti Nagar, Atlas now offers five lines from its boarding stop. Raftaar found a different platform and a journey with two changes. Atlas could not map the walk to that platform and searches up to one change. Checking the missing pedestrian links and testing a second change would tell us how many such journeys passengers could actually use. Timed walks and boardings would also help check the full journey. [November results](docs/november-pickup-revision.md) · [Walking distances](docs/november-platform-walks.csv) · [Bus departure study](docs/november-departure-audit.md)
 
 ## Team and licence
 

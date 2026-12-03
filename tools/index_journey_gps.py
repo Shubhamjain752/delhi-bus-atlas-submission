@@ -50,7 +50,7 @@ def platform_grid(schedule):
 
 
 @njit
-def platform(point, keys, starts, slots, ids, coords):
+def platform(point, keys, starts, slots, ids, coords, radius_m=45):
     y = int(np.floor((point.lat - 28) / CELL))
     x = int(np.floor((point.lon - 76) / CELL))
     key = (point.route * GRID_SIDE + y) * GRID_SIDE + x
@@ -67,11 +67,11 @@ def platform(point, keys, starts, slots, ids, coords):
             best, next_best, winner = dsq, best, ids[i]
         elif dsq < next_best:
             next_best = dsq
-    return winner if best <= 45**2 and np.sqrt(next_best) - np.sqrt(best) >= 12 else -1
+    return winner if best <= radius_m**2 and np.sqrt(next_best) - np.sqrt(best) >= 12 else -1
 
 
 @njit
-def identify(fixes, grid, states, counter):
+def identify(fixes, grid, states, counter, radius_m=45):
     events = np.empty((len(fixes), 6), dtype=np.int32)
     n = i = 0
     while i < len(fixes):
@@ -101,7 +101,7 @@ def identify(fixes, grid, states, counter):
         if track < 0:
             track = counter[0]
             counter[0] += 1
-        sid = platform(p, *grid)
+        sid = platform(p, grid[0], grid[1], grid[2], grid[3], grid[4], radius_m)
         if sid >= 0 and sid != prev_sid:
             # For a discontinuity, the first in-radius fix has no approach bracket.
             events[n, 0], events[n, 1], events[n, 2] = p.route, sid, track

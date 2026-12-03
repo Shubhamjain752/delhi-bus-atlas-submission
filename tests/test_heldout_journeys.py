@@ -123,3 +123,11 @@ class PassageIndex(unittest.TestCase):
         self.assertEqual(found[0][2], found[1][2])
         self.assertNotEqual(found[1][2], found[2][2])
         self.assertNotEqual(found[2][2], found[3][2])
+
+        # The second fix is roughly 46 m from A. Widening an audit must
+        # leave the registered 45 m result reproducible.
+        near = np.array([fix(1500, 76.999), fix(1520, 77.00047)], dtype=FIX)
+        for radius, expected in [(50, [10]), (45, [])]:
+            empty = Dict.empty(types.uint64, types.UniTuple(types.int64, 7))
+            entries = identify(near, grid, empty, np.zeros(1, dtype="i8"), radius)
+            self.assertEqual(entries[:, 1].tolist(), expected)

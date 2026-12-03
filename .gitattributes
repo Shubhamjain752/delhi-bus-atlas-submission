@@ -1,0 +1,6 @@
+# Preserve the original bytes of CSV evidence referenced by published SHA-256 digests.
+docs/november-pickup-revision-cases.csv -text diff whitespace=trailing-space,cr-at-eol
+docs/promon-journey-times.csv -text diff whitespace=trailing-space,cr-at-eol
+docs/promon-baseline-journey-times.csv -text diff whitespace=trailing-space,cr-at-eol
+tools/promon_journey_times.py text eol=lf
+tools/promon_boarding_checks.py text eol=lf

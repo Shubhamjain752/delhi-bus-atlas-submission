@@ -1,0 +1,63 @@
+case,walk,start,end,start_platform,end_platform,raftaar_bus_legs,standard_cap_m,mapped_m,within_atlas_cap,first_pickup_error_atlas,first_pickup_error_raftaar
+confirm-city-22-00,access,"28.67449, 77.13252",Shivaji Park,,1232,2,1100,172,True,0.33,8.83
+confirm-city-22-00,transfer,Dhaula Kuan (Ring Road),Dhaula Kuan (Ring Road),2944,2944,2,220,0,True,0.33,8.83
+confirm-city-22-00,egress,ISTM / JNU,"28.55235, 77.17910",2952,,2,1100,,False,0.33,8.83
+confirm-city-22-01,access,"28.69663, 77.21355",INS Hostel,,258,2,1100,220,True,1.8,6.74
+confirm-city-22-01,transfer,ISBT Nityanand Marg,ISBT Nityanand Marg,4880,115,2,220,964,False,1.8,6.74
+confirm-city-22-01,egress,Surya Nagar (Gazipur Road),"28.66774, 77.32187",908,,2,1100,325,True,1.8,6.74
+confirm-city-22-06,access,"28.61238, 77.21343",National Muesum,,3018,2,1100,,False,26.89,4.12
+confirm-city-22-06,transfer,SJ Airport,SJ Airport,2397,2397,2,220,0,True,26.89,4.12
+confirm-city-22-06,egress,AIIMS / Safdurjung Hospital,"28.56533, 77.20013",3004,,2,1100,,False,26.89,4.12
+confirm-city-22-07,access,"28.66260, 77.13976",New Moti Nagar B Block,,1441,1,1100,162,True,6.47,10.22
+confirm-city-22-07,egress,Nangloi JJ Colony 3 / SURAJMAL STADIUM,"28.68083, 77.07081",163,,1,1100,,False,6.47,10.22
+confirm-city-22-10,access,"28.62048, 77.09173",C2B Janak Puri /Bharati College,,3635,2,1100,484,True,6.87,3.87
+confirm-city-22-10,transfer,Uttam Nagar / A1 Janakpuri (Pankha Road),Uttam Nagar Terminal / Uttam Nagar East Metro Station,8112,5020,2,220,426,False,6.87,3.87
+confirm-city-22-10,egress,Kiran Garden,"28.62032, 77.05021",4050,,2,1100,504,True,6.87,3.87
+confirm-city-23-00,access,"28.67445, 77.28551",Shahdara Terminal,,7829,1,1100,,False,2.23,2.46
+confirm-city-23-00,egress,Shakarpur Crossing,"28.63466, 77.28364",2194,,1,1100,,False,2.23,2.46
+confirm-city-23-05,access,"28.66779, 77.22441",ISBT Nityanand Marg,,115,3,1100,1001,True,0.07,1.77
+confirm-city-23-05,transfer,Azadpur Terminal,Azadpur Terminal,7587,7587,3,220,0,True,0.07,1.77
+confirm-city-23-05,transfer,Shalimar Bagh Crossing Ring Road,Shalimar Bagh Crossing Ring Road,221,221,3,220,0,True,0.07,1.77
+confirm-city-23-05,egress,Ashok Vihar BA Block / Ashok Vihar Phase-2,"28.69615, 77.17180",1620,,3,1100,222,True,0.07,1.77
+confirm-city-23-09,access,"28.62514, 76.96814",Baba Haridass Nagar,,3180,3,1100,,False,1.63,3.0
+confirm-city-23-09,transfer,Najafghar Health Centre,Najafghar Health Centre,3186,3186,3,220,0,True,1.63,3.0
+confirm-city-23-09,transfer,Tilak Nagar Crossing,Tilak Nagar Crossing,1250,1250,3,220,0,True,1.63,3.0
+confirm-city-23-09,egress,Tagore Garden,"28.64805, 77.11605",2705,,3,1100,449,True,1.63,3.0
+confirm-city-23-14,access,"28.64223, 77.24058",GOLCHA CINEMA,,4824,3,1100,144,True,7.88,0.32
+confirm-city-23-14,transfer,Zoo,Zoo,2620,2620,3,220,0,True,7.88,0.32
+confirm-city-23-14,transfer,Central School (MCKR),Central School (MCKR),7937,7937,3,220,0,True,7.88,0.32
+confirm-city-23-14,egress,Sheikh Sarai Phase II / Shaheed Bhagat Singh College,"28.53307, 77.23255",7958,,3,1100,150,True,7.88,0.32
+confirm-city-23-15,access,"28.66461, 77.25708",Yamuna Bridge East / Bulland Masjid Shastri Park,,2055,2,1100,738,True,2.26,42.93
+confirm-city-23-15,transfer,Shastri Park GT Road,Shastri Park GT Road,7705,7690,2,220,45,True,2.26,42.93
+confirm-city-23-15,egress,Gamri /  Garhi Maidu,"28.69847, 77.25615",7182,,2,1100,,False,2.26,42.93
+confirm-city-23-17,access,"28.77338, 77.10500",Rishi Dharmarth Chikitsalaya,,7712,1,1100,176,True,6.26,38.14
+confirm-city-23-17,egress,Sannoth Village,"28.82089, 77.07432",690,,1,1100,1099,True,6.26,38.14
+confirm-city-24-00,access,"28.67625, 77.31207",Dilshad Garden GT Road,,939,3,1100,70,True,2.41,34.64
+confirm-city-24-00,transfer,ISBT Nitayanand Marg / KASHMERE GATE METRO STATION GATE 3,ISBT Nityanand Marg,4232,115,3,220,338,False,2.41,34.64
+confirm-city-24-00,transfer,Mall Road Ring Road,Social Works School,278,4369,3,220,167,True,2.41,34.64
+confirm-city-24-00,egress,Hansraj College / Malka Ganj,"28.67855, 77.20950",4374,,3,1100,36,True,2.41,34.64
+confirm-city-24-01,access,"28.63925, 77.23978",Delhi Gate (JLN Marg),,1555,2,1100,90,True,0.91,0.11
+confirm-city-24-01,transfer,Karol Bagh Terminal,Faiz Road,1396,3759,2,220,259,False,0.91,0.11
+confirm-city-24-01,egress,Karol Bagh Metro Station,"28.64299, 77.18901",2245,,2,1100,157,True,0.91,0.11
+confirm-city-24-02,access,"28.70561, 77.12300",Rohini Sec 7/8/9 Crossing,,20,2,1100,1300,False,9.04,0.91
+confirm-city-24-02,transfer,SHADIPUR DTC COLONY METRO STATION,SHADIPUR DTC COLONY METRO STATION,1872,1872,2,220,0,True,9.04,0.91
+confirm-city-24-02,egress,Talkatora Road,"28.62356, 77.20010",1746,,2,1100,184,True,9.04,0.91
+confirm-city-24-04,access,"28.79694, 77.13463",Alipur Village GT Road,,298,3,1100,537,True,11.99,9.73
+confirm-city-24-04,transfer,Jahangirpuri Metro Station GT Road,Jahangirpuri Metro Station GT Road,7594,7594,3,220,0,True,11.99,9.73
+confirm-city-24-04,transfer,Shalimar Bagh Crossing Ring Road,Shalimar Bagh Crossing Ring Road,221,221,3,220,0,True,11.99,9.73
+confirm-city-24-04,egress,Laxmi Bai College,"28.68039, 77.17681",4895,,3,1100,,False,11.99,9.73
+confirm-city-24-05,access,"28.65216, 77.14018",Moti Nagar Market,,2712,3,1100,,False,48.7,2.0
+confirm-city-24-05,transfer,Moti Nagar / MOTI NAGAR METRO STATION,Karampura Terminal,2682,1440,3,220,,False,48.7,2.0
+confirm-city-24-05,transfer,Shakurpur village/Shiv Mandir,Shakurpur village/Shiv Mandir,1235,1235,3,220,0,True,48.7,2.0
+confirm-city-24-05,egress,Mahindra Park Road No44 / Mahindra Park,"28.68506, 77.12696",4345,,3,1100,1080,True,48.7,2.0
+confirm-city-24-09,access,"28.70153, 77.13344",Pitampura J&D Block,,7549,2,1100,,False,7.41,1.74
+confirm-city-24-09,transfer,KENDRIYA TERMINAL / Gurudwara Rakab Gunj,Kendriya Terminal (Pt. Pant Marg),1747,1662,2,220,169,True,7.41,1.74
+confirm-city-24-09,egress,Firoz Shah Road,"28.62213, 77.22099",1666,,2,1100,,False,7.41,1.74
+confirm-city-24-11,access,"28.73195, 77.15989",Mukarba Chowk Flyover,,7724,2,1100,,False,35.98,6.95
+confirm-city-24-11,transfer,B Block Yamuna Vihar,Yamuna Vihar B-Block,1476,9210,2,220,57,True,35.98,6.95
+confirm-city-24-11,egress,Babu Nagar,"28.71445, 77.27877",9033,,2,1100,231,True,35.98,6.95
+confirm-city-24-13,access,"28.66255, 77.31886",Ram Prastha Temple,,7701,1,1100,,False,23.21,1.28
+confirm-city-24-13,egress,Gagan Cinema,"28.69650, 77.31545",7792,,1,1100,,False,23.21,1.28
+confirm-city-24-14,access,"28.62718, 77.21750",Regal / Palika Kendra,,5099,2,1100,,False,0.88,0.88
+confirm-city-24-14,transfer,Kidwai nagar,Kidwai nagar,2398,2398,2,220,0,True,0.88,0.88
+confirm-city-24-14,egress,Hauz Khas,"28.55236, 77.20465",3007,,2,1100,2316,False,0.88,0.88

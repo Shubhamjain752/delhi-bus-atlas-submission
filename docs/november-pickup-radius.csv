@@ -1,0 +1,1219 @@
+case,sample,planner,information,registered_error_min,radius_m,signed_error_min,outcome,observed_line,board_lower_IST,board_upper_IST
+confirm-busy-22-00,busy,previous Atlas,planning_ahead,-20.725,50,-20.725,same_bus_exit_unobserved,114ADOWN,2026-11-22T15:08:43+05:30,2026-11-22T15:09:16+05:30
+confirm-busy-22-00,busy,revised Atlas,planning_ahead,4.358333333333333,50,4.358333333333333,same_bus_exit_unobserved,174DOWN,2026-11-22T14:48:52+05:30,2026-11-22T14:49:25+05:30
+confirm-busy-22-00,busy,Raftaar,planning_ahead,2.8583333333333334,50,2.8583333333333334,same_bus_exit_unobserved,174DOWN,2026-11-22T14:48:52+05:30,2026-11-22T14:49:25+05:30
+confirm-busy-22-00,busy,submitted Atlas,planning_ahead,-3.925,50,-3.925,same_bus_exit_unobserved,174DOWN,2026-11-22T14:48:52+05:30,2026-11-22T14:49:25+05:30
+confirm-busy-22-01,busy,previous Atlas,planning_ahead,5.316666666666666,50,5.775,same_bus_exit_unobserved,890DOWN,2026-11-22T14:41:27+05:30,2026-11-22T14:42:00+05:30
+confirm-busy-22-01,busy,revised Atlas,planning_ahead,5.316666666666666,50,5.775,same_bus_exit_unobserved,890DOWN,2026-11-22T14:41:27+05:30,2026-11-22T14:42:00+05:30
+confirm-busy-22-01,busy,Raftaar,planning_ahead,-22.766666666666666,50,-22.766666666666666,same_bus_exit_unobserved,740EXTDOWN,2026-11-22T14:59:17+05:30,2026-11-22T14:59:39+05:30
+confirm-busy-22-01,busy,submitted Atlas,planning_ahead,-28.416666666666668,50,-28.416666666666668,same_bus_exit_unobserved,740EXTDOWN,2026-11-22T14:59:17+05:30,2026-11-22T14:59:39+05:30
+confirm-busy-22-02,busy,previous Atlas,planning_ahead,4.1,50,4.1,complete,511AUP,2026-11-22T14:40:02+05:30,2026-11-22T14:40:46+05:30
+confirm-busy-22-02,busy,revised Atlas,planning_ahead,4.1,50,4.1,complete,511AUP,2026-11-22T14:40:02+05:30,2026-11-22T14:40:46+05:30
+confirm-busy-22-02,busy,Raftaar,planning_ahead,3.3,50,3.3,complete,511AUP,2026-11-22T14:40:02+05:30,2026-11-22T14:40:46+05:30
+confirm-busy-22-02,busy,submitted Atlas,planning_ahead,-36.425,50,-36.425,complete,523DOWN,2026-11-22T15:15:32+05:30,2026-11-22T15:16:05+05:30
+confirm-busy-22-03,busy,previous Atlas,planning_ahead,-2.4916666666666667,50,-2.4916666666666667,same_bus_exit_unobserved,185DOWN,2026-11-22T14:42:43+05:30,2026-11-22T14:43:16+05:30
+confirm-busy-22-03,busy,revised Atlas,planning_ahead,-2.4916666666666667,50,-2.4916666666666667,same_bus_exit_unobserved,185DOWN,2026-11-22T14:42:43+05:30,2026-11-22T14:43:16+05:30
+confirm-busy-22-03,busy,Raftaar,planning_ahead,-3.9916666666666667,50,-3.9916666666666667,same_bus_exit_unobserved,185DOWN,2026-11-22T14:42:43+05:30,2026-11-22T14:43:16+05:30
+confirm-busy-22-03,busy,submitted Atlas,planning_ahead,-88.65,50,,pickup_seen_without_approach,,,2026-11-22T15:12:00+05:30
+confirm-busy-22-04,busy,previous Atlas,planning_ahead,-3.6333333333333333,50,-3.6333333333333333,same_bus_exit_unobserved,392STLUP,2026-11-22T14:41:57+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-04,busy,revised Atlas,planning_ahead,-3.6333333333333333,50,-3.6333333333333333,same_bus_exit_unobserved,392STLUP,2026-11-22T14:41:57+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-04,busy,Raftaar,planning_ahead,-2.1333333333333333,50,-2.1333333333333333,same_bus_exit_unobserved,392STLUP,2026-11-22T14:41:57+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-04,busy,submitted Atlas,planning_ahead,-117.15,50,-117.15,complete,974UP,2026-11-22T16:34:26+05:30,2026-11-22T16:34:48+05:30
+confirm-busy-22-05,busy,previous Atlas,planning_ahead,-3.6416666666666666,50,-3.6416666666666666,complete,473DOWN,2026-11-22T14:36:52+05:30,2026-11-22T14:37:25+05:30
+confirm-busy-22-05,busy,revised Atlas,planning_ahead,-3.6416666666666666,50,-3.6416666666666666,complete,473DOWN,2026-11-22T14:36:52+05:30,2026-11-22T14:37:25+05:30
+confirm-busy-22-05,busy,Raftaar,planning_ahead,-0.8416666666666667,50,-0.8416666666666667,complete,473DOWN,2026-11-22T14:36:52+05:30,2026-11-22T14:37:25+05:30
+confirm-busy-22-05,busy,submitted Atlas,planning_ahead,-92.99166666666666,50,-92.99166666666666,same_bus_exit_unobserved,243UP,2026-11-22T16:07:34+05:30,2026-11-22T16:08:07+05:30
+confirm-busy-22-06,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:37:21+05:30
+confirm-busy-22-06,busy,revised Atlas,planning_ahead,-0.016666666666666666,50,-0.016666666666666666,same_bus_exit_unobserved,TMS(+)UP,2026-11-22T14:42:20+05:30,2026-11-22T14:42:42+05:30
+confirm-busy-22-06,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:37:21+05:30
+confirm-busy-22-06,busy,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:37:21+05:30
+confirm-busy-22-07,busy,previous Atlas,planning_ahead,0.13333333333333333,50,0.13333333333333333,same_bus_exit_unobserved,165ADOWN,2026-11-22T14:48:11+05:30,2026-11-22T14:48:33+05:30
+confirm-busy-22-07,busy,revised Atlas,planning_ahead,0.13333333333333333,50,0.13333333333333333,same_bus_exit_unobserved,165ADOWN,2026-11-22T14:48:11+05:30,2026-11-22T14:48:33+05:30
+confirm-busy-22-07,busy,Raftaar,planning_ahead,2.7333333333333334,50,2.7333333333333334,same_bus_exit_unobserved,165ADOWN,2026-11-22T14:48:11+05:30,2026-11-22T14:48:33+05:30
+confirm-busy-22-07,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-08,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:30:04+05:30
+confirm-busy-22-08,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:30:04+05:30
+confirm-busy-22-08,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:30:04+05:30
+confirm-busy-22-08,busy,submitted Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T15:30:40+05:30,2026-11-22T15:31:02+05:30
+confirm-busy-22-09,busy,previous Atlas,planning_ahead,4.633333333333334,50,4.633333333333334,same_bus_exit_unobserved,D-3902DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-09,busy,revised Atlas,planning_ahead,4.633333333333334,50,4.633333333333334,same_bus_exit_unobserved,D-3902DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-09,busy,Raftaar,planning_ahead,-4.066666666666666,50,-4.066666666666666,same_bus_exit_unobserved,D-3902DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-09,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-10,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:44:57+05:30
+confirm-busy-22-10,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:44:57+05:30
+confirm-busy-22-10,busy,Raftaar,planning_ahead,-5.366666666666666,50,-5.366666666666666,same_bus_exit_unobserved,525STLDOWN,2026-11-22T14:54:41+05:30,2026-11-22T14:55:03+05:30
+confirm-busy-22-10,busy,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:44:57+05:30
+confirm-busy-22-11,busy,previous Atlas,planning_ahead,-1.6416666666666666,50,-1.6416666666666666,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-11,busy,revised Atlas,planning_ahead,-1.6416666666666666,50,-1.6416666666666666,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-11,busy,Raftaar,planning_ahead,-3.341666666666667,50,-3.341666666666667,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-11,busy,submitted Atlas,planning_ahead,-5.275,50,-5.275,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-12,busy,previous Atlas,planning_ahead,-17.775,50,-17.775,same_bus_exit_unobserved,991STLDOWN,2026-11-22T15:04:00+05:30,2026-11-22T15:04:33+05:30
+confirm-busy-22-12,busy,revised Atlas,planning_ahead,-17.775,50,-17.775,same_bus_exit_unobserved,991STLDOWN,2026-11-22T15:04:00+05:30,2026-11-22T15:04:33+05:30
+confirm-busy-22-12,busy,Raftaar,planning_ahead,-15.675,50,-15.675,same_bus_exit_unobserved,991STLDOWN,2026-11-22T15:04:00+05:30,2026-11-22T15:04:33+05:30
+confirm-busy-22-12,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-13,busy,previous Atlas,planning_ahead,-2.3333333333333335,50,-2.3333333333333335,same_bus_exit_unobserved,761UP,2026-11-22T14:36:12+05:30,2026-11-22T14:36:56+05:30
+confirm-busy-22-13,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:36:59+05:30
+confirm-busy-22-13,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T14:36:12+05:30,2026-11-22T14:36:56+05:30
+confirm-busy-22-13,busy,submitted Atlas,planning_ahead,-2.3333333333333335,50,-2.3333333333333335,same_bus_exit_unobserved,761UP,2026-11-22T14:36:12+05:30,2026-11-22T14:36:56+05:30
+confirm-busy-22-14,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T14:52:00+05:30,2026-11-22T14:52:22+05:30
+confirm-busy-22-14,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T14:52:00+05:30,2026-11-22T14:52:22+05:30
+confirm-busy-22-14,busy,Raftaar,planning_ahead,-4.483333333333333,50,-4.483333333333333,same_bus_exit_unobserved,ML06STLUP,2026-11-22T14:52:00+05:30,2026-11-22T14:52:22+05:30
+confirm-busy-22-14,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-15,busy,previous Atlas,planning_ahead,-0.38333333333333336,50,-0.38333333333333336,complete,929DOWN,2026-11-22T14:52:42+05:30,2026-11-22T14:53:04+05:30
+confirm-busy-22-15,busy,revised Atlas,planning_ahead,-0.38333333333333336,50,-0.38333333333333336,complete,929DOWN,2026-11-22T14:52:42+05:30,2026-11-22T14:53:04+05:30
+confirm-busy-22-15,busy,Raftaar,planning_ahead,-1.1833333333333333,50,-1.1833333333333333,complete,929DOWN,2026-11-22T14:52:42+05:30,2026-11-22T14:53:04+05:30
+confirm-busy-22-15,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-16,busy,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-16,busy,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-16,busy,Raftaar,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-16,busy,submitted Atlas,planning_ahead,-120.15,50,-15.916666666666666,same_bus_exit_unobserved,979UP,2026-11-22T14:53:33+05:30,2026-11-22T14:53:55+05:30
+confirm-busy-22-17,busy,previous Atlas,planning_ahead,3.3,50,3.3,same_bus_exit_unobserved,832UP,2026-11-22T14:49:55+05:30,2026-11-22T14:50:29+05:30
+confirm-busy-22-17,busy,revised Atlas,planning_ahead,3.3,50,3.3,same_bus_exit_unobserved,832UP,2026-11-22T14:49:55+05:30,2026-11-22T14:50:29+05:30
+confirm-busy-22-17,busy,Raftaar,planning_ahead,2.2,50,2.2,same_bus_exit_unobserved,832UP,2026-11-22T14:49:55+05:30,2026-11-22T14:50:29+05:30
+confirm-busy-22-17,busy,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:18:10+05:30
+confirm-busy-22-18,busy,previous Atlas,planning_ahead,3.0166666666666666,50,3.0166666666666666,same_bus_exit_unobserved,774DOWN,2026-11-22T14:46:18+05:30,2026-11-22T14:46:40+05:30
+confirm-busy-22-18,busy,revised Atlas,planning_ahead,3.0166666666666666,50,3.0166666666666666,same_bus_exit_unobserved,774DOWN,2026-11-22T14:46:18+05:30,2026-11-22T14:46:40+05:30
+confirm-busy-22-18,busy,Raftaar,planning_ahead,1.6166666666666667,50,1.6166666666666667,same_bus_exit_unobserved,774DOWN,2026-11-22T14:46:18+05:30,2026-11-22T14:46:40+05:30
+confirm-busy-22-18,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-19,busy,previous Atlas,planning_ahead,-48.84166666666667,50,-48.84166666666667,complete,721UP,2026-11-22T15:28:04+05:30,2026-11-22T15:28:37+05:30
+confirm-busy-22-19,busy,revised Atlas,planning_ahead,-48.84166666666667,50,-48.84166666666667,complete,721UP,2026-11-22T15:28:04+05:30,2026-11-22T15:28:37+05:30
+confirm-busy-22-19,busy,Raftaar,planning_ahead,-47.94166666666667,50,-47.94166666666667,complete,721UP,2026-11-22T15:28:04+05:30,2026-11-22T15:28:37+05:30
+confirm-busy-22-19,busy,submitted Atlas,planning_ahead,-52.175,50,-52.175,complete,721UP,2026-11-22T15:28:04+05:30,2026-11-22T15:28:37+05:30
+confirm-busy-22-20,busy,previous Atlas,planning_ahead,-23.991666666666667,50,-23.625,complete,972EXDOWN,2026-11-22T14:56:51+05:30,2026-11-22T14:57:24+05:30
+confirm-busy-22-20,busy,revised Atlas,planning_ahead,-23.991666666666667,50,-23.625,complete,972EXDOWN,2026-11-22T14:56:51+05:30,2026-11-22T14:57:24+05:30
+confirm-busy-22-20,busy,Raftaar,planning_ahead,-22.391666666666666,50,-22.025,complete,972EXDOWN,2026-11-22T14:56:51+05:30,2026-11-22T14:57:24+05:30
+confirm-busy-22-20,busy,submitted Atlas,planning_ahead,-41.791666666666664,50,-41.791666666666664,same_bus_exit_unobserved,174DOWN,2026-11-22T15:15:33+05:30,2026-11-22T15:16:06+05:30
+confirm-busy-22-21,busy,previous Atlas,planning_ahead,-2.5416666666666665,50,-2.5416666666666665,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-21,busy,revised Atlas,planning_ahead,-2.5416666666666665,50,-2.5416666666666665,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-21,busy,Raftaar,planning_ahead,-6.641666666666667,50,-6.641666666666667,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-21,busy,submitted Atlas,planning_ahead,-8.458333333333334,50,-8.458333333333334,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-22,busy,previous Atlas,planning_ahead,11.591666666666667,50,11.591666666666667,complete,185DOWN,2026-11-22T14:47:38+05:30,2026-11-22T14:48:11+05:30
+confirm-busy-22-22,busy,revised Atlas,planning_ahead,11.591666666666667,50,11.591666666666667,complete,185DOWN,2026-11-22T14:47:38+05:30,2026-11-22T14:48:11+05:30
+confirm-busy-22-22,busy,Raftaar,planning_ahead,-1.1,50,-1.1,same_bus_exit_unobserved,901DOWN,2026-11-22T14:46:19+05:30,2026-11-22T14:46:41+05:30
+confirm-busy-22-22,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-23,busy,previous Atlas,planning_ahead,-67.88333333333334,50,-53.68333333333333,same_bus_exit_unobserved,ML06STLDOWN,2026-11-22T15:33:00+05:30,2026-11-22T15:33:22+05:30
+confirm-busy-22-23,busy,revised Atlas,planning_ahead,-67.88333333333334,50,-53.68333333333333,same_bus_exit_unobserved,ML06STLDOWN,2026-11-22T15:33:00+05:30,2026-11-22T15:33:22+05:30
+confirm-busy-22-23,busy,Raftaar,planning_ahead,-67.18333333333334,50,-52.983333333333334,same_bus_exit_unobserved,ML06STLDOWN,2026-11-22T15:33:00+05:30,2026-11-22T15:33:22+05:30
+confirm-busy-22-23,busy,submitted Atlas,planning_ahead,-73.175,50,-73.175,complete,ML06DOWN,2026-11-22T15:50:29+05:30,2026-11-22T15:51:02+05:30
+confirm-busy-22-24,busy,previous Atlas,planning_ahead,1.6333333333333333,50,1.6333333333333333,complete,410DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-24,busy,revised Atlas,planning_ahead,1.6333333333333333,50,1.6333333333333333,complete,410DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-24,busy,Raftaar,planning_ahead,-11.033333333333333,50,-11.033333333333333,complete,427STLUP,2026-11-22T14:58:33+05:30,2026-11-22T14:58:55+05:30
+confirm-busy-22-24,busy,submitted Atlas,planning_ahead,-16.966666666666665,50,-16.966666666666665,complete,427STLUP,2026-11-22T14:58:33+05:30,2026-11-22T14:58:55+05:30
+confirm-busy-22-25,busy,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-25,busy,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-25,busy,Raftaar,planning_ahead,1.8916666666666666,50,1.8916666666666666,same_bus_exit_unobserved,ML06STLUP,2026-11-22T14:35:27+05:30,2026-11-22T14:36:22+05:30
+confirm-busy-22-25,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-26,busy,previous Atlas,planning_ahead,-97.90833333333333,50,-97.90833333333333,same_bus_exit_unobserved,144DOWN,2026-11-22T16:08:48+05:30,2026-11-22T16:09:21+05:30
+confirm-busy-22-26,busy,revised Atlas,planning_ahead,-3.8916666666666666,50,-3.8916666666666666,same_bus_exit_unobserved,139DOWN,2026-11-22T14:39:07+05:30,2026-11-22T14:39:40+05:30
+confirm-busy-22-26,busy,Raftaar,planning_ahead,-7.191666666666666,50,-7.191666666666666,same_bus_exit_unobserved,139DOWN,2026-11-22T14:39:07+05:30,2026-11-22T14:39:40+05:30
+confirm-busy-22-26,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-27,busy,previous Atlas,planning_ahead,-2.0083333333333333,50,-2.0083333333333333,same_bus_exit_unobserved,944ASTLUP,2026-11-22T14:59:14+05:30,2026-11-22T14:59:47+05:30
+confirm-busy-22-27,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T14:59:14+05:30,2026-11-22T14:59:47+05:30
+confirm-busy-22-27,busy,Raftaar,planning_ahead,-9.408333333333333,50,-9.408333333333333,same_bus_exit_unobserved,944ASTLUP,2026-11-22T14:59:14+05:30,2026-11-22T14:59:47+05:30
+confirm-busy-22-27,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-28,busy,previous Atlas,planning_ahead,-36.375,50,-36.375,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-28,busy,revised Atlas,planning_ahead,-36.375,50,-36.375,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-28,busy,Raftaar,planning_ahead,-31.708333333333332,50,-31.708333333333332,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-28,busy,submitted Atlas,planning_ahead,-36.375,50,-36.375,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-29,busy,previous Atlas,planning_ahead,-20.608333333333334,50,,readiness_overlaps_pickup_interval,,2026-11-22T14:35:35+05:30,2026-11-22T14:36:19+05:30
+confirm-busy-22-29,busy,revised Atlas,planning_ahead,-20.608333333333334,50,,readiness_overlaps_pickup_interval,,2026-11-22T14:35:35+05:30,2026-11-22T14:36:19+05:30
+confirm-busy-22-29,busy,Raftaar,planning_ahead,-11.508333333333333,50,,readiness_overlaps_pickup_interval,,2026-11-22T14:35:35+05:30,2026-11-22T14:36:19+05:30
+confirm-busy-22-29,busy,submitted Atlas,planning_ahead,-31.158333333333335,50,-31.158333333333335,same_bus_exit_unobserved,434UP,2026-11-22T15:11:18+05:30,2026-11-22T15:11:51+05:30
+confirm-busy-22-30,busy,previous Atlas,planning_ahead,0.65,50,0.65,same_bus_exit_unobserved,825ASTLUP,2026-11-22T14:38:40+05:30,2026-11-22T14:39:02+05:30
+confirm-busy-22-30,busy,revised Atlas,planning_ahead,0.65,50,0.65,same_bus_exit_unobserved,825ASTLUP,2026-11-22T14:38:40+05:30,2026-11-22T14:39:02+05:30
+confirm-busy-22-30,busy,Raftaar,planning_ahead,6.75,50,6.75,same_bus_exit_unobserved,825ASTLUP,2026-11-22T14:38:40+05:30,2026-11-22T14:39:02+05:30
+confirm-busy-22-30,busy,submitted Atlas,planning_ahead,-54.166666666666664,50,-54.166666666666664,same_bus_exit_unobserved,D-9907UP,2026-11-22T15:35:32+05:30,2026-11-22T15:36:16+05:30
+confirm-busy-22-31,busy,previous Atlas,planning_ahead,-2.1083333333333334,50,-2.1083333333333334,same_bus_exit_unobserved,106DOWN,2026-11-22T14:44:20+05:30,2026-11-22T14:44:53+05:30
+confirm-busy-22-31,busy,revised Atlas,planning_ahead,-2.1083333333333334,50,-2.1083333333333334,same_bus_exit_unobserved,106DOWN,2026-11-22T14:44:20+05:30,2026-11-22T14:44:53+05:30
+confirm-busy-22-31,busy,Raftaar,planning_ahead,-0.8083333333333333,50,-0.8083333333333333,same_bus_exit_unobserved,106DOWN,2026-11-22T14:44:20+05:30,2026-11-22T14:44:53+05:30
+confirm-busy-22-31,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-32,busy,previous Atlas,planning_ahead,-71.30833333333334,50,-71.30833333333334,complete,753DOWN,2026-11-22T15:47:42+05:30,2026-11-22T15:48:15+05:30
+confirm-busy-22-32,busy,revised Atlas,planning_ahead,8.941666666666666,50,8.941666666666666,complete,775EDOWN,2026-11-22T14:36:17+05:30,2026-11-22T14:36:50+05:30
+confirm-busy-22-32,busy,Raftaar,planning_ahead,4.641666666666667,50,4.641666666666667,complete,775EDOWN,2026-11-22T14:36:17+05:30,2026-11-22T14:36:50+05:30
+confirm-busy-22-32,busy,submitted Atlas,planning_ahead,-13.958333333333334,50,-13.958333333333334,same_bus_exit_unobserved,721DOWN,2026-11-22T14:48:07+05:30,2026-11-22T14:48:40+05:30
+confirm-busy-22-33,busy,previous Atlas,planning_ahead,-8.7,50,-8.7,same_bus_exit_unobserved,978STLDOWN,2026-11-22T14:41:01+05:30,2026-11-22T14:41:23+05:30
+confirm-busy-22-33,busy,revised Atlas,planning_ahead,-8.7,50,-8.7,same_bus_exit_unobserved,978STLDOWN,2026-11-22T14:41:01+05:30,2026-11-22T14:41:23+05:30
+confirm-busy-22-33,busy,Raftaar,planning_ahead,-6.1,50,-6.1,same_bus_exit_unobserved,978STLDOWN,2026-11-22T14:41:01+05:30,2026-11-22T14:41:23+05:30
+confirm-busy-22-33,busy,submitted Atlas,planning_ahead,-18.741666666666667,50,-18.741666666666667,same_bus_exit_unobserved,978UP,2026-11-22T14:53:00+05:30,2026-11-22T14:53:33+05:30
+confirm-busy-22-34,busy,previous Atlas,planning_ahead,8.608333333333333,50,8.608333333333333,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-34,busy,revised Atlas,planning_ahead,8.608333333333333,50,8.608333333333333,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-34,busy,Raftaar,planning_ahead,2.0083333333333333,50,2.0083333333333333,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-34,busy,submitted Atlas,planning_ahead,1.725,50,1.725,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-35,busy,previous Atlas,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-35,busy,revised Atlas,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-35,busy,Raftaar,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-35,busy,submitted Atlas,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-36,busy,previous Atlas,planning_ahead,-4.25,50,-4.25,complete,124UP,2026-11-22T14:57:34+05:30,2026-11-22T14:57:56+05:30
+confirm-busy-22-36,busy,revised Atlas,planning_ahead,-4.25,50,-4.25,complete,124UP,2026-11-22T14:57:34+05:30,2026-11-22T14:57:56+05:30
+confirm-busy-22-36,busy,Raftaar,planning_ahead,-5.05,50,-5.05,complete,124UP,2026-11-22T14:57:34+05:30,2026-11-22T14:57:56+05:30
+confirm-busy-22-36,busy,submitted Atlas,planning_ahead,-28.8,50,-28.8,complete,138UP,2026-11-22T15:18:06+05:30,2026-11-22T15:18:50+05:30
+confirm-busy-22-37,busy,previous Atlas,planning_ahead,-8.816666666666666,50,-8.816666666666666,complete,990CUP,2026-11-22T14:47:08+05:30,2026-11-22T14:47:30+05:30
+confirm-busy-22-37,busy,revised Atlas,planning_ahead,-8.816666666666666,50,-8.816666666666666,complete,990CUP,2026-11-22T14:47:08+05:30,2026-11-22T14:47:30+05:30
+confirm-busy-22-37,busy,Raftaar,planning_ahead,-7.216666666666667,50,-7.216666666666667,complete,990CUP,2026-11-22T14:47:08+05:30,2026-11-22T14:47:30+05:30
+confirm-busy-22-37,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-38,busy,previous Atlas,planning_ahead,-3.841666666666667,50,-3.841666666666667,complete,990CUP,2026-11-22T14:39:04+05:30,2026-11-22T14:39:37+05:30
+confirm-busy-22-38,busy,revised Atlas,planning_ahead,-3.841666666666667,50,-3.841666666666667,complete,990CUP,2026-11-22T14:39:04+05:30,2026-11-22T14:39:37+05:30
+confirm-busy-22-38,busy,Raftaar,planning_ahead,-3.2416666666666667,50,-3.2416666666666667,complete,990CUP,2026-11-22T14:39:04+05:30,2026-11-22T14:39:37+05:30
+confirm-busy-22-38,busy,submitted Atlas,planning_ahead,-116.13333333333334,50,-116.13333333333334,same_bus_exit_unobserved,116AUP2,2026-11-22T16:28:11+05:30,2026-11-22T16:28:33+05:30
+confirm-busy-22-39,busy,previous Atlas,planning_ahead,0.975,50,0.975,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-22T14:31:15+05:30,2026-11-22T14:31:48+05:30
+confirm-busy-22-39,busy,revised Atlas,planning_ahead,0.975,50,0.975,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-22T14:31:15+05:30,2026-11-22T14:31:48+05:30
+confirm-busy-22-39,busy,Raftaar,planning_ahead,2.275,50,2.275,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-22T14:31:15+05:30,2026-11-22T14:31:48+05:30
+confirm-busy-22-39,busy,submitted Atlas,planning_ahead,-9.091666666666667,50,-9.091666666666667,same_bus_exit_unobserved,836DOWN,2026-11-22T14:41:24+05:30,2026-11-22T14:41:57+05:30
+confirm-city-22-00,general,previous Atlas,planning_ahead,-0.3333333333333333,50,-0.3333333333333333,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-00,general,revised Atlas,planning_ahead,-0.3333333333333333,50,-0.3333333333333333,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-00,general,Raftaar,planning_ahead,8.833333333333334,50,8.833333333333334,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-00,general,submitted Atlas,planning_ahead,-0.3333333333333333,50,-0.3333333333333333,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-01,general,previous Atlas,planning_ahead,-118.175,50,-118.175,complete,193DOWN,2026-11-22T16:29:10+05:30,2026-11-22T16:29:21+05:30
+confirm-city-22-01,general,revised Atlas,planning_ahead,-1.8,50,-1.8,same_bus_exit_unobserved,237UP,2026-11-22T14:39:51+05:30,2026-11-22T14:40:45+05:30
+confirm-city-22-01,general,Raftaar,planning_ahead,6.741666666666666,50,6.741666666666666,same_bus_exit_unobserved,192DOWN,2026-11-22T14:28:53+05:30,2026-11-22T14:29:26+05:30
+confirm-city-22-01,general,submitted Atlas,planning_ahead,-95.65833333333333,50,-95.65833333333333,same_bus_exit_unobserved,143DOWN,2026-11-22T16:11:01+05:30,2026-11-22T16:11:34+05:30
+confirm-city-22-02,general,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:56:03+05:30
+confirm-city-22-02,general,revised Atlas,planning_ahead,,50,-2.433333333333333,same_bus_exit_unobserved,463UP,2026-11-22T14:46:45+05:30,2026-11-22T14:47:07+05:30
+confirm-city-22-02,general,Raftaar,planning_ahead,-9.516666666666667,50,4.133333333333334,same_bus_exit_unobserved,BADARPUR BORDER TO GURGAON UP,2026-11-22T14:31:53+05:30,2026-11-22T14:32:15+05:30
+confirm-city-22-02,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-03,general,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:53:47+05:30
+confirm-city-22-03,general,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:53:47+05:30
+confirm-city-22-03,general,Raftaar,planning_ahead,-30.6,50,-30.6,complete,85UP,2026-11-22T15:09:38+05:30,2026-11-22T15:10:10+05:30
+confirm-city-22-03,general,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T15:53:47+05:30
+confirm-city-22-04,general,previous Atlas,planning_ahead,-4.108333333333333,50,-4.108333333333333,same_bus_exit_unobserved,D-1103DOWN,2026-11-22T14:44:47+05:30,2026-11-22T14:45:20+05:30
+confirm-city-22-04,general,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-04,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:44:55+05:30
+confirm-city-22-04,general,submitted Atlas,planning_ahead,-4.108333333333333,50,-4.108333333333333,same_bus_exit_unobserved,D-1103DOWN,2026-11-22T14:44:47+05:30,2026-11-22T14:45:20+05:30
+confirm-city-22-05,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-05,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-05,general,Raftaar,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-05,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-06,general,previous Atlas,planning_ahead,-40.775,50,-40.775,complete,540UP,2026-11-22T15:20:07+05:30,2026-11-22T15:20:40+05:30
+confirm-city-22-06,general,revised Atlas,planning_ahead,-26.891666666666666,50,-26.891666666666666,same_bus_exit_unobserved,540UP,2026-11-22T15:20:07+05:30,2026-11-22T15:20:40+05:30
+confirm-city-22-06,general,Raftaar,planning_ahead,-4.125,50,-4.125,same_bus_exit_unobserved,522BDOWN,2026-11-22T15:06:08+05:30,2026-11-22T15:06:19+05:30
+confirm-city-22-06,general,submitted Atlas,planning_ahead,-40.775,50,-40.775,complete,540UP,2026-11-22T15:20:07+05:30,2026-11-22T15:20:40+05:30
+confirm-city-22-07,general,previous Atlas,planning_ahead,-20.291666666666668,50,-20.291666666666668,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-07,general,revised Atlas,planning_ahead,6.475,50,6.475,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-07,general,Raftaar,planning_ahead,-10.225,50,-10.225,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-07,general,submitted Atlas,planning_ahead,-20.291666666666668,50,-20.291666666666668,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-08,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-08,general,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-08,general,Raftaar,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-08,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-09,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-09,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-09,general,Raftaar,planning_ahead,-8.916666666666666,50,-8.916666666666666,same_bus_exit_unobserved,740EXTUP,2026-11-22T14:45:21+05:30,2026-11-22T14:46:05+05:30
+confirm-city-22-09,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-10,general,previous Atlas,planning_ahead,-6.866666666666666,50,-6.866666666666666,same_bus_exit_unobserved,776STL-HND-3UP,2026-11-22T14:35:28+05:30,2026-11-22T14:36:12+05:30
+confirm-city-22-10,general,revised Atlas,planning_ahead,-6.866666666666666,50,-6.866666666666666,same_bus_exit_unobserved,776STL-HND-3UP,2026-11-22T14:35:28+05:30,2026-11-22T14:36:12+05:30
+confirm-city-22-10,general,Raftaar,planning_ahead,-3.8666666666666667,50,-3.8666666666666667,same_bus_exit_unobserved,711DOWN,2026-11-22T14:59:17+05:30,2026-11-22T14:59:39+05:30
+confirm-city-22-10,general,submitted Atlas,planning_ahead,-6.866666666666666,50,-6.866666666666666,same_bus_exit_unobserved,776STL-HND-3UP,2026-11-22T14:35:28+05:30,2026-11-22T14:36:12+05:30
+confirm-city-22-11,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-11,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-11,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T14:51:50+05:30
+confirm-city-22-11,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-12,general,previous Atlas,planning_ahead,-3.658333333333333,50,-3.658333333333333,same_bus_exit_unobserved,850DOWN,2026-11-22T15:04:53+05:30,2026-11-22T15:05:26+05:30
+confirm-city-22-12,general,revised Atlas,planning_ahead,-4.15,50,-4.15,same_bus_exit_unobserved,AIRPORT-08DOWN,2026-11-22T14:41:23+05:30,2026-11-22T14:41:55+05:30
+confirm-city-22-12,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-22T16:52:40+05:30
+confirm-city-22-12,general,submitted Atlas,planning_ahead,-33.641666666666666,50,-33.641666666666666,same_bus_exit_unobserved,850DOWN,2026-11-22T15:04:53+05:30,2026-11-22T15:05:26+05:30
+confirm-city-22-13,general,previous Atlas,planning_ahead,0.9083333333333333,50,0.9083333333333333,same_bus_exit_unobserved,764DOWN,2026-11-22T14:37:19+05:30,2026-11-22T14:37:52+05:30
+confirm-city-22-13,general,revised Atlas,planning_ahead,0.9083333333333333,50,0.9083333333333333,same_bus_exit_unobserved,764DOWN,2026-11-22T14:37:19+05:30,2026-11-22T14:37:52+05:30
+confirm-city-22-13,general,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T14:36:53+05:30,2026-11-22T14:37:26+05:30
+confirm-city-22-13,general,submitted Atlas,planning_ahead,8.658333333333333,50,8.658333333333333,same_bus_exit_unobserved,764DOWN,2026-11-22T14:37:19+05:30,2026-11-22T14:37:52+05:30
+confirm-city-22-14,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-14,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-14,general,Raftaar,planning_ahead,-4.025,50,-4.025,complete,764UP,2026-11-22T14:48:57+05:30,2026-11-22T14:49:30+05:30
+confirm-city-22-14,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-15,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-15,general,revised Atlas,planning_ahead,-89.85,50,-89.85,same_bus_exit_unobserved,447UP,2026-11-22T16:24:10+05:30,2026-11-22T16:24:32+05:30
+confirm-city-22-15,general,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-22T15:10:09+05:30,2026-11-22T15:10:20+05:30
+confirm-city-22-15,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-16,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-16,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-16,general,Raftaar,planning_ahead,2.0416666666666665,50,2.0416666666666665,same_bus_exit_unobserved,349UP,2026-11-22T14:38:59+05:30,2026-11-22T14:39:32+05:30
+confirm-city-22-16,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-22-17,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-17,general,revised Atlas,planning_ahead,-0.36666666666666664,50,-0.36666666666666664,complete,307UP,2026-11-22T14:35:30+05:30,2026-11-22T14:36:14+05:30
+confirm-city-22-17,general,Raftaar,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-22T16:19:58+05:30,2026-11-22T16:20:20+05:30
+confirm-city-22-17,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-00,busy,previous Atlas,positions_received_by_departure,-3.6083333333333334,50,-3.6083333333333334,same_bus_exit_unobserved,174DOWN,2026-11-22T14:48:52+05:30,2026-11-22T14:49:25+05:30
+confirm-busy-22-00,busy,revised Atlas,positions_received_by_departure,4.358333333333333,50,4.358333333333333,same_bus_exit_unobserved,174DOWN,2026-11-22T14:48:52+05:30,2026-11-22T14:49:25+05:30
+confirm-busy-22-00,busy,Raftaar,positions_received_by_departure,2.8583333333333334,50,2.8583333333333334,same_bus_exit_unobserved,174DOWN,2026-11-22T14:48:52+05:30,2026-11-22T14:49:25+05:30
+confirm-busy-22-01,busy,previous Atlas,positions_received_by_departure,-28.416666666666668,50,-28.416666666666668,same_bus_exit_unobserved,740EXTDOWN,2026-11-22T14:59:17+05:30,2026-11-22T14:59:39+05:30
+confirm-busy-22-01,busy,revised Atlas,positions_received_by_departure,5.316666666666666,50,5.775,same_bus_exit_unobserved,890DOWN,2026-11-22T14:41:27+05:30,2026-11-22T14:42:00+05:30
+confirm-busy-22-01,busy,Raftaar,positions_received_by_departure,-22.766666666666666,50,-22.766666666666666,same_bus_exit_unobserved,740EXTDOWN,2026-11-22T14:59:17+05:30,2026-11-22T14:59:39+05:30
+confirm-busy-22-02,busy,previous Atlas,positions_received_by_departure,-36.40833333333333,50,-36.40833333333333,complete,523DOWN,2026-11-22T15:15:32+05:30,2026-11-22T15:16:05+05:30
+confirm-busy-22-02,busy,revised Atlas,positions_received_by_departure,4.1,50,4.1,complete,511AUP,2026-11-22T14:40:02+05:30,2026-11-22T14:40:46+05:30
+confirm-busy-22-02,busy,Raftaar,positions_received_by_departure,3.3,50,3.3,complete,511AUP,2026-11-22T14:40:02+05:30,2026-11-22T14:40:46+05:30
+confirm-busy-22-03,busy,previous Atlas,positions_received_by_departure,-2.4916666666666667,50,-2.4916666666666667,same_bus_exit_unobserved,185DOWN,2026-11-22T14:42:43+05:30,2026-11-22T14:43:16+05:30
+confirm-busy-22-03,busy,revised Atlas,positions_received_by_departure,-2.4916666666666667,50,-2.4916666666666667,same_bus_exit_unobserved,185DOWN,2026-11-22T14:42:43+05:30,2026-11-22T14:43:16+05:30
+confirm-busy-22-03,busy,Raftaar,positions_received_by_departure,-3.9916666666666667,50,-3.9916666666666667,same_bus_exit_unobserved,185DOWN,2026-11-22T14:42:43+05:30,2026-11-22T14:43:16+05:30
+confirm-busy-22-04,busy,previous Atlas,positions_received_by_departure,-3.6333333333333333,50,-3.6333333333333333,same_bus_exit_unobserved,392STLUP,2026-11-22T14:41:57+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-04,busy,revised Atlas,positions_received_by_departure,-3.6333333333333333,50,-3.6333333333333333,same_bus_exit_unobserved,392STLUP,2026-11-22T14:41:57+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-04,busy,Raftaar,positions_received_by_departure,-2.1333333333333333,50,-2.1333333333333333,same_bus_exit_unobserved,392STLUP,2026-11-22T14:41:57+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-05,busy,previous Atlas,positions_received_by_departure,-3.6416666666666666,50,-3.6416666666666666,complete,473DOWN,2026-11-22T14:36:52+05:30,2026-11-22T14:37:25+05:30
+confirm-busy-22-05,busy,revised Atlas,positions_received_by_departure,-3.6416666666666666,50,-3.6416666666666666,complete,473DOWN,2026-11-22T14:36:52+05:30,2026-11-22T14:37:25+05:30
+confirm-busy-22-05,busy,Raftaar,positions_received_by_departure,-0.8416666666666667,50,-0.8416666666666667,complete,473DOWN,2026-11-22T14:36:52+05:30,2026-11-22T14:37:25+05:30
+confirm-busy-22-06,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:37:21+05:30
+confirm-busy-22-06,busy,revised Atlas,positions_received_by_departure,-0.016666666666666666,50,-0.016666666666666666,same_bus_exit_unobserved,TMS(+)UP,2026-11-22T14:42:20+05:30,2026-11-22T14:42:42+05:30
+confirm-busy-22-06,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:37:21+05:30
+confirm-busy-22-07,busy,previous Atlas,positions_received_by_departure,0.13333333333333333,50,0.13333333333333333,same_bus_exit_unobserved,165ADOWN,2026-11-22T14:48:11+05:30,2026-11-22T14:48:33+05:30
+confirm-busy-22-07,busy,revised Atlas,positions_received_by_departure,0.13333333333333333,50,0.13333333333333333,same_bus_exit_unobserved,165ADOWN,2026-11-22T14:48:11+05:30,2026-11-22T14:48:33+05:30
+confirm-busy-22-07,busy,Raftaar,positions_received_by_departure,2.7333333333333334,50,2.7333333333333334,same_bus_exit_unobserved,165ADOWN,2026-11-22T14:48:11+05:30,2026-11-22T14:48:33+05:30
+confirm-busy-22-08,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:30:04+05:30
+confirm-busy-22-08,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:30:04+05:30
+confirm-busy-22-08,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:30:04+05:30
+confirm-busy-22-09,busy,previous Atlas,positions_received_by_departure,4.633333333333334,50,4.633333333333334,same_bus_exit_unobserved,D-3902DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-09,busy,revised Atlas,positions_received_by_departure,4.633333333333334,50,4.633333333333334,same_bus_exit_unobserved,D-3902DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-09,busy,Raftaar,positions_received_by_departure,-4.066666666666666,50,-4.066666666666666,same_bus_exit_unobserved,D-3902DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-10,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T15:44:57+05:30
+confirm-busy-22-10,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T15:44:57+05:30
+confirm-busy-22-10,busy,Raftaar,positions_received_by_departure,-5.366666666666666,50,-5.366666666666666,same_bus_exit_unobserved,525STLDOWN,2026-11-22T14:54:41+05:30,2026-11-22T14:55:03+05:30
+confirm-busy-22-11,busy,previous Atlas,positions_received_by_departure,-5.158333333333333,50,-5.158333333333333,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-11,busy,revised Atlas,positions_received_by_departure,-1.6416666666666666,50,-1.6416666666666666,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-11,busy,Raftaar,positions_received_by_departure,-3.341666666666667,50,-3.341666666666667,complete,114DOWN,2026-11-22T14:41:58+05:30,2026-11-22T14:42:19+05:30
+confirm-busy-22-12,busy,previous Atlas,positions_received_by_departure,-17.775,50,-17.775,same_bus_exit_unobserved,991STLDOWN,2026-11-22T15:04:00+05:30,2026-11-22T15:04:33+05:30
+confirm-busy-22-12,busy,revised Atlas,positions_received_by_departure,-17.775,50,-17.775,same_bus_exit_unobserved,991STLDOWN,2026-11-22T15:04:00+05:30,2026-11-22T15:04:33+05:30
+confirm-busy-22-12,busy,Raftaar,positions_received_by_departure,-15.675,50,-15.675,same_bus_exit_unobserved,991STLDOWN,2026-11-22T15:04:00+05:30,2026-11-22T15:04:33+05:30
+confirm-busy-22-13,busy,previous Atlas,positions_received_by_departure,-2.55,50,-2.55,same_bus_exit_unobserved,761UP,2026-11-22T14:36:12+05:30,2026-11-22T14:36:56+05:30
+confirm-busy-22-13,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:36:59+05:30
+confirm-busy-22-13,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-22T14:36:12+05:30,2026-11-22T14:36:56+05:30
+confirm-busy-22-14,busy,previous Atlas,positions_received_by_departure,-5.883333333333334,50,-5.883333333333334,same_bus_exit_unobserved,ML06STLUP,2026-11-22T14:52:00+05:30,2026-11-22T14:52:22+05:30
+confirm-busy-22-14,busy,revised Atlas,positions_received_by_departure,-5.883333333333334,50,-5.883333333333334,same_bus_exit_unobserved,ML06STLUP,2026-11-22T14:52:00+05:30,2026-11-22T14:52:22+05:30
+confirm-busy-22-14,busy,Raftaar,positions_received_by_departure,-4.483333333333333,50,-4.483333333333333,same_bus_exit_unobserved,ML06STLUP,2026-11-22T14:52:00+05:30,2026-11-22T14:52:22+05:30
+confirm-busy-22-15,busy,previous Atlas,positions_received_by_departure,-61.608333333333334,50,-61.608333333333334,same_bus_exit_unobserved,938ADOWN,2026-11-22T15:53:55+05:30,2026-11-22T15:54:28+05:30
+confirm-busy-22-15,busy,revised Atlas,positions_received_by_departure,-0.3,50,-0.3,complete,929DOWN,2026-11-22T14:52:42+05:30,2026-11-22T14:53:04+05:30
+confirm-busy-22-15,busy,Raftaar,positions_received_by_departure,-1.1833333333333333,50,-1.1833333333333333,complete,929DOWN,2026-11-22T14:52:42+05:30,2026-11-22T14:53:04+05:30
+confirm-busy-22-16,busy,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-16,busy,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-16,busy,Raftaar,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-17,busy,previous Atlas,positions_received_by_departure,5.3,50,5.3,same_bus_exit_unobserved,832UP,2026-11-22T14:49:55+05:30,2026-11-22T14:50:29+05:30
+confirm-busy-22-17,busy,revised Atlas,positions_received_by_departure,3.3,50,3.3,same_bus_exit_unobserved,832UP,2026-11-22T14:49:55+05:30,2026-11-22T14:50:29+05:30
+confirm-busy-22-17,busy,Raftaar,positions_received_by_departure,2.2,50,2.2,same_bus_exit_unobserved,832UP,2026-11-22T14:49:55+05:30,2026-11-22T14:50:29+05:30
+confirm-busy-22-18,busy,previous Atlas,positions_received_by_departure,3.0166666666666666,50,3.0166666666666666,same_bus_exit_unobserved,774DOWN,2026-11-22T14:46:18+05:30,2026-11-22T14:46:40+05:30
+confirm-busy-22-18,busy,revised Atlas,positions_received_by_departure,3.0166666666666666,50,3.0166666666666666,same_bus_exit_unobserved,774DOWN,2026-11-22T14:46:18+05:30,2026-11-22T14:46:40+05:30
+confirm-busy-22-18,busy,Raftaar,positions_received_by_departure,1.6166666666666667,50,1.6166666666666667,same_bus_exit_unobserved,774DOWN,2026-11-22T14:46:18+05:30,2026-11-22T14:46:40+05:30
+confirm-busy-22-19,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-22T16:00:07+05:30,2026-11-22T16:00:40+05:30
+confirm-busy-22-19,busy,revised Atlas,positions_received_by_departure,-48.84166666666667,50,-48.84166666666667,complete,721UP,2026-11-22T15:28:04+05:30,2026-11-22T15:28:37+05:30
+confirm-busy-22-19,busy,Raftaar,positions_received_by_departure,-47.94166666666667,50,-47.94166666666667,complete,721UP,2026-11-22T15:28:04+05:30,2026-11-22T15:28:37+05:30
+confirm-busy-22-20,busy,previous Atlas,positions_received_by_departure,-41.791666666666664,50,-41.791666666666664,same_bus_exit_unobserved,174DOWN,2026-11-22T15:15:33+05:30,2026-11-22T15:16:06+05:30
+confirm-busy-22-20,busy,revised Atlas,positions_received_by_departure,-23.991666666666667,50,-23.625,complete,972EXDOWN,2026-11-22T14:56:51+05:30,2026-11-22T14:57:24+05:30
+confirm-busy-22-20,busy,Raftaar,positions_received_by_departure,-22.391666666666666,50,-22.025,complete,972EXDOWN,2026-11-22T14:56:51+05:30,2026-11-22T14:57:24+05:30
+confirm-busy-22-21,busy,previous Atlas,positions_received_by_departure,-2.5416666666666665,50,-2.5416666666666665,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-21,busy,revised Atlas,positions_received_by_departure,-2.5416666666666665,50,-2.5416666666666665,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-21,busy,Raftaar,positions_received_by_departure,-6.641666666666667,50,-6.641666666666667,same_bus_exit_unobserved,307BSTLUP,2026-11-22T14:44:46+05:30,2026-11-22T14:45:19+05:30
+confirm-busy-22-22,busy,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-22,busy,revised Atlas,positions_received_by_departure,11.591666666666667,50,11.591666666666667,complete,185DOWN,2026-11-22T14:47:38+05:30,2026-11-22T14:48:11+05:30
+confirm-busy-22-22,busy,Raftaar,positions_received_by_departure,-1.1,50,-1.1,same_bus_exit_unobserved,901DOWN,2026-11-22T14:46:19+05:30,2026-11-22T14:46:41+05:30
+confirm-busy-22-23,busy,previous Atlas,positions_received_by_departure,-73.175,50,-73.175,complete,ML06DOWN,2026-11-22T15:50:29+05:30,2026-11-22T15:51:02+05:30
+confirm-busy-22-23,busy,revised Atlas,positions_received_by_departure,-68.96666666666667,50,-54.766666666666666,same_bus_exit_unobserved,ML06STLDOWN,2026-11-22T15:33:00+05:30,2026-11-22T15:33:22+05:30
+confirm-busy-22-23,busy,Raftaar,positions_received_by_departure,-67.18333333333334,50,-52.983333333333334,same_bus_exit_unobserved,ML06STLDOWN,2026-11-22T15:33:00+05:30,2026-11-22T15:33:22+05:30
+confirm-busy-22-24,busy,previous Atlas,positions_received_by_departure,1.6333333333333333,50,1.6333333333333333,complete,410DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-24,busy,revised Atlas,positions_received_by_departure,1.6333333333333333,50,1.6333333333333333,complete,410DOWN,2026-11-22T14:40:41+05:30,2026-11-22T14:41:03+05:30
+confirm-busy-22-24,busy,Raftaar,positions_received_by_departure,-11.033333333333333,50,-11.033333333333333,complete,427STLUP,2026-11-22T14:58:33+05:30,2026-11-22T14:58:55+05:30
+confirm-busy-22-25,busy,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-25,busy,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-22-25,busy,Raftaar,positions_received_by_departure,1.8916666666666666,50,1.8916666666666666,same_bus_exit_unobserved,ML06STLUP,2026-11-22T14:35:27+05:30,2026-11-22T14:36:22+05:30
+confirm-busy-22-26,busy,previous Atlas,positions_received_by_departure,-98.09166666666667,50,-98.09166666666667,same_bus_exit_unobserved,144DOWN,2026-11-22T16:08:48+05:30,2026-11-22T16:09:21+05:30
+confirm-busy-22-26,busy,revised Atlas,positions_received_by_departure,-3.8916666666666666,50,-3.8916666666666666,same_bus_exit_unobserved,139DOWN,2026-11-22T14:39:07+05:30,2026-11-22T14:39:40+05:30
+confirm-busy-22-26,busy,Raftaar,positions_received_by_departure,-7.191666666666666,50,-7.191666666666666,same_bus_exit_unobserved,139DOWN,2026-11-22T14:39:07+05:30,2026-11-22T14:39:40+05:30
+confirm-busy-22-27,busy,previous Atlas,positions_received_by_departure,-2.0083333333333333,50,-2.0083333333333333,same_bus_exit_unobserved,944ASTLUP,2026-11-22T14:59:14+05:30,2026-11-22T14:59:47+05:30
+confirm-busy-22-27,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-22T14:59:14+05:30,2026-11-22T14:59:47+05:30
+confirm-busy-22-27,busy,Raftaar,positions_received_by_departure,-9.408333333333333,50,-9.408333333333333,same_bus_exit_unobserved,944ASTLUP,2026-11-22T14:59:14+05:30,2026-11-22T14:59:47+05:30
+confirm-busy-22-28,busy,previous Atlas,positions_received_by_departure,-36.475,50,-36.475,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-28,busy,revised Atlas,positions_received_by_departure,-36.475,50,-36.475,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-28,busy,Raftaar,positions_received_by_departure,-31.708333333333332,50,-31.708333333333332,same_bus_exit_unobserved,159DOWN,2026-11-22T15:09:38+05:30,2026-11-22T15:10:11+05:30
+confirm-busy-22-29,busy,previous Atlas,positions_received_by_departure,-20.608333333333334,50,,readiness_overlaps_pickup_interval,,2026-11-22T14:35:35+05:30,2026-11-22T14:36:19+05:30
+confirm-busy-22-29,busy,revised Atlas,positions_received_by_departure,-20.608333333333334,50,,readiness_overlaps_pickup_interval,,2026-11-22T14:35:35+05:30,2026-11-22T14:36:19+05:30
+confirm-busy-22-29,busy,Raftaar,positions_received_by_departure,-11.508333333333333,50,,readiness_overlaps_pickup_interval,,2026-11-22T14:35:35+05:30,2026-11-22T14:36:19+05:30
+confirm-busy-22-30,busy,previous Atlas,positions_received_by_departure,0.65,50,0.65,same_bus_exit_unobserved,825ASTLUP,2026-11-22T14:38:40+05:30,2026-11-22T14:39:02+05:30
+confirm-busy-22-30,busy,revised Atlas,positions_received_by_departure,0.65,50,0.65,same_bus_exit_unobserved,825ASTLUP,2026-11-22T14:38:40+05:30,2026-11-22T14:39:02+05:30
+confirm-busy-22-30,busy,Raftaar,positions_received_by_departure,6.75,50,6.75,same_bus_exit_unobserved,825ASTLUP,2026-11-22T14:38:40+05:30,2026-11-22T14:39:02+05:30
+confirm-busy-22-31,busy,previous Atlas,positions_received_by_departure,-2.1083333333333334,50,-2.1083333333333334,same_bus_exit_unobserved,106DOWN,2026-11-22T14:44:20+05:30,2026-11-22T14:44:53+05:30
+confirm-busy-22-31,busy,revised Atlas,positions_received_by_departure,-2.1083333333333334,50,-2.1083333333333334,same_bus_exit_unobserved,106DOWN,2026-11-22T14:44:20+05:30,2026-11-22T14:44:53+05:30
+confirm-busy-22-31,busy,Raftaar,positions_received_by_departure,-0.8083333333333333,50,-0.8083333333333333,same_bus_exit_unobserved,106DOWN,2026-11-22T14:44:20+05:30,2026-11-22T14:44:53+05:30
+confirm-busy-22-32,busy,previous Atlas,positions_received_by_departure,-71.30833333333334,50,-71.30833333333334,complete,753DOWN,2026-11-22T15:47:42+05:30,2026-11-22T15:48:15+05:30
+confirm-busy-22-32,busy,revised Atlas,positions_received_by_departure,-0.025,50,-0.025,complete,775EDOWN,2026-11-22T14:36:17+05:30,2026-11-22T14:36:50+05:30
+confirm-busy-22-32,busy,Raftaar,positions_received_by_departure,4.641666666666667,50,4.641666666666667,complete,775EDOWN,2026-11-22T14:36:17+05:30,2026-11-22T14:36:50+05:30
+confirm-busy-22-33,busy,previous Atlas,positions_received_by_departure,-7.7,50,-7.7,same_bus_exit_unobserved,978STLDOWN,2026-11-22T14:41:01+05:30,2026-11-22T14:41:23+05:30
+confirm-busy-22-33,busy,revised Atlas,positions_received_by_departure,-8.7,50,-8.7,same_bus_exit_unobserved,978STLDOWN,2026-11-22T14:41:01+05:30,2026-11-22T14:41:23+05:30
+confirm-busy-22-33,busy,Raftaar,positions_received_by_departure,-6.1,50,-6.1,same_bus_exit_unobserved,978STLDOWN,2026-11-22T14:41:01+05:30,2026-11-22T14:41:23+05:30
+confirm-busy-22-34,busy,previous Atlas,positions_received_by_departure,1.8083333333333333,50,1.8083333333333333,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-34,busy,revised Atlas,positions_received_by_departure,8.608333333333333,50,8.608333333333333,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-34,busy,Raftaar,positions_received_by_departure,2.0083333333333333,50,2.0083333333333333,complete,OMS(-)DOWN,2026-11-22T14:47:37+05:30,2026-11-22T14:48:10+05:30
+confirm-busy-22-35,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-35,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-35,busy,Raftaar,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-22T14:46:26+05:30,2026-11-22T14:46:43+05:30
+confirm-busy-22-36,busy,previous Atlas,positions_received_by_departure,-4.25,50,-4.25,complete,124UP,2026-11-22T14:57:34+05:30,2026-11-22T14:57:56+05:30
+confirm-busy-22-36,busy,revised Atlas,positions_received_by_departure,-4.25,50,-4.25,complete,124UP,2026-11-22T14:57:34+05:30,2026-11-22T14:57:56+05:30
+confirm-busy-22-36,busy,Raftaar,positions_received_by_departure,-5.05,50,-5.05,complete,124UP,2026-11-22T14:57:34+05:30,2026-11-22T14:57:56+05:30
+confirm-busy-22-37,busy,previous Atlas,positions_received_by_departure,-20.616666666666667,50,-20.616666666666667,same_bus_exit_unobserved,106UP,2026-11-22T14:56:41+05:30,2026-11-22T14:57:15+05:30
+confirm-busy-22-37,busy,revised Atlas,positions_received_by_departure,-10.966666666666667,50,-10.966666666666667,complete,990CUP,2026-11-22T14:47:08+05:30,2026-11-22T14:47:30+05:30
+confirm-busy-22-37,busy,Raftaar,positions_received_by_departure,-7.216666666666667,50,-7.216666666666667,complete,990CUP,2026-11-22T14:47:08+05:30,2026-11-22T14:47:30+05:30
+confirm-busy-22-38,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T16:02:06+05:30
+confirm-busy-22-38,busy,revised Atlas,positions_received_by_departure,-6.058333333333334,50,-6.058333333333334,complete,990CUP,2026-11-22T14:39:04+05:30,2026-11-22T14:39:37+05:30
+confirm-busy-22-38,busy,Raftaar,positions_received_by_departure,-3.2416666666666667,50,-3.2416666666666667,complete,990CUP,2026-11-22T14:39:04+05:30,2026-11-22T14:39:37+05:30
+confirm-busy-22-39,busy,previous Atlas,positions_received_by_departure,-0.025,50,-0.025,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-22T14:31:15+05:30,2026-11-22T14:31:48+05:30
+confirm-busy-22-39,busy,revised Atlas,positions_received_by_departure,-0.025,50,-0.025,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-22T14:31:15+05:30,2026-11-22T14:31:48+05:30
+confirm-busy-22-39,busy,Raftaar,positions_received_by_departure,2.275,50,2.275,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-22T14:31:15+05:30,2026-11-22T14:31:48+05:30
+confirm-city-22-00,general,previous Atlas,positions_received_by_departure,-0.6833333333333333,50,-0.6833333333333333,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-00,general,revised Atlas,positions_received_by_departure,-0.6833333333333333,50,-0.6833333333333333,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-00,general,Raftaar,positions_received_by_departure,8.833333333333334,50,8.833333333333334,same_bus_exit_unobserved,974UP,2026-11-22T14:29:17+05:30,2026-11-22T14:29:39+05:30
+confirm-city-22-01,general,previous Atlas,positions_received_by_departure,-118.175,50,-118.175,complete,193DOWN,2026-11-22T16:29:10+05:30,2026-11-22T16:29:21+05:30
+confirm-city-22-01,general,revised Atlas,positions_received_by_departure,-1.8,50,-1.8,same_bus_exit_unobserved,237UP,2026-11-22T14:39:51+05:30,2026-11-22T14:40:45+05:30
+confirm-city-22-01,general,Raftaar,positions_received_by_departure,6.741666666666666,50,6.741666666666666,same_bus_exit_unobserved,192DOWN,2026-11-22T14:28:53+05:30,2026-11-22T14:29:26+05:30
+confirm-city-22-02,general,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:56:03+05:30
+confirm-city-22-02,general,revised Atlas,positions_received_by_departure,,50,-2.433333333333333,same_bus_exit_unobserved,463UP,2026-11-22T14:46:45+05:30,2026-11-22T14:47:07+05:30
+confirm-city-22-02,general,Raftaar,positions_received_by_departure,-9.516666666666667,50,4.133333333333334,same_bus_exit_unobserved,BADARPUR BORDER TO GURGAON UP,2026-11-22T14:31:53+05:30,2026-11-22T14:32:15+05:30
+confirm-city-22-03,general,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T15:53:47+05:30
+confirm-city-22-03,general,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T15:53:47+05:30
+confirm-city-22-03,general,Raftaar,positions_received_by_departure,-30.6,50,-30.6,complete,85UP,2026-11-22T15:09:38+05:30,2026-11-22T15:10:10+05:30
+confirm-city-22-04,general,previous Atlas,positions_received_by_departure,-4.108333333333333,50,-4.108333333333333,same_bus_exit_unobserved,D-1103DOWN,2026-11-22T14:44:47+05:30,2026-11-22T14:45:20+05:30
+confirm-city-22-04,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-04,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:44:55+05:30
+confirm-city-22-05,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-05,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-05,general,Raftaar,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-06,general,previous Atlas,positions_received_by_departure,-40.775,50,-40.775,complete,540UP,2026-11-22T15:20:07+05:30,2026-11-22T15:20:40+05:30
+confirm-city-22-06,general,revised Atlas,positions_received_by_departure,-26.891666666666666,50,-26.891666666666666,same_bus_exit_unobserved,540UP,2026-11-22T15:20:07+05:30,2026-11-22T15:20:40+05:30
+confirm-city-22-06,general,Raftaar,positions_received_by_departure,-4.125,50,-4.125,same_bus_exit_unobserved,522BDOWN,2026-11-22T15:06:08+05:30,2026-11-22T15:06:19+05:30
+confirm-city-22-07,general,previous Atlas,positions_received_by_departure,-20.291666666666668,50,-20.291666666666668,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-07,general,revised Atlas,positions_received_by_departure,6.475,50,6.475,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-07,general,Raftaar,positions_received_by_departure,-10.225,50,-10.225,same_bus_exit_unobserved,931UP,2026-11-22T14:56:45+05:30,2026-11-22T14:57:18+05:30
+confirm-city-22-08,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-08,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-08,general,Raftaar,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-09,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-09,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-09,general,Raftaar,positions_received_by_departure,-8.916666666666666,50,-8.916666666666666,same_bus_exit_unobserved,740EXTUP,2026-11-22T14:45:21+05:30,2026-11-22T14:46:05+05:30
+confirm-city-22-10,general,previous Atlas,positions_received_by_departure,2.4,50,2.4,same_bus_exit_unobserved,776STL-HND-3UP,2026-11-22T14:35:28+05:30,2026-11-22T14:36:12+05:30
+confirm-city-22-10,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-10,general,Raftaar,positions_received_by_departure,-3.8666666666666667,50,-3.8666666666666667,same_bus_exit_unobserved,711DOWN,2026-11-22T14:59:17+05:30,2026-11-22T14:59:39+05:30
+confirm-city-22-11,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-11,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-11,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T14:51:50+05:30
+confirm-city-22-12,general,previous Atlas,positions_received_by_departure,-33.641666666666666,50,-33.641666666666666,same_bus_exit_unobserved,850DOWN,2026-11-22T15:04:53+05:30,2026-11-22T15:05:26+05:30
+confirm-city-22-12,general,revised Atlas,positions_received_by_departure,-4.15,50,-4.15,same_bus_exit_unobserved,AIRPORT-08DOWN,2026-11-22T14:41:23+05:30,2026-11-22T14:41:55+05:30
+confirm-city-22-12,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-22T16:52:40+05:30
+confirm-city-22-13,general,previous Atlas,positions_received_by_departure,8.658333333333333,50,8.658333333333333,same_bus_exit_unobserved,764DOWN,2026-11-22T14:37:19+05:30,2026-11-22T14:37:52+05:30
+confirm-city-22-13,general,revised Atlas,positions_received_by_departure,0.9083333333333333,50,0.9083333333333333,same_bus_exit_unobserved,764DOWN,2026-11-22T14:37:19+05:30,2026-11-22T14:37:52+05:30
+confirm-city-22-13,general,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-22T14:36:53+05:30,2026-11-22T14:37:26+05:30
+confirm-city-22-14,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-14,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-14,general,Raftaar,positions_received_by_departure,-4.025,50,-4.025,complete,764UP,2026-11-22T14:48:57+05:30,2026-11-22T14:49:30+05:30
+confirm-city-22-15,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-15,general,revised Atlas,positions_received_by_departure,-89.85,50,-89.85,same_bus_exit_unobserved,447UP,2026-11-22T16:24:10+05:30,2026-11-22T16:24:32+05:30
+confirm-city-22-15,general,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-22T15:10:09+05:30,2026-11-22T15:10:20+05:30
+confirm-city-22-16,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-16,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-22-16,general,Raftaar,positions_received_by_departure,2.0416666666666665,50,2.0416666666666665,same_bus_exit_unobserved,349UP,2026-11-22T14:38:59+05:30,2026-11-22T14:39:32+05:30
+confirm-city-22-17,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-22-17,general,revised Atlas,positions_received_by_departure,-0.875,50,-0.875,complete,359UP,2026-11-22T14:38:06+05:30,2026-11-22T14:38:39+05:30
+confirm-city-22-17,general,Raftaar,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-22T16:19:58+05:30,2026-11-22T16:20:20+05:30
+confirm-busy-23-00,busy,previous Atlas,planning_ahead,-2.691666666666667,50,-2.691666666666667,same_bus_exit_unobserved,928DOWN,2026-11-23T08:52:55+05:30,2026-11-23T08:53:28+05:30
+confirm-busy-23-00,busy,revised Atlas,planning_ahead,-2.691666666666667,50,-2.691666666666667,same_bus_exit_unobserved,928DOWN,2026-11-23T08:52:55+05:30,2026-11-23T08:53:28+05:30
+confirm-busy-23-00,busy,Raftaar,planning_ahead,-1.8916666666666666,50,-1.8916666666666666,same_bus_exit_unobserved,928DOWN,2026-11-23T08:52:55+05:30,2026-11-23T08:53:28+05:30
+confirm-busy-23-00,busy,submitted Atlas,planning_ahead,-23.458333333333332,50,-23.458333333333332,same_bus_exit_unobserved,926DOWN,2026-11-23T09:11:21+05:30,2026-11-23T09:11:54+05:30
+confirm-busy-23-01,busy,previous Atlas,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-23T09:11:10+05:30,2026-11-23T09:11:21+05:30
+confirm-busy-23-01,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:51:49+05:30
+confirm-busy-23-01,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:51:49+05:30
+confirm-busy-23-01,busy,submitted Atlas,planning_ahead,,50,,first_bus_branch_uncertain,,2026-11-23T09:11:10+05:30,2026-11-23T09:11:21+05:30
+confirm-busy-23-02,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:22:56+05:30
+confirm-busy-23-02,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:22:56+05:30
+confirm-busy-23-02,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:21:43+05:30,2026-11-23T09:22:05+05:30
+confirm-busy-23-02,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-23-03,busy,previous Atlas,planning_ahead,-4.641666666666667,50,-4.641666666666667,same_bus_exit_unobserved,971DOWN,2026-11-23T08:54:52+05:30,2026-11-23T08:55:25+05:30
+confirm-busy-23-03,busy,revised Atlas,planning_ahead,-4.641666666666667,50,-4.641666666666667,same_bus_exit_unobserved,971DOWN,2026-11-23T08:54:52+05:30,2026-11-23T08:55:25+05:30
+confirm-busy-23-03,busy,Raftaar,planning_ahead,-1.0,50,-1.0,same_bus_exit_unobserved,259UP,2026-11-23T08:52:14+05:30,2026-11-23T08:52:58+05:30
+confirm-busy-23-03,busy,submitted Atlas,planning_ahead,-4.575,50,-4.575,same_bus_exit_unobserved,971DOWN,2026-11-23T08:54:52+05:30,2026-11-23T08:55:25+05:30
+confirm-busy-23-04,busy,previous Atlas,planning_ahead,-0.8833333333333333,50,-0.8833333333333333,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-23T08:56:53+05:30,2026-11-23T08:57:53+05:30
+confirm-busy-23-04,busy,revised Atlas,planning_ahead,-0.8833333333333333,50,-0.8833333333333333,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-23T08:56:53+05:30,2026-11-23T08:57:53+05:30
+confirm-busy-23-04,busy,Raftaar,planning_ahead,-1.0833333333333333,50,-1.0833333333333333,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-23T08:56:53+05:30,2026-11-23T08:57:53+05:30
+confirm-busy-23-04,busy,submitted Atlas,planning_ahead,-49.11666666666667,50,-49.11666666666667,same_bus_exit_unobserved,817NSTLDOWN,2026-11-23T09:44:53+05:30,2026-11-23T09:45:15+05:30
+confirm-busy-23-05,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:54:03+05:30
+confirm-busy-23-05,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:54:03+05:30
+confirm-busy-23-05,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:54:03+05:30
+confirm-busy-23-05,busy,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:56:56+05:30
+confirm-busy-23-06,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:05:02+05:30,2026-11-23T09:05:13+05:30
+confirm-busy-23-06,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:05:02+05:30,2026-11-23T09:05:13+05:30
+confirm-busy-23-06,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:05:02+05:30,2026-11-23T09:05:13+05:30
+confirm-busy-23-06,busy,submitted Atlas,planning_ahead,,50,-3.308333333333333,complete,105DOWN,2026-11-23T09:07:58+05:30,2026-11-23T09:08:31+05:30
+confirm-busy-23-07,busy,previous Atlas,planning_ahead,-0.35833333333333334,50,-0.35833333333333334,same_bus_exit_unobserved,505UP,2026-11-23T09:08:35+05:30,2026-11-23T09:09:08+05:30
+confirm-busy-23-07,busy,revised Atlas,planning_ahead,-0.35833333333333334,50,-0.35833333333333334,same_bus_exit_unobserved,505UP,2026-11-23T09:08:35+05:30,2026-11-23T09:09:08+05:30
+confirm-busy-23-07,busy,Raftaar,planning_ahead,0.3416666666666667,50,0.3416666666666667,same_bus_exit_unobserved,505UP,2026-11-23T09:08:35+05:30,2026-11-23T09:09:08+05:30
+confirm-busy-23-07,busy,submitted Atlas,planning_ahead,-10.066666666666666,50,-10.066666666666666,complete,502UP,2026-11-23T09:15:54+05:30,2026-11-23T09:16:16+05:30
+confirm-busy-23-08,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:08:30+05:30,2026-11-23T09:09:03+05:30
+confirm-busy-23-08,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:08:30+05:30,2026-11-23T09:09:03+05:30
+confirm-busy-23-08,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:08:30+05:30,2026-11-23T09:09:03+05:30
+confirm-busy-23-08,busy,submitted Atlas,planning_ahead,-15.116666666666667,50,-15.116666666666667,same_bus_exit_unobserved,118EXTUP,2026-11-23T09:20:57+05:30,2026-11-23T09:21:41+05:30
+confirm-busy-23-09,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:09:56+05:30,2026-11-23T09:10:40+05:30
+confirm-busy-23-09,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:09:56+05:30,2026-11-23T09:10:40+05:30
+confirm-busy-23-09,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:09:56+05:30,2026-11-23T09:10:40+05:30
+confirm-busy-23-09,busy,submitted Atlas,planning_ahead,-22.675,50,-22.675,complete,522BUP,2026-11-23T09:26:41+05:30,2026-11-23T09:26:52+05:30
+confirm-busy-23-10,busy,previous Atlas,planning_ahead,-2.7083333333333335,50,-2.7083333333333335,same_bus_exit_unobserved,212ADOWN,2026-11-23T08:56:56+05:30,2026-11-23T08:57:29+05:30
+confirm-busy-23-10,busy,revised Atlas,planning_ahead,-2.7083333333333335,50,-2.7083333333333335,same_bus_exit_unobserved,212ADOWN,2026-11-23T08:56:56+05:30,2026-11-23T08:57:29+05:30
+confirm-busy-23-10,busy,Raftaar,planning_ahead,-2.408333333333333,50,-2.408333333333333,same_bus_exit_unobserved,212ADOWN,2026-11-23T08:56:56+05:30,2026-11-23T08:57:29+05:30
+confirm-busy-23-10,busy,submitted Atlas,planning_ahead,-14.475,50,-14.475,complete,946UP,2026-11-23T09:05:11+05:30,2026-11-23T09:06:16+05:30
+confirm-busy-23-11,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:04:53+05:30,2026-11-23T09:05:53+05:30
+confirm-busy-23-11,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:04:53+05:30,2026-11-23T09:05:53+05:30
+confirm-busy-23-11,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:04:53+05:30,2026-11-23T09:05:53+05:30
+confirm-busy-23-11,busy,submitted Atlas,planning_ahead,-14.9,50,-14.9,same_bus_exit_unobserved,717ADOWN,2026-11-23T09:20:04+05:30,2026-11-23T09:20:26+05:30
+confirm-busy-23-12,busy,previous Atlas,planning_ahead,2.033333333333333,50,2.033333333333333,same_bus_exit_unobserved,774DOWN,2026-11-23T09:09:17+05:30,2026-11-23T09:09:39+05:30
+confirm-busy-23-12,busy,revised Atlas,planning_ahead,2.033333333333333,50,2.033333333333333,same_bus_exit_unobserved,774DOWN,2026-11-23T09:09:17+05:30,2026-11-23T09:09:39+05:30
+confirm-busy-23-12,busy,Raftaar,planning_ahead,2.3333333333333335,50,2.3333333333333335,same_bus_exit_unobserved,774DOWN,2026-11-23T09:09:17+05:30,2026-11-23T09:09:39+05:30
+confirm-busy-23-12,busy,submitted Atlas,planning_ahead,-29.433333333333334,50,-29.433333333333334,complete,D-028UP,2026-11-23T09:38:29+05:30,2026-11-23T09:39:13+05:30
+confirm-busy-23-13,busy,previous Atlas,planning_ahead,1.225,50,1.225,same_bus_exit_unobserved,926STL-GHD-IDOWN,2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-busy-23-13,busy,revised Atlas,planning_ahead,1.225,50,1.225,same_bus_exit_unobserved,926STL-GHD-IDOWN,2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-busy-23-13,busy,Raftaar,planning_ahead,2.725,50,2.725,same_bus_exit_unobserved,926STL-GHD-IDOWN,2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-busy-23-13,busy,submitted Atlas,planning_ahead,-40.583333333333336,50,-40.583333333333336,complete,546STL-GHD-IIDOWN,2026-11-23T09:51:54+05:30,2026-11-23T09:52:16+05:30
+confirm-busy-23-14,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:24+05:30,2026-11-23T09:00:08+05:30
+confirm-busy-23-14,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:24+05:30,2026-11-23T09:00:08+05:30
+confirm-busy-23-14,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:24+05:30,2026-11-23T09:00:08+05:30
+confirm-busy-23-14,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-23-15,busy,previous Atlas,planning_ahead,1.8333333333333333,50,1.8333333333333333,complete,118EXTDOWN,2026-11-23T09:00:29+05:30,2026-11-23T09:00:51+05:30
+confirm-busy-23-15,busy,revised Atlas,planning_ahead,1.8333333333333333,50,1.8333333333333333,complete,118EXTDOWN,2026-11-23T09:00:29+05:30,2026-11-23T09:00:51+05:30
+confirm-busy-23-15,busy,Raftaar,planning_ahead,1.4333333333333333,50,1.4333333333333333,complete,118EXTDOWN,2026-11-23T09:00:29+05:30,2026-11-23T09:00:51+05:30
+confirm-busy-23-15,busy,submitted Atlas,planning_ahead,-39.25,50,-39.25,complete,611UP,2026-11-23T09:39:06+05:30,2026-11-23T09:39:28+05:30
+confirm-busy-23-16,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-16,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-16,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-16,busy,submitted Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-17,busy,previous Atlas,planning_ahead,-7.566666666666666,50,-7.566666666666666,complete,954UP,2026-11-23T09:00:53+05:30,2026-11-23T09:01:15+05:30
+confirm-busy-23-17,busy,revised Atlas,planning_ahead,-7.566666666666666,50,-7.566666666666666,complete,954UP,2026-11-23T09:00:53+05:30,2026-11-23T09:01:15+05:30
+confirm-busy-23-17,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:55:54+05:30
+confirm-busy-23-17,busy,submitted Atlas,planning_ahead,-9.75,50,-9.75,complete,954UP,2026-11-23T09:00:53+05:30,2026-11-23T09:01:15+05:30
+confirm-busy-23-18,busy,previous Atlas,planning_ahead,-6.625,50,-6.625,complete,RL-77BUP,2026-11-23T09:15:51+05:30,2026-11-23T09:16:24+05:30
+confirm-busy-23-18,busy,revised Atlas,planning_ahead,-6.625,50,-6.625,complete,RL-77BUP,2026-11-23T09:15:51+05:30,2026-11-23T09:16:24+05:30
+confirm-busy-23-18,busy,Raftaar,planning_ahead,-14.225,50,-14.225,same_bus_exit_unobserved,729UP,2026-11-23T09:22:10+05:30,2026-11-23T09:23:05+05:30
+confirm-busy-23-18,busy,submitted Atlas,planning_ahead,-14.458333333333334,50,-14.458333333333334,same_bus_exit_unobserved,729UP,2026-11-23T09:22:10+05:30,2026-11-23T09:23:05+05:30
+confirm-busy-23-19,busy,previous Atlas,planning_ahead,-3.066666666666667,50,-3.066666666666667,same_bus_exit_unobserved,433UP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:59+05:30
+confirm-busy-23-19,busy,revised Atlas,planning_ahead,-2.1416666666666666,50,-2.1416666666666666,complete,460UP,2026-11-23T09:07:11+05:30,2026-11-23T09:08:06+05:30
+confirm-busy-23-19,busy,Raftaar,planning_ahead,-0.18333333333333332,50,-0.18333333333333332,same_bus_exit_unobserved,433UP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:59+05:30
+confirm-busy-23-19,busy,submitted Atlas,planning_ahead,-3.066666666666667,50,-3.066666666666667,same_bus_exit_unobserved,433UP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:59+05:30
+confirm-busy-23-20,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:08:35+05:30
+confirm-busy-23-20,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:08:35+05:30
+confirm-busy-23-20,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:08:35+05:30
+confirm-busy-23-20,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-23-21,busy,previous Atlas,planning_ahead,-3.6083333333333334,50,-3.6083333333333334,same_bus_exit_unobserved,D-010UP,2026-11-23T09:22:01+05:30,2026-11-23T09:22:12+05:30
+confirm-busy-23-21,busy,revised Atlas,planning_ahead,-3.6083333333333334,50,-3.6083333333333334,same_bus_exit_unobserved,D-010UP,2026-11-23T09:22:01+05:30,2026-11-23T09:22:12+05:30
+confirm-busy-23-21,busy,Raftaar,planning_ahead,-10.508333333333333,50,-10.508333333333333,same_bus_exit_unobserved,D-010UP,2026-11-23T09:22:01+05:30,2026-11-23T09:22:12+05:30
+confirm-busy-23-21,busy,submitted Atlas,planning_ahead,-27.575,50,-27.575,complete,D-034UP,2026-11-23T09:40:54+05:30,2026-11-23T09:41:27+05:30
+confirm-busy-23-22,busy,previous Atlas,planning_ahead,-0.6666666666666666,50,-0.6666666666666666,same_bus_exit_unobserved,794AUP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:21+05:30
+confirm-busy-23-22,busy,revised Atlas,planning_ahead,-0.6666666666666666,50,-0.6666666666666666,same_bus_exit_unobserved,794AUP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:21+05:30
+confirm-busy-23-22,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:59+05:30,2026-11-23T09:01:49+05:30
+confirm-busy-23-22,busy,submitted Atlas,planning_ahead,-46.108333333333334,50,-46.108333333333334,same_bus_exit_unobserved,RL-77UP,2026-11-23T09:48:01+05:30,2026-11-23T09:48:34+05:30
+confirm-busy-23-23,busy,previous Atlas,planning_ahead,-20.183333333333334,50,-20.183333333333334,same_bus_exit_unobserved,213DOWN,2026-11-23T09:14:30+05:30,2026-11-23T09:14:52+05:30
+confirm-busy-23-23,busy,revised Atlas,planning_ahead,-20.183333333333334,50,-20.183333333333334,complete,213DOWN,2026-11-23T09:14:30+05:30,2026-11-23T09:14:52+05:30
+confirm-busy-23-23,busy,Raftaar,planning_ahead,-0.20833333333333334,50,-0.20833333333333334,same_bus_exit_unobserved,258SPLDOWN,2026-11-23T08:56:14+05:30,2026-11-23T08:56:47+05:30
+confirm-busy-23-23,busy,submitted Atlas,planning_ahead,-22.383333333333333,50,-22.383333333333333,complete,213DOWN,2026-11-23T09:14:30+05:30,2026-11-23T09:14:52+05:30
+confirm-busy-23-24,busy,previous Atlas,planning_ahead,-12.05,50,-1.6083333333333334,complete,419UP,2026-11-23T09:02:50+05:30,2026-11-23T09:03:23+05:30
+confirm-busy-23-24,busy,revised Atlas,planning_ahead,-12.05,50,-1.6083333333333334,complete,419UP,2026-11-23T09:02:50+05:30,2026-11-23T09:03:23+05:30
+confirm-busy-23-24,busy,Raftaar,planning_ahead,-13.55,50,-3.1083333333333334,complete,419UP,2026-11-23T09:02:50+05:30,2026-11-23T09:03:23+05:30
+confirm-busy-23-24,busy,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T10:26:57+05:30
+confirm-busy-23-25,busy,previous Atlas,planning_ahead,-3.3,50,-3.3,same_bus_exit_unobserved,85DOWN,2026-11-23T08:59:48+05:30,2026-11-23T09:01:48+05:30
+confirm-busy-23-25,busy,revised Atlas,planning_ahead,-0.19166666666666668,50,,first_bus_order_uncertain,,2026-11-23T09:04:11+05:30,2026-11-23T09:04:33+05:30
+confirm-busy-23-25,busy,Raftaar,planning_ahead,-0.1,50,-0.1,same_bus_exit_unobserved,85DOWN,2026-11-23T08:59:48+05:30,2026-11-23T09:01:48+05:30
+confirm-busy-23-25,busy,submitted Atlas,planning_ahead,-3.3,50,-3.3,same_bus_exit_unobserved,85DOWN,2026-11-23T08:59:48+05:30,2026-11-23T09:01:48+05:30
+confirm-busy-23-26,busy,previous Atlas,planning_ahead,1.1416666666666666,50,1.1416666666666666,same_bus_exit_unobserved,114AUP,2026-11-23T09:04:16+05:30,2026-11-23T09:04:27+05:30
+confirm-busy-23-26,busy,revised Atlas,planning_ahead,1.1416666666666666,50,1.1416666666666666,same_bus_exit_unobserved,114AUP,2026-11-23T09:04:16+05:30,2026-11-23T09:04:27+05:30
+confirm-busy-23-26,busy,Raftaar,planning_ahead,2.341666666666667,50,2.341666666666667,same_bus_exit_unobserved,114AUP,2026-11-23T09:04:16+05:30,2026-11-23T09:04:27+05:30
+confirm-busy-23-26,busy,submitted Atlas,planning_ahead,-9.691666666666666,50,-9.691666666666666,same_bus_exit_unobserved,174UP,2026-11-23T09:15:37+05:30,2026-11-23T09:16:00+05:30
+confirm-busy-23-27,busy,previous Atlas,planning_ahead,-34.375,50,,pickup_seen_without_approach,,,2026-11-23T09:32:51+05:30
+confirm-busy-23-27,busy,revised Atlas,planning_ahead,4.775,50,4.775,complete,886DOWN,2026-11-23T09:06:27+05:30,2026-11-23T09:07:00+05:30
+confirm-busy-23-27,busy,Raftaar,planning_ahead,1.675,50,1.675,complete,886DOWN,2026-11-23T09:06:27+05:30,2026-11-23T09:07:00+05:30
+confirm-busy-23-27,busy,submitted Atlas,planning_ahead,-34.375,50,,pickup_seen_without_approach,,,2026-11-23T09:32:51+05:30
+confirm-busy-23-28,busy,previous Atlas,planning_ahead,-5.075,50,-5.075,same_bus_exit_unobserved,473UP,2026-11-23T08:56:18+05:30,2026-11-23T08:56:51+05:30
+confirm-busy-23-28,busy,revised Atlas,planning_ahead,-5.075,50,-5.075,same_bus_exit_unobserved,473UP,2026-11-23T08:56:18+05:30,2026-11-23T08:56:51+05:30
+confirm-busy-23-28,busy,Raftaar,planning_ahead,-4.775,50,-4.775,same_bus_exit_unobserved,473UP,2026-11-23T08:56:18+05:30,2026-11-23T08:56:51+05:30
+confirm-busy-23-28,busy,submitted Atlas,planning_ahead,-24.366666666666667,50,-24.366666666666667,same_bus_exit_unobserved,ANAND VIHAR ISBT TO GURGAON UP,2026-11-23T09:16:26+05:30,2026-11-23T09:16:48+05:30
+confirm-busy-23-29,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-29,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-29,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-29,busy,submitted Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-30,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:05:13+05:30,2026-11-23T09:06:19+05:30
+confirm-busy-23-30,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:05:13+05:30,2026-11-23T09:06:19+05:30
+confirm-busy-23-30,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:05:13+05:30,2026-11-23T09:06:19+05:30
+confirm-busy-23-30,busy,submitted Atlas,planning_ahead,-28.533333333333335,50,-28.533333333333335,complete,AIRPORT-EXP-04UP,2026-11-23T09:34:52+05:30,2026-11-23T09:35:58+05:30
+confirm-busy-23-31,busy,previous Atlas,planning_ahead,-6.091666666666667,50,-6.091666666666667,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-31,busy,revised Atlas,planning_ahead,-6.091666666666667,50,-6.091666666666667,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-31,busy,Raftaar,planning_ahead,-5.491666666666666,50,-5.491666666666666,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-31,busy,submitted Atlas,planning_ahead,-5.591666666666667,50,-5.591666666666667,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-32,busy,previous Atlas,planning_ahead,-47.81666666666667,50,4.05,complete,908DOWN,2026-11-23T08:55:57+05:30,2026-11-23T08:56:57+05:30
+confirm-busy-23-32,busy,revised Atlas,planning_ahead,-47.81666666666667,50,4.05,complete,908DOWN,2026-11-23T08:55:57+05:30,2026-11-23T08:56:57+05:30
+confirm-busy-23-32,busy,Raftaar,planning_ahead,-54.416666666666664,50,-2.55,complete,908DOWN,2026-11-23T08:55:57+05:30,2026-11-23T08:56:57+05:30
+confirm-busy-23-32,busy,submitted Atlas,planning_ahead,-99.58333333333333,50,-26.691666666666666,same_bus_exit_unobserved,944DOWN,2026-11-23T09:18:52+05:30,2026-11-23T09:19:25+05:30
+confirm-busy-23-33,busy,previous Atlas,planning_ahead,-7.875,50,-7.875,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-33,busy,revised Atlas,planning_ahead,-7.875,50,-7.875,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-33,busy,Raftaar,planning_ahead,-4.975,50,-4.975,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-33,busy,submitted Atlas,planning_ahead,-10.308333333333334,50,-10.308333333333334,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-34,busy,previous Atlas,planning_ahead,-0.6833333333333333,50,-0.6833333333333333,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-34,busy,revised Atlas,planning_ahead,-0.6833333333333333,50,-0.6833333333333333,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-34,busy,Raftaar,planning_ahead,1.5166666666666666,50,1.5166666666666666,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-34,busy,submitted Atlas,planning_ahead,0.6666666666666666,50,0.6666666666666666,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-35,busy,previous Atlas,planning_ahead,-9.583333333333334,50,-9.583333333333334,complete,D-010UP,2026-11-23T09:04:09+05:30,2026-11-23T09:04:31+05:30
+confirm-busy-23-35,busy,revised Atlas,planning_ahead,5.1,50,5.1,complete,D-034UP,2026-11-23T08:57:56+05:30,2026-11-23T08:58:52+05:30
+confirm-busy-23-35,busy,Raftaar,planning_ahead,0.2,50,0.2,complete,D-034UP,2026-11-23T08:57:56+05:30,2026-11-23T08:58:52+05:30
+confirm-busy-23-35,busy,submitted Atlas,planning_ahead,-9.583333333333334,50,-9.583333333333334,complete,D-010UP,2026-11-23T09:04:09+05:30,2026-11-23T09:04:31+05:30
+confirm-busy-23-36,busy,previous Atlas,planning_ahead,-4.091666666666667,50,-4.091666666666667,same_bus_exit_unobserved,972UP,2026-11-23T08:55:19+05:30,2026-11-23T08:55:52+05:30
+confirm-busy-23-36,busy,revised Atlas,planning_ahead,-4.091666666666667,50,-4.091666666666667,same_bus_exit_unobserved,972UP,2026-11-23T08:55:19+05:30,2026-11-23T08:55:52+05:30
+confirm-busy-23-36,busy,Raftaar,planning_ahead,-3.091666666666667,50,-3.091666666666667,same_bus_exit_unobserved,972UP,2026-11-23T08:55:19+05:30,2026-11-23T08:55:52+05:30
+confirm-busy-23-36,busy,submitted Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:02:53+05:30,2026-11-23T09:03:53+05:30
+confirm-busy-23-37,busy,previous Atlas,planning_ahead,-18.233333333333334,50,-18.233333333333334,same_bus_exit_unobserved,144DOWN,2026-11-23T09:15:55+05:30,2026-11-23T09:16:17+05:30
+confirm-busy-23-37,busy,revised Atlas,planning_ahead,1.4916666666666667,50,1.4916666666666667,complete,259UP,2026-11-23T08:57:55+05:30,2026-11-23T08:58:06+05:30
+confirm-busy-23-37,busy,Raftaar,planning_ahead,-0.10833333333333334,50,-0.10833333333333334,complete,259UP,2026-11-23T08:57:55+05:30,2026-11-23T08:58:06+05:30
+confirm-busy-23-37,busy,submitted Atlas,planning_ahead,-18.233333333333334,50,-18.233333333333334,same_bus_exit_unobserved,144DOWN,2026-11-23T09:15:55+05:30,2026-11-23T09:16:17+05:30
+confirm-busy-23-38,busy,previous Atlas,planning_ahead,0.15833333333333333,50,0.15833333333333333,same_bus_exit_unobserved,525STLDOWN,2026-11-23T08:55:53+05:30,2026-11-23T08:56:48+05:30
+confirm-busy-23-38,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T08:55:53+05:30,2026-11-23T08:56:48+05:30
+confirm-busy-23-38,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T08:55:53+05:30,2026-11-23T08:56:48+05:30
+confirm-busy-23-38,busy,submitted Atlas,planning_ahead,-33.275,50,-33.275,same_bus_exit_unobserved,469DOWN,2026-11-23T09:29:44+05:30,2026-11-23T09:30:17+05:30
+confirm-busy-23-39,busy,previous Atlas,planning_ahead,-19.275,50,-19.275,complete,133DOWN,2026-11-23T09:31:19+05:30,2026-11-23T09:32:14+05:30
+confirm-busy-23-39,busy,revised Atlas,planning_ahead,-19.275,50,-19.275,complete,133DOWN,2026-11-23T09:31:19+05:30,2026-11-23T09:32:14+05:30
+confirm-busy-23-39,busy,Raftaar,planning_ahead,-19.475,50,-19.475,complete,133DOWN,2026-11-23T09:31:19+05:30,2026-11-23T09:32:14+05:30
+confirm-busy-23-39,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-00,general,previous Atlas,planning_ahead,4.225,50,4.225,complete,D-5509(-),2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-city-23-00,general,revised Atlas,planning_ahead,2.225,50,2.225,same_bus_exit_unobserved,D-5509(-),2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-city-23-00,general,Raftaar,planning_ahead,2.4583333333333335,50,,pickup_seen_without_approach,,,2026-11-23T08:51:12+05:30
+confirm-city-23-00,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-01,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-01,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-01,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:48:58+05:30
+confirm-city-23-01,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-02,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-02,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-02,general,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:48:02+05:30,2026-11-23T08:48:56+05:30
+confirm-city-23-02,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-03,general,previous Atlas,planning_ahead,1.6333333333333333,50,1.6333333333333333,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:16:20+05:30,2026-11-23T09:16:42+05:30
+confirm-city-23-03,general,revised Atlas,planning_ahead,1.6333333333333333,50,1.6333333333333333,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:16:20+05:30,2026-11-23T09:16:42+05:30
+confirm-city-23-03,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:58:59+05:30
+confirm-city-23-03,general,submitted Atlas,planning_ahead,1.6333333333333333,50,1.6333333333333333,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:16:20+05:30,2026-11-23T09:16:42+05:30
+confirm-city-23-04,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-04,general,revised Atlas,planning_ahead,4.808333333333334,50,4.808333333333334,same_bus_exit_unobserved,783EXTUP,2026-11-23T09:18:25+05:30,2026-11-23T09:18:58+05:30
+confirm-city-23-04,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:02:55+05:30
+confirm-city-23-04,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-05,general,previous Atlas,planning_ahead,1.6416666666666666,50,1.6416666666666666,same_bus_exit_unobserved,901UP,2026-11-23T09:02:15+05:30,2026-11-23T09:02:48+05:30
+confirm-city-23-05,general,revised Atlas,planning_ahead,-0.075,50,-0.075,same_bus_exit_unobserved,901CLUP,2026-11-23T09:02:18+05:30,2026-11-23T09:02:51+05:30
+confirm-city-23-05,general,Raftaar,planning_ahead,1.775,50,1.775,same_bus_exit_unobserved,883UP,2026-11-23T08:49:51+05:30,2026-11-23T08:50:24+05:30
+confirm-city-23-05,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-06,general,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-06,general,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-06,general,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-06,general,submitted Atlas,planning_ahead,-13.641666666666667,50,-13.641666666666667,same_bus_exit_unobserved,114ADOWN,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-07,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-07,general,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-07,general,Raftaar,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-07,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-08,general,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T10:01:52+05:30
+confirm-city-23-08,general,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T10:01:52+05:30
+confirm-city-23-08,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:51:58+05:30
+confirm-city-23-08,general,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T10:01:52+05:30
+confirm-city-23-09,general,previous Atlas,planning_ahead,-70.18333333333334,50,-70.18333333333334,same_bus_exit_unobserved,764DOWN,2026-11-23T09:58:19+05:30,2026-11-23T09:59:15+05:30
+confirm-city-23-09,general,revised Atlas,planning_ahead,-1.6333333333333333,50,-1.6333333333333333,same_bus_exit_unobserved,825AUP,2026-11-23T09:04:57+05:30,2026-11-23T09:05:19+05:30
+confirm-city-23-09,general,Raftaar,planning_ahead,3.0,50,3.0,complete,NCR BAHADURGAR-GURUGRAM UP,2026-11-23T08:51:20+05:30,2026-11-23T08:52:04+05:30
+confirm-city-23-09,general,submitted Atlas,planning_ahead,-70.18333333333334,50,-70.18333333333334,same_bus_exit_unobserved,764DOWN,2026-11-23T09:58:19+05:30,2026-11-23T09:59:15+05:30
+confirm-city-23-10,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-10,general,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-10,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T09:11:51+05:30
+confirm-city-23-10,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-11,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-11,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-11,general,Raftaar,planning_ahead,-27.158333333333335,50,-27.158333333333335,complete,907UP,2026-11-23T09:24:06+05:30,2026-11-23T09:25:01+05:30
+confirm-city-23-11,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-23-12,general,previous Atlas,planning_ahead,-19.866666666666667,50,-19.866666666666667,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:11:00+05:30,2026-11-23T09:12:00+05:30
+confirm-city-23-12,general,revised Atlas,planning_ahead,-19.866666666666667,50,-19.866666666666667,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:11:00+05:30,2026-11-23T09:12:00+05:30
+confirm-city-23-12,general,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-23T08:53:51+05:30
+confirm-city-23-12,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-13,general,previous Atlas,planning_ahead,-21.8,50,-21.8,same_bus_exit_unobserved,181DOWN,2026-11-23T09:09:46+05:30,2026-11-23T09:10:46+05:30
+confirm-city-23-13,general,revised Atlas,planning_ahead,0.48333333333333334,50,0.48333333333333334,same_bus_exit_unobserved,120DOWN,2026-11-23T08:58:01+05:30,2026-11-23T08:59:07+05:30
+confirm-city-23-13,general,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-23T09:05:21+05:30,2026-11-23T09:06:27+05:30
+confirm-city-23-13,general,submitted Atlas,planning_ahead,-3.85,50,-3.85,same_bus_exit_unobserved,19DOWN,2026-11-23T08:55:54+05:30,2026-11-23T08:56:54+05:30
+confirm-city-23-14,general,previous Atlas,planning_ahead,7.883333333333334,50,7.883333333333334,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-14,general,revised Atlas,planning_ahead,7.883333333333334,50,7.883333333333334,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-14,general,Raftaar,planning_ahead,-0.31666666666666665,50,-0.31666666666666665,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-14,general,submitted Atlas,planning_ahead,-1.2166666666666666,50,-1.2166666666666666,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-15,general,previous Atlas,planning_ahead,2.2583333333333333,50,2.2583333333333333,same_bus_exit_unobserved,YMSPLUS,2026-11-23T09:07:58+05:30,2026-11-23T09:08:31+05:30
+confirm-city-23-15,general,revised Atlas,planning_ahead,2.2583333333333333,50,2.2583333333333333,same_bus_exit_unobserved,YMSPLUS,2026-11-23T09:07:58+05:30,2026-11-23T09:08:31+05:30
+confirm-city-23-15,general,Raftaar,planning_ahead,-42.93333333333333,50,-42.93333333333333,same_bus_exit_unobserved,YMSPLUS,2026-11-23T09:53:52+05:30,2026-11-23T09:54:36+05:30
+confirm-city-23-15,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-16,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-16,general,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-16,general,Raftaar,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-16,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-17,general,previous Atlas,planning_ahead,-6.258333333333334,50,-6.258333333333334,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-city-23-17,general,revised Atlas,planning_ahead,-6.258333333333334,50,-6.258333333333334,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-city-23-17,general,Raftaar,planning_ahead,38.141666666666666,50,38.141666666666666,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-city-23-17,general,submitted Atlas,planning_ahead,-11.175,50,-11.175,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-busy-23-00,busy,previous Atlas,positions_received_by_departure,-23.208333333333332,50,-23.208333333333332,same_bus_exit_unobserved,926DOWN,2026-11-23T09:11:21+05:30,2026-11-23T09:11:54+05:30
+confirm-busy-23-00,busy,revised Atlas,positions_received_by_departure,-5.675,50,-5.675,same_bus_exit_unobserved,929DOWN,2026-11-23T08:54:00+05:30,2026-11-23T08:54:11+05:30
+confirm-busy-23-00,busy,Raftaar,positions_received_by_departure,-1.8916666666666666,50,-1.8916666666666666,same_bus_exit_unobserved,928DOWN,2026-11-23T08:52:55+05:30,2026-11-23T08:53:28+05:30
+confirm-busy-23-01,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-23T09:11:10+05:30,2026-11-23T09:11:21+05:30
+confirm-busy-23-01,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:51:49+05:30
+confirm-busy-23-01,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:51:49+05:30
+confirm-busy-23-02,busy,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-23-02,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:22:56+05:30
+confirm-busy-23-02,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:21:43+05:30,2026-11-23T09:22:05+05:30
+confirm-busy-23-03,busy,previous Atlas,positions_received_by_departure,-4.641666666666667,50,-4.641666666666667,same_bus_exit_unobserved,971DOWN,2026-11-23T08:54:52+05:30,2026-11-23T08:55:25+05:30
+confirm-busy-23-03,busy,revised Atlas,positions_received_by_departure,-4.641666666666667,50,-4.641666666666667,same_bus_exit_unobserved,971DOWN,2026-11-23T08:54:52+05:30,2026-11-23T08:55:25+05:30
+confirm-busy-23-03,busy,Raftaar,positions_received_by_departure,-1.0,50,-1.0,same_bus_exit_unobserved,259UP,2026-11-23T08:52:14+05:30,2026-11-23T08:52:58+05:30
+confirm-busy-23-04,busy,previous Atlas,positions_received_by_departure,-49.11666666666667,50,-49.11666666666667,same_bus_exit_unobserved,817NSTLDOWN,2026-11-23T09:44:53+05:30,2026-11-23T09:45:15+05:30
+confirm-busy-23-04,busy,revised Atlas,positions_received_by_departure,-0.8833333333333333,50,-0.8833333333333333,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-23T08:56:53+05:30,2026-11-23T08:57:53+05:30
+confirm-busy-23-04,busy,Raftaar,positions_received_by_departure,-1.0833333333333333,50,-1.0833333333333333,same_bus_exit_unobserved,628STL-GHD-IDOWN,2026-11-23T08:56:53+05:30,2026-11-23T08:57:53+05:30
+confirm-busy-23-05,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:54:03+05:30
+confirm-busy-23-05,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:54:03+05:30
+confirm-busy-23-05,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:54:03+05:30
+confirm-busy-23-06,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:05:02+05:30,2026-11-23T09:05:13+05:30
+confirm-busy-23-06,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:05:02+05:30,2026-11-23T09:05:13+05:30
+confirm-busy-23-06,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:05:02+05:30,2026-11-23T09:05:13+05:30
+confirm-busy-23-07,busy,previous Atlas,positions_received_by_departure,-2.8666666666666667,50,-2.8666666666666667,same_bus_exit_unobserved,725DOWN,2026-11-23T09:11:52+05:30,2026-11-23T09:12:52+05:30
+confirm-busy-23-07,busy,revised Atlas,positions_received_by_departure,-0.35833333333333334,50,-0.35833333333333334,same_bus_exit_unobserved,505UP,2026-11-23T09:08:35+05:30,2026-11-23T09:09:08+05:30
+confirm-busy-23-07,busy,Raftaar,positions_received_by_departure,0.3416666666666667,50,0.3416666666666667,same_bus_exit_unobserved,505UP,2026-11-23T09:08:35+05:30,2026-11-23T09:09:08+05:30
+confirm-busy-23-08,busy,previous Atlas,positions_received_by_departure,-15.116666666666667,50,-15.116666666666667,same_bus_exit_unobserved,118EXTUP,2026-11-23T09:20:57+05:30,2026-11-23T09:21:41+05:30
+confirm-busy-23-08,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:08:30+05:30,2026-11-23T09:09:03+05:30
+confirm-busy-23-08,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:08:30+05:30,2026-11-23T09:09:03+05:30
+confirm-busy-23-09,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:09:56+05:30,2026-11-23T09:10:40+05:30
+confirm-busy-23-09,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:09:56+05:30,2026-11-23T09:10:40+05:30
+confirm-busy-23-09,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:09:56+05:30,2026-11-23T09:10:40+05:30
+confirm-busy-23-10,busy,previous Atlas,positions_received_by_departure,-8.191666666666666,50,-8.191666666666666,same_bus_exit_unobserved,214DOWN,2026-11-23T08:58:56+05:30,2026-11-23T08:59:29+05:30
+confirm-busy-23-10,busy,revised Atlas,positions_received_by_departure,-2.7083333333333335,50,-2.7083333333333335,same_bus_exit_unobserved,212ADOWN,2026-11-23T08:56:56+05:30,2026-11-23T08:57:29+05:30
+confirm-busy-23-10,busy,Raftaar,positions_received_by_departure,-2.408333333333333,50,-2.408333333333333,same_bus_exit_unobserved,212ADOWN,2026-11-23T08:56:56+05:30,2026-11-23T08:57:29+05:30
+confirm-busy-23-11,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:07:02+05:30
+confirm-busy-23-11,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:04:53+05:30,2026-11-23T09:05:53+05:30
+confirm-busy-23-11,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:04:53+05:30,2026-11-23T09:05:53+05:30
+confirm-busy-23-12,busy,previous Atlas,positions_received_by_departure,-29.466666666666665,50,-29.466666666666665,complete,D-028UP,2026-11-23T09:38:29+05:30,2026-11-23T09:39:13+05:30
+confirm-busy-23-12,busy,revised Atlas,positions_received_by_departure,2.033333333333333,50,2.033333333333333,same_bus_exit_unobserved,774DOWN,2026-11-23T09:09:17+05:30,2026-11-23T09:09:39+05:30
+confirm-busy-23-12,busy,Raftaar,positions_received_by_departure,2.3333333333333335,50,2.3333333333333335,same_bus_exit_unobserved,774DOWN,2026-11-23T09:09:17+05:30,2026-11-23T09:09:39+05:30
+confirm-busy-23-13,busy,previous Atlas,positions_received_by_departure,1.225,50,1.225,same_bus_exit_unobserved,926STL-GHD-IDOWN,2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-busy-23-13,busy,revised Atlas,positions_received_by_departure,1.225,50,1.225,same_bus_exit_unobserved,926STL-GHD-IDOWN,2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-busy-23-13,busy,Raftaar,positions_received_by_departure,2.725,50,2.725,same_bus_exit_unobserved,926STL-GHD-IDOWN,2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-busy-23-14,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T10:09:11+05:30
+confirm-busy-23-14,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:24+05:30,2026-11-23T09:00:08+05:30
+confirm-busy-23-14,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:24+05:30,2026-11-23T09:00:08+05:30
+confirm-busy-23-15,busy,previous Atlas,positions_received_by_departure,1.8333333333333333,50,1.8333333333333333,complete,118EXTDOWN,2026-11-23T09:00:29+05:30,2026-11-23T09:00:51+05:30
+confirm-busy-23-15,busy,revised Atlas,positions_received_by_departure,1.8333333333333333,50,1.8333333333333333,complete,118EXTDOWN,2026-11-23T09:00:29+05:30,2026-11-23T09:00:51+05:30
+confirm-busy-23-15,busy,Raftaar,positions_received_by_departure,1.4333333333333333,50,1.4333333333333333,complete,118EXTDOWN,2026-11-23T09:00:29+05:30,2026-11-23T09:00:51+05:30
+confirm-busy-23-16,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-16,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-16,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:07:59+05:30,2026-11-23T09:08:32+05:30
+confirm-busy-23-17,busy,previous Atlas,positions_received_by_departure,-9.666666666666666,50,-9.666666666666666,complete,954UP,2026-11-23T09:00:53+05:30,2026-11-23T09:01:15+05:30
+confirm-busy-23-17,busy,revised Atlas,positions_received_by_departure,-7.566666666666666,50,-7.566666666666666,complete,954UP,2026-11-23T09:00:53+05:30,2026-11-23T09:01:15+05:30
+confirm-busy-23-17,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:55:54+05:30
+confirm-busy-23-18,busy,previous Atlas,positions_received_by_departure,-6.625,50,-6.625,complete,RL-77BUP,2026-11-23T09:15:51+05:30,2026-11-23T09:16:24+05:30
+confirm-busy-23-18,busy,revised Atlas,positions_received_by_departure,-6.625,50,-6.625,complete,RL-77BUP,2026-11-23T09:15:51+05:30,2026-11-23T09:16:24+05:30
+confirm-busy-23-18,busy,Raftaar,positions_received_by_departure,-14.225,50,-14.225,same_bus_exit_unobserved,729UP,2026-11-23T09:22:10+05:30,2026-11-23T09:23:05+05:30
+confirm-busy-23-19,busy,previous Atlas,positions_received_by_departure,-3.1666666666666665,50,-3.1666666666666665,same_bus_exit_unobserved,433UP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:59+05:30
+confirm-busy-23-19,busy,revised Atlas,positions_received_by_departure,-2.1416666666666666,50,-2.1416666666666666,complete,460UP,2026-11-23T09:07:11+05:30,2026-11-23T09:08:06+05:30
+confirm-busy-23-19,busy,Raftaar,positions_received_by_departure,-0.18333333333333332,50,-0.18333333333333332,same_bus_exit_unobserved,433UP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:59+05:30
+confirm-busy-23-20,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:08:35+05:30
+confirm-busy-23-20,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:08:35+05:30
+confirm-busy-23-20,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:08:35+05:30
+confirm-busy-23-21,busy,previous Atlas,positions_received_by_departure,-0.325,50,-0.325,complete,615UP,2026-11-23T09:07:11+05:30,2026-11-23T09:08:06+05:30
+confirm-busy-23-21,busy,revised Atlas,positions_received_by_departure,-0.325,50,-0.325,complete,615UP,2026-11-23T09:07:11+05:30,2026-11-23T09:08:06+05:30
+confirm-busy-23-21,busy,Raftaar,positions_received_by_departure,-10.508333333333333,50,-10.508333333333333,same_bus_exit_unobserved,D-010UP,2026-11-23T09:22:01+05:30,2026-11-23T09:22:12+05:30
+confirm-busy-23-22,busy,previous Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:59+05:30,2026-11-23T09:01:49+05:30
+confirm-busy-23-22,busy,revised Atlas,positions_received_by_departure,-0.6666666666666666,50,-0.6666666666666666,same_bus_exit_unobserved,794AUP,2026-11-23T09:04:59+05:30,2026-11-23T09:05:21+05:30
+confirm-busy-23-22,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:59:59+05:30,2026-11-23T09:01:49+05:30
+confirm-busy-23-23,busy,previous Atlas,positions_received_by_departure,-22.1,50,-22.1,same_bus_exit_unobserved,213DOWN,2026-11-23T09:14:30+05:30,2026-11-23T09:14:52+05:30
+confirm-busy-23-23,busy,revised Atlas,positions_received_by_departure,-23.183333333333334,50,-23.183333333333334,same_bus_exit_unobserved,213DOWN,2026-11-23T09:14:30+05:30,2026-11-23T09:14:52+05:30
+confirm-busy-23-23,busy,Raftaar,positions_received_by_departure,-0.20833333333333334,50,-0.20833333333333334,same_bus_exit_unobserved,258SPLDOWN,2026-11-23T08:56:14+05:30,2026-11-23T08:56:47+05:30
+confirm-busy-23-24,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T10:26:57+05:30
+confirm-busy-23-24,busy,revised Atlas,positions_received_by_departure,-12.05,50,-1.6083333333333334,complete,419UP,2026-11-23T09:02:50+05:30,2026-11-23T09:03:23+05:30
+confirm-busy-23-24,busy,Raftaar,positions_received_by_departure,-13.55,50,-3.1083333333333334,complete,419UP,2026-11-23T09:02:50+05:30,2026-11-23T09:03:23+05:30
+confirm-busy-23-25,busy,previous Atlas,positions_received_by_departure,-2.7666666666666666,50,-2.7666666666666666,same_bus_exit_unobserved,85DOWN,2026-11-23T08:59:48+05:30,2026-11-23T09:01:48+05:30
+confirm-busy-23-25,busy,revised Atlas,positions_received_by_departure,-0.19166666666666668,50,,first_bus_order_uncertain,,2026-11-23T09:04:11+05:30,2026-11-23T09:04:33+05:30
+confirm-busy-23-25,busy,Raftaar,positions_received_by_departure,-0.1,50,-0.1,same_bus_exit_unobserved,85DOWN,2026-11-23T08:59:48+05:30,2026-11-23T09:01:48+05:30
+confirm-busy-23-26,busy,previous Atlas,positions_received_by_departure,1.1416666666666666,50,1.1416666666666666,same_bus_exit_unobserved,114AUP,2026-11-23T09:04:16+05:30,2026-11-23T09:04:27+05:30
+confirm-busy-23-26,busy,revised Atlas,positions_received_by_departure,2.1416666666666666,50,2.1416666666666666,same_bus_exit_unobserved,114AUP,2026-11-23T09:04:16+05:30,2026-11-23T09:04:27+05:30
+confirm-busy-23-26,busy,Raftaar,positions_received_by_departure,2.341666666666667,50,2.341666666666667,same_bus_exit_unobserved,114AUP,2026-11-23T09:04:16+05:30,2026-11-23T09:04:27+05:30
+confirm-busy-23-27,busy,previous Atlas,positions_received_by_departure,-34.375,50,,pickup_seen_without_approach,,,2026-11-23T09:32:51+05:30
+confirm-busy-23-27,busy,revised Atlas,positions_received_by_departure,4.775,50,4.775,complete,886DOWN,2026-11-23T09:06:27+05:30,2026-11-23T09:07:00+05:30
+confirm-busy-23-27,busy,Raftaar,positions_received_by_departure,1.675,50,1.675,complete,886DOWN,2026-11-23T09:06:27+05:30,2026-11-23T09:07:00+05:30
+confirm-busy-23-28,busy,previous Atlas,positions_received_by_departure,-6.525,50,-6.525,same_bus_exit_unobserved,473UP,2026-11-23T08:56:18+05:30,2026-11-23T08:56:51+05:30
+confirm-busy-23-28,busy,revised Atlas,positions_received_by_departure,-5.075,50,-5.075,same_bus_exit_unobserved,473UP,2026-11-23T08:56:18+05:30,2026-11-23T08:56:51+05:30
+confirm-busy-23-28,busy,Raftaar,positions_received_by_departure,-4.775,50,-4.775,same_bus_exit_unobserved,473UP,2026-11-23T08:56:18+05:30,2026-11-23T08:56:51+05:30
+confirm-busy-23-29,busy,previous Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-29,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-29,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:01:50+05:30,2026-11-23T09:02:12+05:30
+confirm-busy-23-30,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:06:59+05:30
+confirm-busy-23-30,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:05:13+05:30,2026-11-23T09:06:19+05:30
+confirm-busy-23-30,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T09:05:13+05:30,2026-11-23T09:06:19+05:30
+confirm-busy-23-31,busy,previous Atlas,positions_received_by_departure,-6.091666666666667,50,-6.091666666666667,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-31,busy,revised Atlas,positions_received_by_departure,-6.091666666666667,50,-6.091666666666667,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-31,busy,Raftaar,positions_received_by_departure,-5.491666666666666,50,-5.491666666666666,complete,784UP,2026-11-23T09:07:08+05:30,2026-11-23T09:08:03+05:30
+confirm-busy-23-32,busy,previous Atlas,positions_received_by_departure,-0.575,50,-0.575,complete,982DOWN,2026-11-23T08:53:28+05:30,2026-11-23T08:54:01+05:30
+confirm-busy-23-32,busy,revised Atlas,positions_received_by_departure,-47.81666666666667,50,4.05,complete,908DOWN,2026-11-23T08:55:57+05:30,2026-11-23T08:56:57+05:30
+confirm-busy-23-32,busy,Raftaar,positions_received_by_departure,-54.416666666666664,50,-2.55,complete,908DOWN,2026-11-23T08:55:57+05:30,2026-11-23T08:56:57+05:30
+confirm-busy-23-33,busy,previous Atlas,positions_received_by_departure,-10.341666666666667,50,-10.341666666666667,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-33,busy,revised Atlas,positions_received_by_departure,-7.875,50,-7.875,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-33,busy,Raftaar,positions_received_by_departure,-4.975,50,-4.975,same_bus_exit_unobserved,968UP,2026-11-23T09:10:06+05:30,2026-11-23T09:10:39+05:30
+confirm-busy-23-34,busy,previous Atlas,positions_received_by_departure,-0.6833333333333333,50,-0.6833333333333333,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-34,busy,revised Atlas,positions_received_by_departure,-0.6833333333333333,50,-0.6833333333333333,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-34,busy,Raftaar,positions_received_by_departure,1.5166666666666666,50,1.5166666666666666,same_bus_exit_unobserved,TMS(-)DOWN,2026-11-23T09:05:00+05:30,2026-11-23T09:05:22+05:30
+confirm-busy-23-35,busy,previous Atlas,positions_received_by_departure,-9.583333333333334,50,-9.583333333333334,complete,D-010UP,2026-11-23T09:04:09+05:30,2026-11-23T09:04:31+05:30
+confirm-busy-23-35,busy,revised Atlas,positions_received_by_departure,-9.583333333333334,50,-9.583333333333334,complete,D-010UP,2026-11-23T09:04:09+05:30,2026-11-23T09:04:31+05:30
+confirm-busy-23-35,busy,Raftaar,positions_received_by_departure,0.2,50,0.2,complete,D-034UP,2026-11-23T08:57:56+05:30,2026-11-23T08:58:52+05:30
+confirm-busy-23-36,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:02:53+05:30,2026-11-23T09:03:53+05:30
+confirm-busy-23-36,busy,revised Atlas,positions_received_by_departure,-4.091666666666667,50,-4.091666666666667,same_bus_exit_unobserved,972UP,2026-11-23T08:55:19+05:30,2026-11-23T08:55:52+05:30
+confirm-busy-23-36,busy,Raftaar,positions_received_by_departure,-3.091666666666667,50,-3.091666666666667,same_bus_exit_unobserved,972UP,2026-11-23T08:55:19+05:30,2026-11-23T08:55:52+05:30
+confirm-busy-23-37,busy,previous Atlas,positions_received_by_departure,-57.825,50,-57.825,same_bus_exit_unobserved,883DOWN,2026-11-23T09:54:57+05:30,2026-11-23T09:55:56+05:30
+confirm-busy-23-37,busy,revised Atlas,positions_received_by_departure,1.4916666666666667,50,1.4916666666666667,complete,259UP,2026-11-23T08:57:55+05:30,2026-11-23T08:58:06+05:30
+confirm-busy-23-37,busy,Raftaar,positions_received_by_departure,-0.10833333333333334,50,-0.10833333333333334,complete,259UP,2026-11-23T08:57:55+05:30,2026-11-23T08:58:06+05:30
+confirm-busy-23-38,busy,previous Atlas,positions_received_by_departure,0.15833333333333333,50,0.15833333333333333,same_bus_exit_unobserved,525STLDOWN,2026-11-23T08:55:53+05:30,2026-11-23T08:56:48+05:30
+confirm-busy-23-38,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T08:55:53+05:30,2026-11-23T08:56:48+05:30
+confirm-busy-23-38,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T08:55:53+05:30,2026-11-23T08:56:48+05:30
+confirm-busy-23-39,busy,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-23-39,busy,revised Atlas,positions_received_by_departure,-19.275,50,-19.275,complete,133DOWN,2026-11-23T09:31:19+05:30,2026-11-23T09:32:14+05:30
+confirm-busy-23-39,busy,Raftaar,positions_received_by_departure,-19.475,50,-19.475,complete,133DOWN,2026-11-23T09:31:19+05:30,2026-11-23T09:32:14+05:30
+confirm-city-23-00,general,previous Atlas,positions_received_by_departure,-2.158333333333333,50,-2.158333333333333,complete,D-5509(-),2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-city-23-00,general,revised Atlas,positions_received_by_departure,2.225,50,2.225,same_bus_exit_unobserved,D-5509(-),2026-11-23T09:08:00+05:30,2026-11-23T09:08:33+05:30
+confirm-city-23-00,general,Raftaar,positions_received_by_departure,2.4583333333333335,50,,pickup_seen_without_approach,,,2026-11-23T08:51:12+05:30
+confirm-city-23-01,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-23-01,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-23-01,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:48:58+05:30
+confirm-city-23-02,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-23-02,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-23-02,general,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-23T08:48:02+05:30,2026-11-23T08:48:56+05:30
+confirm-city-23-03,general,previous Atlas,positions_received_by_departure,1.6333333333333333,50,1.6333333333333333,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:16:20+05:30,2026-11-23T09:16:42+05:30
+confirm-city-23-03,general,revised Atlas,positions_received_by_departure,1.6333333333333333,50,1.6333333333333333,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:16:20+05:30,2026-11-23T09:16:42+05:30
+confirm-city-23-03,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:58:59+05:30
+confirm-city-23-04,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-04,general,revised Atlas,positions_received_by_departure,4.808333333333334,50,4.808333333333334,same_bus_exit_unobserved,783EXTUP,2026-11-23T09:18:25+05:30,2026-11-23T09:18:58+05:30
+confirm-city-23-04,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:02:55+05:30
+confirm-city-23-05,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-05,general,revised Atlas,positions_received_by_departure,-52.95,50,-2.066666666666667,same_bus_exit_unobserved,901CLUP,2026-11-23T09:00:28+05:30,2026-11-23T09:00:50+05:30
+confirm-city-23-05,general,Raftaar,positions_received_by_departure,1.775,50,1.775,same_bus_exit_unobserved,883UP,2026-11-23T08:49:51+05:30,2026-11-23T08:50:24+05:30
+confirm-city-23-06,general,previous Atlas,positions_received_by_departure,-13.691666666666666,50,-13.691666666666666,same_bus_exit_unobserved,114ADOWN,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-06,general,revised Atlas,positions_received_by_departure,-11.975,50,-11.975,same_bus_exit_unobserved,114ADOWN,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-06,general,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:07:01+05:30,2026-11-23T09:07:56+05:30
+confirm-city-23-07,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-07,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-07,general,Raftaar,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-08,general,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T10:01:52+05:30
+confirm-city-23-08,general,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T10:01:52+05:30
+confirm-city-23-08,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:51:58+05:30
+confirm-city-23-09,general,previous Atlas,positions_received_by_departure,-70.18333333333334,50,-70.18333333333334,same_bus_exit_unobserved,764DOWN,2026-11-23T09:58:19+05:30,2026-11-23T09:59:15+05:30
+confirm-city-23-09,general,revised Atlas,positions_received_by_departure,-1.6333333333333333,50,-1.6333333333333333,same_bus_exit_unobserved,825AUP,2026-11-23T09:04:57+05:30,2026-11-23T09:05:19+05:30
+confirm-city-23-09,general,Raftaar,positions_received_by_departure,3.0,50,3.0,complete,NCR BAHADURGAR-GURUGRAM UP,2026-11-23T08:51:20+05:30,2026-11-23T08:52:04+05:30
+confirm-city-23-10,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-10,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-10,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T09:11:51+05:30
+confirm-city-23-11,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-23-11,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-23-11,general,Raftaar,positions_received_by_departure,-27.158333333333335,50,-27.158333333333335,complete,907UP,2026-11-23T09:24:06+05:30,2026-11-23T09:25:01+05:30
+confirm-city-23-12,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-12,general,revised Atlas,positions_received_by_departure,-19.866666666666667,50,-19.866666666666667,same_bus_exit_unobserved,DW-3DOWN,2026-11-23T09:11:00+05:30,2026-11-23T09:12:00+05:30
+confirm-city-23-12,general,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-23T08:53:51+05:30
+confirm-city-23-13,general,previous Atlas,positions_received_by_departure,-3.85,50,-3.85,same_bus_exit_unobserved,19DOWN,2026-11-23T08:55:54+05:30,2026-11-23T08:56:54+05:30
+confirm-city-23-13,general,revised Atlas,positions_received_by_departure,0.35,50,0.35,same_bus_exit_unobserved,120DOWN,2026-11-23T08:58:01+05:30,2026-11-23T08:59:07+05:30
+confirm-city-23-13,general,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-23T09:05:21+05:30,2026-11-23T09:06:27+05:30
+confirm-city-23-14,general,previous Atlas,positions_received_by_departure,-1.2166666666666666,50,-1.2166666666666666,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-14,general,revised Atlas,positions_received_by_departure,7.883333333333334,50,7.883333333333334,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-14,general,Raftaar,positions_received_by_departure,-0.31666666666666665,50,-0.31666666666666665,same_bus_exit_unobserved,419UP,2026-11-23T08:52:15+05:30,2026-11-23T08:52:59+05:30
+confirm-city-23-15,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-15,general,revised Atlas,positions_received_by_departure,2.2583333333333333,50,2.2583333333333333,same_bus_exit_unobserved,YMSPLUS,2026-11-23T09:07:58+05:30,2026-11-23T09:08:31+05:30
+confirm-city-23-15,general,Raftaar,positions_received_by_departure,-42.93333333333333,50,-42.93333333333333,same_bus_exit_unobserved,YMSPLUS,2026-11-23T09:53:52+05:30,2026-11-23T09:54:36+05:30
+confirm-city-23-16,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-16,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-16,general,Raftaar,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-23-17,general,previous Atlas,positions_received_by_departure,-6.258333333333334,50,-6.258333333333334,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-city-23-17,general,revised Atlas,positions_received_by_departure,-6.258333333333334,50,-6.258333333333334,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-city-23-17,general,Raftaar,positions_received_by_departure,38.141666666666666,50,38.141666666666666,same_bus_exit_unobserved,158UP,2026-11-23T09:08:29+05:30,2026-11-23T09:09:02+05:30
+confirm-busy-24-00,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:28:30+05:30,2026-11-24T17:29:03+05:30
+confirm-busy-24-00,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:28:30+05:30,2026-11-24T17:29:03+05:30
+confirm-busy-24-00,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:28:30+05:30,2026-11-24T17:29:03+05:30
+confirm-busy-24-00,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-01,busy,previous Atlas,planning_ahead,-8.158333333333333,50,-1.275,same_bus_exit_unobserved,729DOWN,2026-11-24T17:35:30+05:30,2026-11-24T17:36:03+05:30
+confirm-busy-24-01,busy,revised Atlas,planning_ahead,-12.158333333333333,50,-5.275,complete,729DOWN,2026-11-24T17:35:30+05:30,2026-11-24T17:36:03+05:30
+confirm-busy-24-01,busy,Raftaar,planning_ahead,-9.958333333333334,50,-3.075,same_bus_exit_unobserved,729DOWN,2026-11-24T17:35:30+05:30,2026-11-24T17:36:03+05:30
+confirm-busy-24-01,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-02,busy,previous Atlas,planning_ahead,-19.108333333333334,50,-19.108333333333334,same_bus_exit_unobserved,548DOWN,2026-11-24T18:02:20+05:30,2026-11-24T18:02:53+05:30
+confirm-busy-24-02,busy,revised Atlas,planning_ahead,-19.108333333333334,50,-19.108333333333334,same_bus_exit_unobserved,548DOWN,2026-11-24T18:02:20+05:30,2026-11-24T18:02:53+05:30
+confirm-busy-24-02,busy,Raftaar,planning_ahead,-20.708333333333332,50,-20.708333333333332,same_bus_exit_unobserved,548DOWN,2026-11-24T18:02:20+05:30,2026-11-24T18:02:53+05:30
+confirm-busy-24-02,busy,submitted Atlas,planning_ahead,-23.325,50,-23.325,same_bus_exit_unobserved,516DOWN,2026-11-24T18:06:18+05:30,2026-11-24T18:06:51+05:30
+confirm-busy-24-03,busy,previous Atlas,planning_ahead,-4.241666666666666,50,-4.241666666666666,complete,901DOWN,2026-11-24T17:44:23+05:30,2026-11-24T17:45:06+05:30
+confirm-busy-24-03,busy,revised Atlas,planning_ahead,-4.241666666666666,50,-4.241666666666666,complete,901DOWN,2026-11-24T17:44:23+05:30,2026-11-24T17:45:06+05:30
+confirm-busy-24-03,busy,Raftaar,planning_ahead,-5.741666666666666,50,-5.741666666666666,complete,901DOWN,2026-11-24T17:44:23+05:30,2026-11-24T17:45:06+05:30
+confirm-busy-24-03,busy,submitted Atlas,planning_ahead,-21.316666666666666,50,-21.316666666666666,same_bus_exit_unobserved,761UP,2026-11-24T17:58:38+05:30,2026-11-24T17:59:22+05:30
+confirm-busy-24-04,busy,previous Atlas,planning_ahead,-26.116666666666667,50,-26.116666666666667,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-04,busy,revised Atlas,planning_ahead,-26.116666666666667,50,-26.116666666666667,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-04,busy,Raftaar,planning_ahead,-25.316666666666666,50,-25.316666666666666,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-04,busy,submitted Atlas,planning_ahead,-27.233333333333334,50,-27.233333333333334,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-05,busy,previous Atlas,planning_ahead,2.3,50,2.3,same_bus_exit_unobserved,801-KAP-UTTDOWN,2026-11-24T17:21:34+05:30,2026-11-24T17:22:50+05:30
+confirm-busy-24-05,busy,revised Atlas,planning_ahead,2.3,50,2.3,same_bus_exit_unobserved,801-KAP-UTTDOWN,2026-11-24T17:21:34+05:30,2026-11-24T17:22:50+05:30
+confirm-busy-24-05,busy,Raftaar,planning_ahead,1.7,50,1.7,same_bus_exit_unobserved,801-KAP-UTTDOWN,2026-11-24T17:21:34+05:30,2026-11-24T17:22:50+05:30
+confirm-busy-24-05,busy,submitted Atlas,planning_ahead,-26.183333333333334,50,-26.183333333333334,same_bus_exit_unobserved,836UP,2026-11-24T17:46:01+05:30,2026-11-24T17:46:45+05:30
+confirm-busy-24-06,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-06,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-06,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-06,busy,submitted Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-07,busy,previous Atlas,planning_ahead,-0.8166666666666667,50,-0.8166666666666667,same_bus_exit_unobserved,131UP,2026-11-24T17:41:03+05:30,2026-11-24T17:41:35+05:30
+confirm-busy-24-07,busy,revised Atlas,planning_ahead,-0.8166666666666667,50,-0.8166666666666667,same_bus_exit_unobserved,131UP,2026-11-24T17:41:03+05:30,2026-11-24T17:41:35+05:30
+confirm-busy-24-07,busy,Raftaar,planning_ahead,-0.6166666666666667,50,-0.6166666666666667,same_bus_exit_unobserved,131UP,2026-11-24T17:41:03+05:30,2026-11-24T17:41:35+05:30
+confirm-busy-24-07,busy,submitted Atlas,planning_ahead,-58.016666666666666,50,-58.016666666666666,complete,135UP,2026-11-24T18:38:48+05:30,2026-11-24T18:39:10+05:30
+confirm-busy-24-08,busy,previous Atlas,planning_ahead,-18.325,50,-18.325,complete,778DOWN,2026-11-24T17:39:33+05:30,2026-11-24T17:40:06+05:30
+confirm-busy-24-08,busy,revised Atlas,planning_ahead,-18.325,50,-18.325,complete,778DOWN,2026-11-24T17:39:33+05:30,2026-11-24T17:40:06+05:30
+confirm-busy-24-08,busy,Raftaar,planning_ahead,-16.525,50,-16.525,complete,778DOWN,2026-11-24T17:39:33+05:30,2026-11-24T17:40:06+05:30
+confirm-busy-24-08,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-09,busy,previous Atlas,planning_ahead,-11.291666666666666,50,-11.291666666666666,same_bus_exit_unobserved,259DOWN,2026-11-24T17:40:31+05:30,2026-11-24T17:41:04+05:30
+confirm-busy-24-09,busy,revised Atlas,planning_ahead,-11.291666666666666,50,-11.291666666666666,same_bus_exit_unobserved,259DOWN,2026-11-24T17:40:31+05:30,2026-11-24T17:41:04+05:30
+confirm-busy-24-09,busy,Raftaar,planning_ahead,-9.291666666666666,50,-9.291666666666666,same_bus_exit_unobserved,259DOWN,2026-11-24T17:40:31+05:30,2026-11-24T17:41:04+05:30
+confirm-busy-24-09,busy,submitted Atlas,planning_ahead,-16.5,50,-16.5,same_bus_exit_unobserved,237DOWN,2026-11-24T17:43:34+05:30,2026-11-24T17:43:56+05:30
+confirm-busy-24-10,busy,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-10,busy,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-10,busy,Raftaar,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-10,busy,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-11,busy,previous Atlas,planning_ahead,-23.416666666666668,50,-23.416666666666668,same_bus_exit_unobserved,118EXTUP,2026-11-24T17:52:44+05:30,2026-11-24T17:53:06+05:30
+confirm-busy-24-11,busy,revised Atlas,planning_ahead,-23.416666666666668,50,-23.416666666666668,same_bus_exit_unobserved,118EXTUP,2026-11-24T17:52:44+05:30,2026-11-24T17:53:06+05:30
+confirm-busy-24-11,busy,Raftaar,planning_ahead,-23.216666666666665,50,-23.216666666666665,same_bus_exit_unobserved,118EXTUP,2026-11-24T17:52:44+05:30,2026-11-24T17:53:06+05:30
+confirm-busy-24-11,busy,submitted Atlas,planning_ahead,-71.45833333333333,50,-55.925,same_bus_exit_unobserved,309UP,2026-11-24T18:24:04+05:30,2026-11-24T18:24:37+05:30
+confirm-busy-24-12,busy,previous Atlas,planning_ahead,-1.8333333333333333,50,-1.8333333333333333,same_bus_exit_unobserved,990CDOWN,2026-11-24T17:41:04+05:30,2026-11-24T17:41:36+05:30
+confirm-busy-24-12,busy,revised Atlas,planning_ahead,-1.8333333333333333,50,-1.8333333333333333,same_bus_exit_unobserved,990CDOWN,2026-11-24T17:41:04+05:30,2026-11-24T17:41:36+05:30
+confirm-busy-24-12,busy,Raftaar,planning_ahead,-0.13333333333333333,50,-0.13333333333333333,same_bus_exit_unobserved,990CDOWN,2026-11-24T17:41:04+05:30,2026-11-24T17:41:36+05:30
+confirm-busy-24-12,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-13,busy,previous Atlas,planning_ahead,1.0416666666666667,50,1.0416666666666667,complete,818DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-busy-24-13,busy,revised Atlas,planning_ahead,1.0416666666666667,50,1.0416666666666667,complete,818DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-busy-24-13,busy,Raftaar,planning_ahead,1.3416666666666666,50,1.3416666666666666,complete,818DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-busy-24-13,busy,submitted Atlas,planning_ahead,-5.091666666666667,50,-5.091666666666667,complete,628STL-GHD-IDOWN,2026-11-24T17:26:59+05:30,2026-11-24T17:27:32+05:30
+confirm-busy-24-14,busy,previous Atlas,planning_ahead,0.7083333333333334,50,0.7083333333333334,complete,YMSMINUS,2026-11-24T17:24:31+05:30,2026-11-24T17:25:04+05:30
+confirm-busy-24-14,busy,revised Atlas,planning_ahead,0.7083333333333334,50,0.7083333333333334,complete,YMSMINUS,2026-11-24T17:24:31+05:30,2026-11-24T17:25:04+05:30
+confirm-busy-24-14,busy,Raftaar,planning_ahead,-0.39166666666666666,50,-0.39166666666666666,complete,YMSMINUS,2026-11-24T17:24:31+05:30,2026-11-24T17:25:04+05:30
+confirm-busy-24-14,busy,submitted Atlas,planning_ahead,,50,-26.85,complete,932AUP,2026-11-24T17:50:24+05:30,2026-11-24T17:51:30+05:30
+confirm-busy-24-15,busy,previous Atlas,planning_ahead,-10.2,50,-10.2,complete,D-2303DOWN,2026-11-24T17:30:20+05:30,2026-11-24T17:31:04+05:30
+confirm-busy-24-15,busy,revised Atlas,planning_ahead,-10.2,50,-10.2,complete,D-2303DOWN,2026-11-24T17:30:20+05:30,2026-11-24T17:31:04+05:30
+confirm-busy-24-15,busy,Raftaar,planning_ahead,-9.7,50,-9.7,complete,D-2303DOWN,2026-11-24T17:30:20+05:30,2026-11-24T17:31:04+05:30
+confirm-busy-24-15,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-16,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:57+05:30,2026-11-24T17:24:30+05:30
+confirm-busy-24-16,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:57+05:30,2026-11-24T17:24:30+05:30
+confirm-busy-24-16,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:57+05:30,2026-11-24T17:24:30+05:30
+confirm-busy-24-16,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-17,busy,previous Atlas,planning_ahead,-6.233333333333333,50,-5.775,same_bus_exit_unobserved,174DOWN,2026-11-24T17:31:11+05:30,2026-11-24T17:31:22+05:30
+confirm-busy-24-17,busy,revised Atlas,planning_ahead,-6.233333333333333,50,-5.775,same_bus_exit_unobserved,174DOWN,2026-11-24T17:31:11+05:30,2026-11-24T17:31:22+05:30
+confirm-busy-24-17,busy,Raftaar,planning_ahead,-4.533333333333333,50,-4.075,same_bus_exit_unobserved,174DOWN,2026-11-24T17:31:11+05:30,2026-11-24T17:31:22+05:30
+confirm-busy-24-17,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-18,busy,previous Atlas,planning_ahead,3.0,50,3.0,complete,926DOWN,2026-11-24T17:24:01+05:30,2026-11-24T17:24:23+05:30
+confirm-busy-24-18,busy,revised Atlas,planning_ahead,0.625,50,0.625,complete,236DOWN,2026-11-24T17:27:36+05:30,2026-11-24T17:28:09+05:30
+confirm-busy-24-18,busy,Raftaar,planning_ahead,2.7,50,2.7,complete,926DOWN,2026-11-24T17:24:01+05:30,2026-11-24T17:24:23+05:30
+confirm-busy-24-18,busy,submitted Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:38+05:30,2026-11-24T17:24:00+05:30
+confirm-busy-24-19,busy,previous Atlas,planning_ahead,-1.1833333333333333,50,,first_bus_order_uncertain,,2026-11-24T17:27:08+05:30,2026-11-24T17:28:14+05:30
+confirm-busy-24-19,busy,revised Atlas,planning_ahead,-1.1833333333333333,50,,first_bus_order_uncertain,,2026-11-24T17:27:08+05:30,2026-11-24T17:28:14+05:30
+confirm-busy-24-19,busy,Raftaar,planning_ahead,-1.2833333333333334,50,,first_bus_order_uncertain,,2026-11-24T17:27:08+05:30,2026-11-24T17:28:14+05:30
+confirm-busy-24-19,busy,submitted Atlas,planning_ahead,-19.6,50,-19.6,same_bus_exit_unobserved,539DOWN,2026-11-24T17:43:46+05:30,2026-11-24T17:44:30+05:30
+confirm-busy-24-20,busy,previous Atlas,planning_ahead,1.25,50,1.25,same_bus_exit_unobserved,966DOWN,2026-11-24T17:31:04+05:30,2026-11-24T17:31:26+05:30
+confirm-busy-24-20,busy,revised Atlas,planning_ahead,1.25,50,1.25,same_bus_exit_unobserved,966DOWN,2026-11-24T17:31:04+05:30,2026-11-24T17:31:26+05:30
+confirm-busy-24-20,busy,Raftaar,planning_ahead,1.95,50,1.95,same_bus_exit_unobserved,966DOWN,2026-11-24T17:31:04+05:30,2026-11-24T17:31:26+05:30
+confirm-busy-24-20,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-21,busy,previous Atlas,planning_ahead,3.2583333333333333,50,3.2583333333333333,same_bus_exit_unobserved,211UP,2026-11-24T17:25:22+05:30,2026-11-24T17:25:55+05:30
+confirm-busy-24-21,busy,revised Atlas,planning_ahead,8.691666666666666,50,8.691666666666666,complete,206AUP,2026-11-24T17:24:32+05:30,2026-11-24T17:25:05+05:30
+confirm-busy-24-21,busy,Raftaar,planning_ahead,1.9916666666666667,50,1.9916666666666667,complete,206AUP,2026-11-24T17:24:32+05:30,2026-11-24T17:25:05+05:30
+confirm-busy-24-21,busy,submitted Atlas,planning_ahead,3.2583333333333333,50,3.2583333333333333,same_bus_exit_unobserved,211UP,2026-11-24T17:25:22+05:30,2026-11-24T17:25:55+05:30
+confirm-busy-24-22,busy,previous Atlas,planning_ahead,0.2833333333333333,50,0.2833333333333333,same_bus_exit_unobserved,879DOWN,2026-11-24T17:29:02+05:30,2026-11-24T17:29:24+05:30
+confirm-busy-24-22,busy,revised Atlas,planning_ahead,0.2833333333333333,50,0.2833333333333333,same_bus_exit_unobserved,879DOWN,2026-11-24T17:29:02+05:30,2026-11-24T17:29:24+05:30
+confirm-busy-24-22,busy,Raftaar,planning_ahead,1.6833333333333333,50,1.6833333333333333,same_bus_exit_unobserved,879DOWN,2026-11-24T17:29:02+05:30,2026-11-24T17:29:24+05:30
+confirm-busy-24-22,busy,submitted Atlas,planning_ahead,-86.23333333333333,50,-86.23333333333333,same_bus_exit_unobserved,DW-3DOWN,2026-11-24T18:56:29+05:30,2026-11-24T18:56:51+05:30
+confirm-busy-24-23,busy,previous Atlas,planning_ahead,2.716666666666667,50,2.716666666666667,complete,945LINKSTLDOWN,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-busy-24-23,busy,revised Atlas,planning_ahead,2.716666666666667,50,2.716666666666667,complete,945LINKSTLDOWN,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-busy-24-23,busy,Raftaar,planning_ahead,3.216666666666667,50,3.216666666666667,complete,945LINKSTLDOWN,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-busy-24-23,busy,submitted Atlas,planning_ahead,-48.958333333333336,50,-48.958333333333336,complete,254AUP,2026-11-24T18:24:02+05:30,2026-11-24T18:24:35+05:30
+confirm-busy-24-24,busy,previous Atlas,planning_ahead,-17.35,50,-17.35,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-24,busy,revised Atlas,planning_ahead,-17.35,50,-17.35,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-24,busy,Raftaar,planning_ahead,-18.95,50,-18.95,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-24,busy,submitted Atlas,planning_ahead,-22.833333333333332,50,-22.833333333333332,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-25,busy,previous Atlas,planning_ahead,1.8,50,1.8,complete,534UP,2026-11-24T17:31:26+05:30,2026-11-24T17:31:58+05:30
+confirm-busy-24-25,busy,revised Atlas,planning_ahead,1.8,50,1.8,complete,534UP,2026-11-24T17:31:26+05:30,2026-11-24T17:31:58+05:30
+confirm-busy-24-25,busy,Raftaar,planning_ahead,2.2,50,2.2,complete,534UP,2026-11-24T17:31:26+05:30,2026-11-24T17:31:58+05:30
+confirm-busy-24-25,busy,submitted Atlas,planning_ahead,-6.808333333333334,50,-6.808333333333334,complete,428UP,2026-11-24T17:38:21+05:30,2026-11-24T17:38:54+05:30
+confirm-busy-24-26,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:37:47+05:30,2026-11-24T17:39:37+05:30
+confirm-busy-24-26,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:37:47+05:30,2026-11-24T17:39:37+05:30
+confirm-busy-24-26,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:37:47+05:30,2026-11-24T17:39:37+05:30
+confirm-busy-24-26,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-27,busy,previous Atlas,planning_ahead,-41.325,50,-0.8166666666666667,complete,740CDOWN,2026-11-24T17:31:08+05:30,2026-11-24T17:31:30+05:30
+confirm-busy-24-27,busy,revised Atlas,planning_ahead,-41.325,50,-0.8166666666666667,complete,740CDOWN,2026-11-24T17:31:08+05:30,2026-11-24T17:31:30+05:30
+confirm-busy-24-27,busy,Raftaar,planning_ahead,-38.925,50,1.5833333333333333,complete,740CDOWN,2026-11-24T17:31:08+05:30,2026-11-24T17:31:30+05:30
+confirm-busy-24-27,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-28,busy,previous Atlas,planning_ahead,2.2083333333333335,50,2.2083333333333335,same_bus_exit_unobserved,211UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:34+05:30
+confirm-busy-24-28,busy,revised Atlas,planning_ahead,2.2083333333333335,50,2.2083333333333335,same_bus_exit_unobserved,211UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:34+05:30
+confirm-busy-24-28,busy,Raftaar,planning_ahead,1.6083333333333334,50,1.6083333333333334,same_bus_exit_unobserved,211UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:34+05:30
+confirm-busy-24-28,busy,submitted Atlas,planning_ahead,-1.025,50,-1.025,same_bus_exit_unobserved,211UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:34+05:30
+confirm-busy-24-29,busy,previous Atlas,planning_ahead,0.21666666666666667,50,0.21666666666666667,complete,MC715DOWN,2026-11-24T17:26:55+05:30,2026-11-24T17:27:39+05:30
+confirm-busy-24-29,busy,revised Atlas,planning_ahead,0.21666666666666667,50,0.21666666666666667,complete,MC715DOWN,2026-11-24T17:26:55+05:30,2026-11-24T17:27:39+05:30
+confirm-busy-24-29,busy,Raftaar,planning_ahead,2.6166666666666667,50,2.6166666666666667,complete,MC715DOWN,2026-11-24T17:26:55+05:30,2026-11-24T17:27:39+05:30
+confirm-busy-24-29,busy,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-30,busy,previous Atlas,planning_ahead,1.3083333333333333,50,1.3083333333333333,complete,182AUP,2026-11-24T17:23:55+05:30,2026-11-24T17:24:28+05:30
+confirm-busy-24-30,busy,revised Atlas,planning_ahead,1.3083333333333333,50,1.3083333333333333,complete,182AUP,2026-11-24T17:23:55+05:30,2026-11-24T17:24:28+05:30
+confirm-busy-24-30,busy,Raftaar,planning_ahead,0.6083333333333333,50,0.6083333333333333,complete,182AUP,2026-11-24T17:23:55+05:30,2026-11-24T17:24:28+05:30
+confirm-busy-24-30,busy,submitted Atlas,planning_ahead,-1.625,50,-1.625,complete,182AUP,2026-11-24T17:23:55+05:30,2026-11-24T17:24:28+05:30
+confirm-busy-24-31,busy,previous Atlas,planning_ahead,0.8,50,0.8,complete,433ASTL-KJDDOWN,2026-11-24T17:43:31+05:30,2026-11-24T17:43:53+05:30
+confirm-busy-24-31,busy,revised Atlas,planning_ahead,0.8,50,0.8,complete,433ASTL-KJDDOWN,2026-11-24T17:43:31+05:30,2026-11-24T17:43:53+05:30
+confirm-busy-24-31,busy,Raftaar,planning_ahead,2.3,50,2.3,complete,433ASTL-KJDDOWN,2026-11-24T17:43:31+05:30,2026-11-24T17:43:53+05:30
+confirm-busy-24-31,busy,submitted Atlas,planning_ahead,-38.95,50,-38.95,complete,OMS(-)DOWN,2026-11-24T18:19:33+05:30,2026-11-24T18:19:55+05:30
+confirm-busy-24-32,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:38:22+05:30,2026-11-24T17:38:55+05:30
+confirm-busy-24-32,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:38:22+05:30,2026-11-24T17:38:55+05:30
+confirm-busy-24-32,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:38:22+05:30,2026-11-24T17:38:55+05:30
+confirm-busy-24-32,busy,submitted Atlas,planning_ahead,-13.091666666666667,50,-13.091666666666667,complete,211DOWN,2026-11-24T17:49:04+05:30,2026-11-24T17:49:27+05:30
+confirm-busy-24-33,busy,previous Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:29:01+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-33,busy,revised Atlas,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:29:01+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-33,busy,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:29:01+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-33,busy,submitted Atlas,planning_ahead,-3.85,50,-3.85,same_bus_exit_unobserved,D-5403UP,2026-11-24T17:28:29+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-34,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:35:21+05:30,2026-11-24T17:36:05+05:30
+confirm-busy-24-34,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:35:21+05:30,2026-11-24T17:36:05+05:30
+confirm-busy-24-34,busy,Raftaar,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:35:21+05:30,2026-11-24T17:36:05+05:30
+confirm-busy-24-34,busy,submitted Atlas,planning_ahead,-61.86666666666667,50,-61.86666666666667,same_bus_exit_unobserved,YMSMINUS,2026-11-24T18:37:47+05:30,2026-11-24T18:38:09+05:30
+confirm-busy-24-35,busy,previous Atlas,planning_ahead,0.16666666666666666,50,0.16666666666666666,same_bus_exit_unobserved,352UP,2026-11-24T17:20:58+05:30,2026-11-24T17:21:42+05:30
+confirm-busy-24-35,busy,revised Atlas,planning_ahead,0.16666666666666666,50,0.16666666666666666,same_bus_exit_unobserved,352UP,2026-11-24T17:20:58+05:30,2026-11-24T17:21:42+05:30
+confirm-busy-24-35,busy,Raftaar,planning_ahead,1.2666666666666666,50,1.2666666666666666,same_bus_exit_unobserved,352UP,2026-11-24T17:20:58+05:30,2026-11-24T17:21:42+05:30
+confirm-busy-24-35,busy,submitted Atlas,planning_ahead,-67.475,50,-67.475,same_bus_exit_unobserved,D-006DOWN,2026-11-24T18:29:57+05:30,2026-11-24T18:30:30+05:30
+confirm-busy-24-36,busy,previous Atlas,planning_ahead,-10.658333333333333,50,-10.658333333333333,complete,348UP,2026-11-24T17:46:42+05:30,2026-11-24T17:47:37+05:30
+confirm-busy-24-36,busy,revised Atlas,planning_ahead,-10.658333333333333,50,-10.658333333333333,complete,348UP,2026-11-24T17:46:42+05:30,2026-11-24T17:47:37+05:30
+confirm-busy-24-36,busy,Raftaar,planning_ahead,-5.258333333333334,50,-5.258333333333334,complete,348UP,2026-11-24T17:46:42+05:30,2026-11-24T17:47:37+05:30
+confirm-busy-24-36,busy,submitted Atlas,planning_ahead,-7.016666666666667,50,-7.016666666666667,complete,D-5403UP,2026-11-24T17:48:11+05:30,2026-11-24T17:49:05+05:30
+confirm-busy-24-37,busy,previous Atlas,planning_ahead,-8.683333333333334,50,-8.683333333333334,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-37,busy,revised Atlas,planning_ahead,-8.683333333333334,50,-8.683333333333334,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-37,busy,Raftaar,planning_ahead,-11.083333333333334,50,-11.083333333333334,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-37,busy,submitted Atlas,planning_ahead,-10.466666666666667,50,-10.466666666666667,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-38,busy,previous Atlas,planning_ahead,4.141666666666667,50,4.141666666666667,complete,822UP,2026-11-24T17:22:05+05:30,2026-11-24T17:22:38+05:30
+confirm-busy-24-38,busy,revised Atlas,planning_ahead,4.141666666666667,50,4.141666666666667,complete,822UP,2026-11-24T17:22:05+05:30,2026-11-24T17:22:38+05:30
+confirm-busy-24-38,busy,Raftaar,planning_ahead,2.7416666666666667,50,2.7416666666666667,complete,822UP,2026-11-24T17:22:05+05:30,2026-11-24T17:22:38+05:30
+confirm-busy-24-38,busy,submitted Atlas,planning_ahead,-0.725,50,-0.725,complete,822UP,2026-11-24T17:22:05+05:30,2026-11-24T17:22:38+05:30
+confirm-busy-24-39,busy,previous Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:39:28+05:30,2026-11-24T17:40:12+05:30
+confirm-busy-24-39,busy,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:39:28+05:30,2026-11-24T17:40:12+05:30
+confirm-busy-24-39,busy,Raftaar,planning_ahead,-4.75,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:39:28+05:30,2026-11-24T17:40:12+05:30
+confirm-busy-24-39,busy,submitted Atlas,planning_ahead,-5.6,50,-5.6,same_bus_exit_unobserved,418AUP,2026-11-24T17:45:23+05:30,2026-11-24T17:46:07+05:30
+confirm-city-24-00,general,previous Atlas,planning_ahead,-42.625,50,-42.625,same_bus_exit_unobserved,939UP,2026-11-24T18:01:29+05:30,2026-11-24T18:02:02+05:30
+confirm-city-24-00,general,revised Atlas,planning_ahead,-2.408333333333333,50,-2.408333333333333,complete,982UP,2026-11-24T17:34:38+05:30,2026-11-24T17:35:11+05:30
+confirm-city-24-00,general,Raftaar,planning_ahead,-34.641666666666666,50,-34.641666666666666,same_bus_exit_unobserved,221DOWN,2026-11-24T17:57:28+05:30,2026-11-24T17:58:01+05:30
+confirm-city-24-00,general,submitted Atlas,planning_ahead,-42.625,50,-42.625,same_bus_exit_unobserved,939UP,2026-11-24T18:01:29+05:30,2026-11-24T18:02:02+05:30
+confirm-city-24-01,general,previous Atlas,planning_ahead,4.358333333333333,50,4.358333333333333,same_bus_exit_unobserved,838UP,2026-11-24T17:21:31+05:30,2026-11-24T17:22:04+05:30
+confirm-city-24-01,general,revised Atlas,planning_ahead,-0.9083333333333333,50,-0.9083333333333333,complete,273DOWN,2026-11-24T17:22:08+05:30,2026-11-24T17:22:41+05:30
+confirm-city-24-01,general,Raftaar,planning_ahead,0.10833333333333334,50,0.10833333333333334,same_bus_exit_unobserved,838UP,2026-11-24T17:21:31+05:30,2026-11-24T17:22:04+05:30
+confirm-city-24-01,general,submitted Atlas,planning_ahead,4.358333333333333,50,4.358333333333333,same_bus_exit_unobserved,838UP,2026-11-24T17:21:31+05:30,2026-11-24T17:22:04+05:30
+confirm-city-24-02,general,previous Atlas,planning_ahead,9.041666666666666,50,9.041666666666666,same_bus_exit_unobserved,970DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-city-24-02,general,revised Atlas,planning_ahead,9.041666666666666,50,9.041666666666666,same_bus_exit_unobserved,970DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-city-24-02,general,Raftaar,planning_ahead,0.9083333333333333,50,0.9083333333333333,same_bus_exit_unobserved,990DOWN,2026-11-24T17:25:55+05:30,2026-11-24T17:26:28+05:30
+confirm-city-24-02,general,submitted Atlas,planning_ahead,1.6916666666666667,50,1.6916666666666667,same_bus_exit_unobserved,970DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-city-24-03,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-03,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-03,general,Raftaar,planning_ahead,,50,,no_bus,,,
+confirm-city-24-03,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-04,general,previous Atlas,planning_ahead,-22.058333333333334,50,-22.058333333333334,same_bus_exit_unobserved,109DOWN,2026-11-24T17:52:13+05:30,2026-11-24T17:52:46+05:30
+confirm-city-24-04,general,revised Atlas,planning_ahead,-11.991666666666667,50,-11.991666666666667,same_bus_exit_unobserved,109DOWN,2026-11-24T17:52:13+05:30,2026-11-24T17:52:46+05:30
+confirm-city-24-04,general,Raftaar,planning_ahead,-9.733333333333333,50,0.016666666666666666,same_bus_exit_unobserved,120DOWN,2026-11-24T17:30:19+05:30,2026-11-24T17:31:03+05:30
+confirm-city-24-04,general,submitted Atlas,planning_ahead,-22.058333333333334,50,-22.058333333333334,same_bus_exit_unobserved,109DOWN,2026-11-24T17:52:13+05:30,2026-11-24T17:52:46+05:30
+confirm-city-24-05,general,previous Atlas,planning_ahead,-63.53333333333333,50,-24.041666666666668,same_bus_exit_unobserved,908DOWN,2026-11-24T17:55:26+05:30,2026-11-24T17:55:59+05:30
+confirm-city-24-05,general,revised Atlas,planning_ahead,-48.7,50,-9.208333333333334,same_bus_exit_unobserved,908DOWN,2026-11-24T17:55:26+05:30,2026-11-24T17:55:59+05:30
+confirm-city-24-05,general,Raftaar,planning_ahead,2.0,50,2.0,same_bus_exit_unobserved,410UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:23+05:30
+confirm-city-24-05,general,submitted Atlas,planning_ahead,-63.53333333333333,50,-24.041666666666668,same_bus_exit_unobserved,908DOWN,2026-11-24T17:55:26+05:30,2026-11-24T17:55:59+05:30
+confirm-city-24-06,general,previous Atlas,planning_ahead,-6.733333333333333,50,-6.733333333333333,same_bus_exit_unobserved,107UP,2026-11-24T17:38:03+05:30,2026-11-24T17:38:25+05:30
+confirm-city-24-06,general,revised Atlas,planning_ahead,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:54+05:30,2026-11-24T17:24:27+05:30
+confirm-city-24-06,general,Raftaar,planning_ahead,,50,-7.683333333333334,same_bus_exit_unobserved,883UP,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-city-24-06,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-07,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-07,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-07,general,Raftaar,planning_ahead,-18.166666666666668,50,-18.166666666666668,same_bus_exit_unobserved,708UP,2026-11-24T17:49:53+05:30,2026-11-24T17:50:15+05:30
+confirm-city-24-07,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-08,general,previous Atlas,planning_ahead,-4.125,50,-4.125,same_bus_exit_unobserved,889UP,2026-11-24T17:42:21+05:30,2026-11-24T17:42:54+05:30
+confirm-city-24-08,general,revised Atlas,planning_ahead,-4.125,50,-4.125,same_bus_exit_unobserved,889UP,2026-11-24T17:42:21+05:30,2026-11-24T17:42:54+05:30
+confirm-city-24-08,general,Raftaar,planning_ahead,,50,,first_bus_order_uncertain,,2026-11-24T17:36:56+05:30,2026-11-24T17:37:29+05:30
+confirm-city-24-08,general,submitted Atlas,planning_ahead,-51.65,50,-51.65,complete,990EXTUP,2026-11-24T18:27:05+05:30,2026-11-24T18:27:27+05:30
+confirm-city-24-09,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-09,general,revised Atlas,planning_ahead,-7.408333333333333,50,-7.408333333333333,same_bus_exit_unobserved,970DOWN,2026-11-24T17:34:38+05:30,2026-11-24T17:35:11+05:30
+confirm-city-24-09,general,Raftaar,planning_ahead,-1.7416666666666667,50,-1.7416666666666667,same_bus_exit_unobserved,970DOWN,2026-11-24T17:32:04+05:30,2026-11-24T17:32:37+05:30
+confirm-city-24-09,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-10,general,previous Atlas,planning_ahead,,50,-49.24166666666667,same_bus_exit_unobserved,879DOWN,2026-11-24T18:09:35+05:30,2026-11-24T18:10:08+05:30
+confirm-city-24-10,general,revised Atlas,planning_ahead,,50,-28.358333333333334,same_bus_exit_unobserved,879DOWN,2026-11-24T18:09:35+05:30,2026-11-24T18:10:08+05:30
+confirm-city-24-10,general,Raftaar,planning_ahead,-32.325,50,-31.191666666666666,same_bus_exit_unobserved,879ADOWN,2026-11-24T17:52:18+05:30,2026-11-24T17:52:29+05:30
+confirm-city-24-10,general,submitted Atlas,planning_ahead,,50,-49.24166666666667,same_bus_exit_unobserved,879DOWN,2026-11-24T18:09:35+05:30,2026-11-24T18:10:08+05:30
+confirm-city-24-11,general,previous Atlas,planning_ahead,-35.975,50,-35.975,same_bus_exit_unobserved,259UP,2026-11-24T18:07:48+05:30,2026-11-24T18:08:21+05:30
+confirm-city-24-11,general,revised Atlas,planning_ahead,-35.975,50,-35.975,same_bus_exit_unobserved,259UP,2026-11-24T18:07:48+05:30,2026-11-24T18:08:21+05:30
+confirm-city-24-11,general,Raftaar,planning_ahead,-6.95,50,-6.95,same_bus_exit_unobserved,165ADOWN,2026-11-24T17:40:10+05:30,2026-11-24T17:40:32+05:30
+confirm-city-24-11,general,submitted Atlas,planning_ahead,-35.975,50,-35.975,same_bus_exit_unobserved,259UP,2026-11-24T18:07:48+05:30,2026-11-24T18:08:21+05:30
+confirm-city-24-12,general,previous Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-12,general,revised Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-12,general,Raftaar,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-12,general,submitted Atlas,planning_ahead,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-13,general,previous Atlas,planning_ahead,-20.291666666666668,50,-20.291666666666668,same_bus_exit_unobserved,D-5503UP,2026-11-24T17:59:26+05:30,2026-11-24T17:59:59+05:30
+confirm-city-24-13,general,revised Atlas,planning_ahead,-23.208333333333332,50,-23.208333333333332,same_bus_exit_unobserved,D-5503UP,2026-11-24T17:59:26+05:30,2026-11-24T17:59:59+05:30
+confirm-city-24-13,general,Raftaar,planning_ahead,1.2833333333333334,50,1.2833333333333334,same_bus_exit_unobserved,D-4503UP,2026-11-24T17:23:38+05:30,2026-11-24T17:24:00+05:30
+confirm-city-24-13,general,submitted Atlas,planning_ahead,-20.291666666666668,50,-20.291666666666668,same_bus_exit_unobserved,D-5503UP,2026-11-24T17:59:26+05:30,2026-11-24T17:59:59+05:30
+confirm-city-24-14,general,previous Atlas,planning_ahead,-26.791666666666668,50,-26.791666666666668,same_bus_exit_unobserved,522BUP,2026-11-24T18:02:21+05:30,2026-11-24T18:02:54+05:30
+confirm-city-24-14,general,revised Atlas,planning_ahead,0.875,50,0.875,same_bus_exit_unobserved,522BUP,2026-11-24T18:02:21+05:30,2026-11-24T18:02:54+05:30
+confirm-city-24-14,general,Raftaar,planning_ahead,0.8833333333333333,50,0.8833333333333333,same_bus_exit_unobserved,433UP,2026-11-24T17:28:08+05:30,2026-11-24T17:28:30+05:30
+confirm-city-24-14,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-15,general,previous Atlas,planning_ahead,-51.5,50,-51.5,same_bus_exit_unobserved,434DOWN,2026-11-24T18:17:52+05:30,2026-11-24T18:18:36+05:30
+confirm-city-24-15,general,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T18:50:33+05:30
+confirm-city-24-15,general,Raftaar,planning_ahead,-9.233333333333333,50,-9.233333333333333,same_bus_exit_unobserved,523DOWN,2026-11-24T17:42:52+05:30,2026-11-24T17:43:36+05:30
+confirm-city-24-15,general,submitted Atlas,planning_ahead,-51.5,50,-51.5,same_bus_exit_unobserved,434DOWN,2026-11-24T18:17:52+05:30,2026-11-24T18:18:36+05:30
+confirm-city-24-16,general,previous Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T18:10:55+05:30
+confirm-city-24-16,general,revised Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T18:10:55+05:30
+confirm-city-24-16,general,Raftaar,planning_ahead,-31.225,50,-31.225,same_bus_exit_unobserved,910UP,2026-11-24T18:16:57+05:30,2026-11-24T18:17:30+05:30
+confirm-city-24-16,general,submitted Atlas,planning_ahead,,50,,pickup_seen_without_approach,,,2026-11-24T18:10:55+05:30
+confirm-city-24-17,general,previous Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-17,general,revised Atlas,planning_ahead,,50,,no_bus,,,
+confirm-city-24-17,general,Raftaar,planning_ahead,-22.816666666666666,50,-22.816666666666666,same_bus_exit_unobserved,623DOWN,2026-11-24T17:55:51+05:30,2026-11-24T17:56:35+05:30
+confirm-city-24-17,general,submitted Atlas,planning_ahead,,50,,no_bus,,,
+confirm-busy-24-00,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-24T17:45:24+05:30,2026-11-24T17:46:08+05:30
+confirm-busy-24-00,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:28:30+05:30,2026-11-24T17:29:03+05:30
+confirm-busy-24-00,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:28:30+05:30,2026-11-24T17:29:03+05:30
+confirm-busy-24-01,busy,previous Atlas,positions_received_by_departure,-8.158333333333333,50,-1.275,same_bus_exit_unobserved,729DOWN,2026-11-24T17:35:30+05:30,2026-11-24T17:36:03+05:30
+confirm-busy-24-01,busy,revised Atlas,positions_received_by_departure,-9.158333333333333,50,-2.275,same_bus_exit_unobserved,729DOWN,2026-11-24T17:35:30+05:30,2026-11-24T17:36:03+05:30
+confirm-busy-24-01,busy,Raftaar,positions_received_by_departure,-9.958333333333334,50,-3.075,same_bus_exit_unobserved,729DOWN,2026-11-24T17:35:30+05:30,2026-11-24T17:36:03+05:30
+confirm-busy-24-02,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_branch_uncertain,,2026-11-24T18:48:37+05:30,2026-11-24T18:49:21+05:30
+confirm-busy-24-02,busy,revised Atlas,positions_received_by_departure,-19.108333333333334,50,-19.108333333333334,same_bus_exit_unobserved,548DOWN,2026-11-24T18:02:20+05:30,2026-11-24T18:02:53+05:30
+confirm-busy-24-02,busy,Raftaar,positions_received_by_departure,-20.708333333333332,50,-20.708333333333332,same_bus_exit_unobserved,548DOWN,2026-11-24T18:02:20+05:30,2026-11-24T18:02:53+05:30
+confirm-busy-24-03,busy,previous Atlas,positions_received_by_departure,-14.916666666666666,50,-14.916666666666666,complete,114ADOWN,2026-11-24T17:50:23+05:30,2026-11-24T17:51:29+05:30
+confirm-busy-24-03,busy,revised Atlas,positions_received_by_departure,-4.241666666666666,50,-4.241666666666666,complete,901DOWN,2026-11-24T17:44:23+05:30,2026-11-24T17:45:06+05:30
+confirm-busy-24-03,busy,Raftaar,positions_received_by_departure,-5.741666666666666,50,-5.741666666666666,complete,901DOWN,2026-11-24T17:44:23+05:30,2026-11-24T17:45:06+05:30
+confirm-busy-24-04,busy,previous Atlas,positions_received_by_departure,-27.016666666666666,50,-27.016666666666666,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-04,busy,revised Atlas,positions_received_by_departure,-26.116666666666667,50,-26.116666666666667,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-04,busy,Raftaar,positions_received_by_departure,-25.316666666666666,50,-25.316666666666666,complete,721DOWN,2026-11-24T18:07:26+05:30,2026-11-24T18:07:48+05:30
+confirm-busy-24-05,busy,previous Atlas,positions_received_by_departure,-26.183333333333334,50,-26.183333333333334,same_bus_exit_unobserved,836UP,2026-11-24T17:46:01+05:30,2026-11-24T17:46:45+05:30
+confirm-busy-24-05,busy,revised Atlas,positions_received_by_departure,2.3,50,2.3,same_bus_exit_unobserved,801-KAP-UTTDOWN,2026-11-24T17:21:34+05:30,2026-11-24T17:22:50+05:30
+confirm-busy-24-05,busy,Raftaar,positions_received_by_departure,1.7,50,1.7,same_bus_exit_unobserved,801-KAP-UTTDOWN,2026-11-24T17:21:34+05:30,2026-11-24T17:22:50+05:30
+confirm-busy-24-06,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-06,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-06,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:33:51+05:30,2026-11-24T17:34:35+05:30
+confirm-busy-24-07,busy,previous Atlas,positions_received_by_departure,-1.8166666666666667,50,-1.8166666666666667,same_bus_exit_unobserved,131UP,2026-11-24T17:41:03+05:30,2026-11-24T17:41:35+05:30
+confirm-busy-24-07,busy,revised Atlas,positions_received_by_departure,-0.8166666666666667,50,-0.8166666666666667,same_bus_exit_unobserved,131UP,2026-11-24T17:41:03+05:30,2026-11-24T17:41:35+05:30
+confirm-busy-24-07,busy,Raftaar,positions_received_by_departure,-0.6166666666666667,50,-0.6166666666666667,same_bus_exit_unobserved,131UP,2026-11-24T17:41:03+05:30,2026-11-24T17:41:35+05:30
+confirm-busy-24-08,busy,previous Atlas,positions_received_by_departure,-15.325,50,-15.325,complete,778DOWN,2026-11-24T17:39:33+05:30,2026-11-24T17:40:06+05:30
+confirm-busy-24-08,busy,revised Atlas,positions_received_by_departure,-18.325,50,-18.325,complete,778DOWN,2026-11-24T17:39:33+05:30,2026-11-24T17:40:06+05:30
+confirm-busy-24-08,busy,Raftaar,positions_received_by_departure,-16.525,50,-16.525,complete,778DOWN,2026-11-24T17:39:33+05:30,2026-11-24T17:40:06+05:30
+confirm-busy-24-09,busy,previous Atlas,positions_received_by_departure,-11.291666666666666,50,-11.291666666666666,same_bus_exit_unobserved,259DOWN,2026-11-24T17:40:31+05:30,2026-11-24T17:41:04+05:30
+confirm-busy-24-09,busy,revised Atlas,positions_received_by_departure,-11.291666666666666,50,-11.291666666666666,same_bus_exit_unobserved,259DOWN,2026-11-24T17:40:31+05:30,2026-11-24T17:41:04+05:30
+confirm-busy-24-09,busy,Raftaar,positions_received_by_departure,-9.291666666666666,50,-9.291666666666666,same_bus_exit_unobserved,259DOWN,2026-11-24T17:40:31+05:30,2026-11-24T17:41:04+05:30
+confirm-busy-24-10,busy,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-10,busy,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-10,busy,Raftaar,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T17:47:13+05:30
+confirm-busy-24-11,busy,previous Atlas,positions_received_by_departure,-23.416666666666668,50,-23.416666666666668,same_bus_exit_unobserved,118EXTUP,2026-11-24T17:52:44+05:30,2026-11-24T17:53:06+05:30
+confirm-busy-24-11,busy,revised Atlas,positions_received_by_departure,-23.416666666666668,50,-23.416666666666668,same_bus_exit_unobserved,118EXTUP,2026-11-24T17:52:44+05:30,2026-11-24T17:53:06+05:30
+confirm-busy-24-11,busy,Raftaar,positions_received_by_departure,-23.216666666666665,50,-23.216666666666665,same_bus_exit_unobserved,118EXTUP,2026-11-24T17:52:44+05:30,2026-11-24T17:53:06+05:30
+confirm-busy-24-12,busy,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-busy-24-12,busy,revised Atlas,positions_received_by_departure,-1.8333333333333333,50,-1.8333333333333333,same_bus_exit_unobserved,990CDOWN,2026-11-24T17:41:04+05:30,2026-11-24T17:41:36+05:30
+confirm-busy-24-12,busy,Raftaar,positions_received_by_departure,-0.13333333333333333,50,-0.13333333333333333,same_bus_exit_unobserved,990CDOWN,2026-11-24T17:41:04+05:30,2026-11-24T17:41:36+05:30
+confirm-busy-24-13,busy,previous Atlas,positions_received_by_departure,-5.191666666666666,50,-5.191666666666666,complete,628STL-GHD-IDOWN,2026-11-24T17:26:59+05:30,2026-11-24T17:27:32+05:30
+confirm-busy-24-13,busy,revised Atlas,positions_received_by_departure,1.0416666666666667,50,1.0416666666666667,complete,818DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-busy-24-13,busy,Raftaar,positions_received_by_departure,1.3416666666666666,50,1.3416666666666666,complete,818DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-busy-24-14,busy,previous Atlas,positions_received_by_departure,-0.058333333333333334,50,-0.058333333333333334,complete,YMSMINUS,2026-11-24T17:24:31+05:30,2026-11-24T17:25:04+05:30
+confirm-busy-24-14,busy,revised Atlas,positions_received_by_departure,0.7083333333333334,50,0.7083333333333334,complete,YMSMINUS,2026-11-24T17:24:31+05:30,2026-11-24T17:25:04+05:30
+confirm-busy-24-14,busy,Raftaar,positions_received_by_departure,-0.39166666666666666,50,-0.39166666666666666,complete,YMSMINUS,2026-11-24T17:24:31+05:30,2026-11-24T17:25:04+05:30
+confirm-busy-24-15,busy,previous Atlas,positions_received_by_departure,-10.2,50,-10.2,complete,D-2303DOWN,2026-11-24T17:30:20+05:30,2026-11-24T17:31:04+05:30
+confirm-busy-24-15,busy,revised Atlas,positions_received_by_departure,-10.2,50,-10.2,complete,D-2303DOWN,2026-11-24T17:30:20+05:30,2026-11-24T17:31:04+05:30
+confirm-busy-24-15,busy,Raftaar,positions_received_by_departure,-9.7,50,-9.7,complete,D-2303DOWN,2026-11-24T17:30:20+05:30,2026-11-24T17:31:04+05:30
+confirm-busy-24-16,busy,previous Atlas,positions_received_by_departure,-13.333333333333334,50,-13.333333333333334,same_bus_exit_unobserved,949EXTDOWN,2026-11-24T17:40:34+05:30,2026-11-24T17:41:06+05:30
+confirm-busy-24-16,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:57+05:30,2026-11-24T17:24:30+05:30
+confirm-busy-24-16,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:23:57+05:30,2026-11-24T17:24:30+05:30
+confirm-busy-24-17,busy,previous Atlas,positions_received_by_departure,-5.233333333333333,50,-4.775,same_bus_exit_unobserved,174DOWN,2026-11-24T17:31:11+05:30,2026-11-24T17:31:22+05:30
+confirm-busy-24-17,busy,revised Atlas,positions_received_by_departure,-5.233333333333333,50,-4.775,same_bus_exit_unobserved,174DOWN,2026-11-24T17:31:11+05:30,2026-11-24T17:31:22+05:30
+confirm-busy-24-17,busy,Raftaar,positions_received_by_departure,-4.533333333333333,50,-4.075,same_bus_exit_unobserved,174DOWN,2026-11-24T17:31:11+05:30,2026-11-24T17:31:22+05:30
+confirm-busy-24-18,busy,previous Atlas,positions_received_by_departure,3.0833333333333335,50,3.0833333333333335,complete,926DOWN,2026-11-24T17:24:01+05:30,2026-11-24T17:24:23+05:30
+confirm-busy-24-18,busy,revised Atlas,positions_received_by_departure,0.625,50,0.625,complete,236DOWN,2026-11-24T17:27:36+05:30,2026-11-24T17:28:09+05:30
+confirm-busy-24-18,busy,Raftaar,positions_received_by_departure,2.7,50,2.7,complete,926DOWN,2026-11-24T17:24:01+05:30,2026-11-24T17:24:23+05:30
+confirm-busy-24-19,busy,previous Atlas,positions_received_by_departure,-19.6,50,-19.6,same_bus_exit_unobserved,539DOWN,2026-11-24T17:43:46+05:30,2026-11-24T17:44:30+05:30
+confirm-busy-24-19,busy,revised Atlas,positions_received_by_departure,-1.1833333333333333,50,,first_bus_order_uncertain,,2026-11-24T17:27:08+05:30,2026-11-24T17:28:14+05:30
+confirm-busy-24-19,busy,Raftaar,positions_received_by_departure,-1.2833333333333334,50,,first_bus_order_uncertain,,2026-11-24T17:27:08+05:30,2026-11-24T17:28:14+05:30
+confirm-busy-24-20,busy,previous Atlas,positions_received_by_departure,1.5833333333333333,50,1.5833333333333333,same_bus_exit_unobserved,966DOWN,2026-11-24T17:31:04+05:30,2026-11-24T17:31:26+05:30
+confirm-busy-24-20,busy,revised Atlas,positions_received_by_departure,1.25,50,1.25,same_bus_exit_unobserved,966DOWN,2026-11-24T17:31:04+05:30,2026-11-24T17:31:26+05:30
+confirm-busy-24-20,busy,Raftaar,positions_received_by_departure,1.95,50,1.95,same_bus_exit_unobserved,966DOWN,2026-11-24T17:31:04+05:30,2026-11-24T17:31:26+05:30
+confirm-busy-24-21,busy,previous Atlas,positions_received_by_departure,0.275,50,0.275,same_bus_exit_unobserved,211UP,2026-11-24T17:25:22+05:30,2026-11-24T17:25:55+05:30
+confirm-busy-24-21,busy,revised Atlas,positions_received_by_departure,0.275,50,0.275,same_bus_exit_unobserved,211UP,2026-11-24T17:25:22+05:30,2026-11-24T17:25:55+05:30
+confirm-busy-24-21,busy,Raftaar,positions_received_by_departure,1.9916666666666667,50,1.9916666666666667,complete,206AUP,2026-11-24T17:24:32+05:30,2026-11-24T17:25:05+05:30
+confirm-busy-24-22,busy,previous Atlas,positions_received_by_departure,-5.816666666666666,50,-5.816666666666666,same_bus_exit_unobserved,761DOWN,2026-11-24T17:35:57+05:30,2026-11-24T17:36:41+05:30
+confirm-busy-24-22,busy,revised Atlas,positions_received_by_departure,0.2833333333333333,50,0.2833333333333333,same_bus_exit_unobserved,879DOWN,2026-11-24T17:29:02+05:30,2026-11-24T17:29:24+05:30
+confirm-busy-24-22,busy,Raftaar,positions_received_by_departure,1.6833333333333333,50,1.6833333333333333,same_bus_exit_unobserved,879DOWN,2026-11-24T17:29:02+05:30,2026-11-24T17:29:24+05:30
+confirm-busy-24-23,busy,previous Atlas,positions_received_by_departure,2.716666666666667,50,2.716666666666667,complete,945LINKSTLDOWN,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-busy-24-23,busy,revised Atlas,positions_received_by_departure,2.716666666666667,50,2.716666666666667,complete,945LINKSTLDOWN,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-busy-24-23,busy,Raftaar,positions_received_by_departure,3.216666666666667,50,3.216666666666667,complete,945LINKSTLDOWN,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-busy-24-24,busy,previous Atlas,positions_received_by_departure,-16.35,50,-16.35,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-24,busy,revised Atlas,positions_received_by_departure,-17.35,50,-17.35,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-24,busy,Raftaar,positions_received_by_departure,-18.95,50,-18.95,same_bus_exit_unobserved,433DOWN,2026-11-24T17:47:40+05:30,2026-11-24T17:48:02+05:30
+confirm-busy-24-25,busy,previous Atlas,positions_received_by_departure,1.8,50,1.8,complete,534UP,2026-11-24T17:31:26+05:30,2026-11-24T17:31:58+05:30
+confirm-busy-24-25,busy,revised Atlas,positions_received_by_departure,1.8,50,1.8,complete,534UP,2026-11-24T17:31:26+05:30,2026-11-24T17:31:58+05:30
+confirm-busy-24-25,busy,Raftaar,positions_received_by_departure,2.2,50,2.2,complete,534UP,2026-11-24T17:31:26+05:30,2026-11-24T17:31:58+05:30
+confirm-busy-24-26,busy,previous Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:37:47+05:30,2026-11-24T17:39:37+05:30
+confirm-busy-24-26,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:37:47+05:30,2026-11-24T17:39:37+05:30
+confirm-busy-24-26,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:37:47+05:30,2026-11-24T17:39:37+05:30
+confirm-busy-24-27,busy,previous Atlas,positions_received_by_departure,-40.325,50,-40.325,complete,740EXTDOWN,2026-11-24T18:11:44+05:30,2026-11-24T18:11:55+05:30
+confirm-busy-24-27,busy,revised Atlas,positions_received_by_departure,-41.325,50,-0.8166666666666667,complete,740CDOWN,2026-11-24T17:31:08+05:30,2026-11-24T17:31:30+05:30
+confirm-busy-24-27,busy,Raftaar,positions_received_by_departure,-38.925,50,1.5833333333333333,complete,740CDOWN,2026-11-24T17:31:08+05:30,2026-11-24T17:31:30+05:30
+confirm-busy-24-28,busy,previous Atlas,positions_received_by_departure,-0.8416666666666667,50,-0.8416666666666667,complete,143DOWN,2026-11-24T17:36:04+05:30,2026-11-24T17:36:37+05:30
+confirm-busy-24-28,busy,revised Atlas,positions_received_by_departure,2.2083333333333335,50,2.2083333333333335,same_bus_exit_unobserved,211UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:34+05:30
+confirm-busy-24-28,busy,Raftaar,positions_received_by_departure,1.6083333333333334,50,1.6083333333333334,same_bus_exit_unobserved,211UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:34+05:30
+confirm-busy-24-29,busy,previous Atlas,positions_received_by_departure,-1.2833333333333334,50,-1.2833333333333334,complete,MC715DOWN,2026-11-24T17:26:55+05:30,2026-11-24T17:27:39+05:30
+confirm-busy-24-29,busy,revised Atlas,positions_received_by_departure,0.21666666666666667,50,0.21666666666666667,complete,MC715DOWN,2026-11-24T17:26:55+05:30,2026-11-24T17:27:39+05:30
+confirm-busy-24-29,busy,Raftaar,positions_received_by_departure,2.6166666666666667,50,2.6166666666666667,complete,MC715DOWN,2026-11-24T17:26:55+05:30,2026-11-24T17:27:39+05:30
+confirm-busy-24-30,busy,previous Atlas,positions_received_by_departure,-14.216666666666667,50,-14.216666666666667,same_bus_exit_unobserved,114AUP,2026-11-24T17:36:37+05:30,2026-11-24T17:36:59+05:30
+confirm-busy-24-30,busy,revised Atlas,positions_received_by_departure,1.3083333333333333,50,1.3083333333333333,complete,182AUP,2026-11-24T17:23:55+05:30,2026-11-24T17:24:28+05:30
+confirm-busy-24-30,busy,Raftaar,positions_received_by_departure,0.6083333333333333,50,0.6083333333333333,complete,182AUP,2026-11-24T17:23:55+05:30,2026-11-24T17:24:28+05:30
+confirm-busy-24-31,busy,previous Atlas,positions_received_by_departure,-38.95,50,-38.95,complete,OMS(-)DOWN,2026-11-24T18:19:33+05:30,2026-11-24T18:19:55+05:30
+confirm-busy-24-31,busy,revised Atlas,positions_received_by_departure,0.8,50,0.8,complete,433ASTL-KJDDOWN,2026-11-24T17:43:31+05:30,2026-11-24T17:43:53+05:30
+confirm-busy-24-31,busy,Raftaar,positions_received_by_departure,2.3,50,2.3,complete,433ASTL-KJDDOWN,2026-11-24T17:43:31+05:30,2026-11-24T17:43:53+05:30
+confirm-busy-24-32,busy,previous Atlas,positions_received_by_departure,-11.808333333333334,50,-11.808333333333334,complete,211DOWN,2026-11-24T17:49:04+05:30,2026-11-24T17:49:27+05:30
+confirm-busy-24-32,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:38:22+05:30,2026-11-24T17:38:55+05:30
+confirm-busy-24-32,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:38:22+05:30,2026-11-24T17:38:55+05:30
+confirm-busy-24-33,busy,previous Atlas,positions_received_by_departure,-2.85,50,-2.85,same_bus_exit_unobserved,YMSMINUS,2026-11-24T17:29:01+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-33,busy,revised Atlas,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:29:01+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-33,busy,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:29:01+05:30,2026-11-24T17:29:13+05:30
+confirm-busy-24-34,busy,previous Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:35:21+05:30,2026-11-24T17:36:05+05:30
+confirm-busy-24-34,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:35:21+05:30,2026-11-24T17:36:05+05:30
+confirm-busy-24-34,busy,Raftaar,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:35:21+05:30,2026-11-24T17:36:05+05:30
+confirm-busy-24-35,busy,previous Atlas,positions_received_by_departure,,50,-85.325,complete,418ADOWN,2026-11-24T18:47:34+05:30,2026-11-24T18:48:07+05:30
+confirm-busy-24-35,busy,revised Atlas,positions_received_by_departure,0.16666666666666666,50,0.16666666666666666,same_bus_exit_unobserved,352UP,2026-11-24T17:20:58+05:30,2026-11-24T17:21:42+05:30
+confirm-busy-24-35,busy,Raftaar,positions_received_by_departure,1.2666666666666666,50,1.2666666666666666,same_bus_exit_unobserved,352UP,2026-11-24T17:20:58+05:30,2026-11-24T17:21:42+05:30
+confirm-busy-24-36,busy,previous Atlas,positions_received_by_departure,-7.658333333333333,50,-7.658333333333333,complete,348UP,2026-11-24T17:46:42+05:30,2026-11-24T17:47:37+05:30
+confirm-busy-24-36,busy,revised Atlas,positions_received_by_departure,-7.658333333333333,50,-7.658333333333333,complete,348UP,2026-11-24T17:46:42+05:30,2026-11-24T17:47:37+05:30
+confirm-busy-24-36,busy,Raftaar,positions_received_by_departure,-5.258333333333334,50,-5.258333333333334,complete,348UP,2026-11-24T17:46:42+05:30,2026-11-24T17:47:37+05:30
+confirm-busy-24-37,busy,previous Atlas,positions_received_by_departure,-7.683333333333334,50,-7.683333333333334,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-37,busy,revised Atlas,positions_received_by_departure,-8.683333333333334,50,-8.683333333333334,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-37,busy,Raftaar,positions_received_by_departure,-11.083333333333334,50,-11.083333333333334,same_bus_exit_unobserved,144DOWN,2026-11-24T17:37:00+05:30,2026-11-24T17:37:22+05:30
+confirm-busy-24-38,busy,previous Atlas,positions_received_by_departure,-3.625,50,-3.625,complete,827UP,2026-11-24T17:26:28+05:30,2026-11-24T17:27:01+05:30
+confirm-busy-24-38,busy,revised Atlas,positions_received_by_departure,4.141666666666667,50,4.141666666666667,complete,822UP,2026-11-24T17:22:05+05:30,2026-11-24T17:22:38+05:30
+confirm-busy-24-38,busy,Raftaar,positions_received_by_departure,2.7416666666666667,50,2.7416666666666667,complete,822UP,2026-11-24T17:22:05+05:30,2026-11-24T17:22:38+05:30
+confirm-busy-24-39,busy,previous Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:39:28+05:30,2026-11-24T17:40:12+05:30
+confirm-busy-24-39,busy,revised Atlas,positions_received_by_departure,,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:39:28+05:30,2026-11-24T17:40:12+05:30
+confirm-busy-24-39,busy,Raftaar,positions_received_by_departure,-4.75,50,,readiness_overlaps_pickup_interval,,2026-11-24T17:39:28+05:30,2026-11-24T17:40:12+05:30
+confirm-city-24-00,general,previous Atlas,positions_received_by_departure,-42.625,50,-42.625,same_bus_exit_unobserved,939UP,2026-11-24T18:01:29+05:30,2026-11-24T18:02:02+05:30
+confirm-city-24-00,general,revised Atlas,positions_received_by_departure,-2.408333333333333,50,-2.408333333333333,complete,982UP,2026-11-24T17:34:38+05:30,2026-11-24T17:35:11+05:30
+confirm-city-24-00,general,Raftaar,positions_received_by_departure,-34.641666666666666,50,-34.641666666666666,same_bus_exit_unobserved,221DOWN,2026-11-24T17:57:28+05:30,2026-11-24T17:58:01+05:30
+confirm-city-24-01,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-01,general,revised Atlas,positions_received_by_departure,-0.9083333333333333,50,-0.9083333333333333,complete,273DOWN,2026-11-24T17:22:08+05:30,2026-11-24T17:22:41+05:30
+confirm-city-24-01,general,Raftaar,positions_received_by_departure,0.10833333333333334,50,0.10833333333333334,same_bus_exit_unobserved,838UP,2026-11-24T17:21:31+05:30,2026-11-24T17:22:04+05:30
+confirm-city-24-02,general,previous Atlas,positions_received_by_departure,9.041666666666666,50,9.041666666666666,same_bus_exit_unobserved,970DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-city-24-02,general,revised Atlas,positions_received_by_departure,9.041666666666666,50,9.041666666666666,same_bus_exit_unobserved,970DOWN,2026-11-24T17:22:11+05:30,2026-11-24T17:22:44+05:30
+confirm-city-24-02,general,Raftaar,positions_received_by_departure,0.9083333333333333,50,0.9083333333333333,same_bus_exit_unobserved,990DOWN,2026-11-24T17:25:55+05:30,2026-11-24T17:26:28+05:30
+confirm-city-24-03,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-03,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-03,general,Raftaar,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-04,general,previous Atlas,positions_received_by_departure,-20.941666666666666,50,-20.941666666666666,same_bus_exit_unobserved,109DOWN,2026-11-24T17:52:13+05:30,2026-11-24T17:52:46+05:30
+confirm-city-24-04,general,revised Atlas,positions_received_by_departure,,50,-1.1666666666666667,same_bus_exit_unobserved,120DOWN,2026-11-24T17:30:19+05:30,2026-11-24T17:31:03+05:30
+confirm-city-24-04,general,Raftaar,positions_received_by_departure,-9.733333333333333,50,0.016666666666666666,same_bus_exit_unobserved,120DOWN,2026-11-24T17:30:19+05:30,2026-11-24T17:31:03+05:30
+confirm-city-24-05,general,previous Atlas,positions_received_by_departure,-63.483333333333334,50,-23.991666666666667,same_bus_exit_unobserved,908DOWN,2026-11-24T17:55:26+05:30,2026-11-24T17:55:59+05:30
+confirm-city-24-05,general,revised Atlas,positions_received_by_departure,-48.7,50,-9.208333333333334,same_bus_exit_unobserved,908DOWN,2026-11-24T17:55:26+05:30,2026-11-24T17:55:59+05:30
+confirm-city-24-05,general,Raftaar,positions_received_by_departure,2.0,50,2.0,same_bus_exit_unobserved,410UP,2026-11-24T17:32:01+05:30,2026-11-24T17:32:23+05:30
+confirm-city-24-06,general,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T17:43:26+05:30
+confirm-city-24-06,general,revised Atlas,positions_received_by_departure,-6.733333333333333,50,-6.733333333333333,same_bus_exit_unobserved,107UP,2026-11-24T17:38:03+05:30,2026-11-24T17:38:25+05:30
+confirm-city-24-06,general,Raftaar,positions_received_by_departure,,50,-7.683333333333334,same_bus_exit_unobserved,883UP,2026-11-24T17:36:36+05:30,2026-11-24T17:36:58+05:30
+confirm-city-24-07,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-07,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-07,general,Raftaar,positions_received_by_departure,-18.166666666666668,50,-18.166666666666668,same_bus_exit_unobserved,708UP,2026-11-24T17:49:53+05:30,2026-11-24T17:50:15+05:30
+confirm-city-24-08,general,previous Atlas,positions_received_by_departure,-4.125,50,-4.125,same_bus_exit_unobserved,889UP,2026-11-24T17:42:21+05:30,2026-11-24T17:42:54+05:30
+confirm-city-24-08,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-08,general,Raftaar,positions_received_by_departure,,50,,first_bus_order_uncertain,,2026-11-24T17:36:56+05:30,2026-11-24T17:37:29+05:30
+confirm-city-24-09,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-09,general,revised Atlas,positions_received_by_departure,-7.408333333333333,50,-7.408333333333333,same_bus_exit_unobserved,970DOWN,2026-11-24T17:34:38+05:30,2026-11-24T17:35:11+05:30
+confirm-city-24-09,general,Raftaar,positions_received_by_departure,-1.7416666666666667,50,-1.7416666666666667,same_bus_exit_unobserved,970DOWN,2026-11-24T17:32:04+05:30,2026-11-24T17:32:37+05:30
+confirm-city-24-10,general,previous Atlas,positions_received_by_departure,,50,-49.50833333333333,same_bus_exit_unobserved,879DOWN,2026-11-24T18:09:35+05:30,2026-11-24T18:10:08+05:30
+confirm-city-24-10,general,revised Atlas,positions_received_by_departure,,50,-28.358333333333334,same_bus_exit_unobserved,879DOWN,2026-11-24T18:09:35+05:30,2026-11-24T18:10:08+05:30
+confirm-city-24-10,general,Raftaar,positions_received_by_departure,-32.325,50,-31.191666666666666,same_bus_exit_unobserved,879ADOWN,2026-11-24T17:52:18+05:30,2026-11-24T17:52:29+05:30
+confirm-city-24-11,general,previous Atlas,positions_received_by_departure,-35.975,50,-35.975,same_bus_exit_unobserved,259UP,2026-11-24T18:07:48+05:30,2026-11-24T18:08:21+05:30
+confirm-city-24-11,general,revised Atlas,positions_received_by_departure,-35.975,50,-35.975,same_bus_exit_unobserved,259UP,2026-11-24T18:07:48+05:30,2026-11-24T18:08:21+05:30
+confirm-city-24-11,general,Raftaar,positions_received_by_departure,-6.95,50,-6.95,same_bus_exit_unobserved,165ADOWN,2026-11-24T17:40:10+05:30,2026-11-24T17:40:32+05:30
+confirm-city-24-12,general,previous Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-12,general,revised Atlas,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-12,general,Raftaar,positions_received_by_departure,,50,,no_witnessed_pickup_within_horizon,,,
+confirm-city-24-13,general,previous Atlas,positions_received_by_departure,-20.291666666666668,50,-20.291666666666668,same_bus_exit_unobserved,D-5503UP,2026-11-24T17:59:26+05:30,2026-11-24T17:59:59+05:30
+confirm-city-24-13,general,revised Atlas,positions_received_by_departure,-19.475,50,-19.475,same_bus_exit_unobserved,D-5503UP,2026-11-24T17:58:42+05:30,2026-11-24T17:59:15+05:30
+confirm-city-24-13,general,Raftaar,positions_received_by_departure,1.2833333333333334,50,1.2833333333333334,same_bus_exit_unobserved,D-4503UP,2026-11-24T17:23:38+05:30,2026-11-24T17:24:00+05:30
+confirm-city-24-14,general,previous Atlas,positions_received_by_departure,-26.791666666666668,50,-26.791666666666668,same_bus_exit_unobserved,522BUP,2026-11-24T18:02:21+05:30,2026-11-24T18:02:54+05:30
+confirm-city-24-14,general,revised Atlas,positions_received_by_departure,0.875,50,0.875,same_bus_exit_unobserved,522BUP,2026-11-24T18:02:21+05:30,2026-11-24T18:02:54+05:30
+confirm-city-24-14,general,Raftaar,positions_received_by_departure,0.8833333333333333,50,0.8833333333333333,same_bus_exit_unobserved,433UP,2026-11-24T17:28:08+05:30,2026-11-24T17:28:30+05:30
+confirm-city-24-15,general,previous Atlas,positions_received_by_departure,-51.5,50,-51.5,same_bus_exit_unobserved,434DOWN,2026-11-24T18:17:52+05:30,2026-11-24T18:18:36+05:30
+confirm-city-24-15,general,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T18:50:33+05:30
+confirm-city-24-15,general,Raftaar,positions_received_by_departure,-9.233333333333333,50,-9.233333333333333,same_bus_exit_unobserved,523DOWN,2026-11-24T17:42:52+05:30,2026-11-24T17:43:36+05:30
+confirm-city-24-16,general,previous Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T18:10:55+05:30
+confirm-city-24-16,general,revised Atlas,positions_received_by_departure,,50,,pickup_seen_without_approach,,,2026-11-24T18:10:55+05:30
+confirm-city-24-16,general,Raftaar,positions_received_by_departure,-31.225,50,-31.225,same_bus_exit_unobserved,910UP,2026-11-24T18:16:57+05:30,2026-11-24T18:17:30+05:30
+confirm-city-24-17,general,previous Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-17,general,revised Atlas,positions_received_by_departure,,50,,no_bus,,,
+confirm-city-24-17,general,Raftaar,positions_received_by_departure,-22.816666666666666,50,-22.816666666666666,same_bus_exit_unobserved,623DOWN,2026-11-24T17:55:51+05:30,2026-11-24T17:56:35+05:30
