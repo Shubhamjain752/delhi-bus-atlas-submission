@@ -726,7 +726,11 @@ function choices() {
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
     if (journey.recommendation_reason==="shorter_historical_wait") {
-      choice.append(element("div","choice-boarding","Similar arrival time. This option ranks higher when we weigh the predicted wait and longer waits seen on past days."));
+      const first=options[0];
+      const pickup=trip=>trip.legs.find(leg=>leg.mode==="bus");
+      const waitAtStop=trip=>(Date.parse(pickup(trip).departure)-Date.parse(trip.departure))/1000-trip.access_walk_seconds;
+      choice.append(element("div","choice-boarding","Compare the first wait here ("+waitDuration(waitAtStop(journey))+
+        ") with "+waitDuration(waitAtStop(first))+" on the recommended route. Open each journey to see waits on slower days."));
     } else if (journey.recommendation_reason==="better_supported_pickup") {
       choice.append(element("div","choice-boarding","Recommended because there is better evidence for when the first bus will reach your stop."));
     } else if (journey.recommendation_reason==="earlier_with_history") {
@@ -990,6 +994,52 @@ function platformArrival(leg) {
   panel.append(action,result);
   return panel;
 }
+function otherExitChoices(panel,journey) {
+  const choices=ui.data?.other_exits || [];
+  if (!choices.length) return;
+  const focusHeading=()=>{
+    const heading=$("details").querySelector("h3");
+    heading.tabIndex=-1;
+    heading.focus();
+  };
+  if (choices.some(option=>option.journey===journey)) {
+    panel.append(element("p","boarding-context","You’re viewing a different drop-off stop. The times below cover all listed buses to this stop."),
+      button("Back to the recommended journey","exit-directions",()=>{
+        selectJourney(0);
+        focusHeading();
+      }));
+    return;
+  }
+  if (journey!==ui.data.journeys[0]) return;
+  const group=element("details","service-list other-exits");
+  group.append(element("summary",null,"Other buses from this stop, with a different final walk"));
+  const ready=Date.parse(journey.departure)+journey.access_walk_seconds*1000;
+  group.append(element("p","boarding-context","If one comes first, check when you would need to board to reach your destination by "+
+    arrivalText(journey.departure,journey.arrival)+". These times include the final walk. They don’t tell you when the bus will come."));
+  for (const option of choices) {
+    const trip=option.journey;
+    const bus=trip.legs.find(leg=>leg.mode==="bus");
+    const lines=bus.boarding_routes.filter(line=>option.additional_route_ids.includes(line.route_id));
+    const list=element("div","exit-option");
+    list.append(element("strong",null,"Get off at "+bus.to.name),
+      element("p","leg-source","Then walk "+duration(trip.egress_walk_seconds)+" to your destination."));
+    for (const line of lines) {
+      const by=option.board_by_to_match_arrival?.[line.route_id];
+      const advice=!by?"":Date.parse(by)<ready?" · likely to arrive later":
+        " · board by "+arrivalText(journey.departure,by);
+      list.append(element("div",null,line.route+advice));
+    }
+    list.append(button("Show directions via "+bus.to.name,"exit-directions",()=>{
+      ui.selected=null;
+      $("alternatives").querySelectorAll(".journey-choice").forEach(card=>card.setAttribute("aria-pressed","false"));
+      details(trip);
+      showRoute(trip);
+      focusHeading();
+    }));
+    group.append(list);
+  }
+  panel.append(group);
+}
 function details(journey) {
   const box=$("details");
   box.replaceChildren();
@@ -1006,6 +1056,7 @@ function details(journey) {
     stats.append(item);
   });
   panel.append(stats);
+  otherExitChoices(panel,journey);
   const evidence=journey.reliability;
   if (evidence?.source==="gps_passage_history") {
     let description="On "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days, GPS saw a bus at each place you would board.";

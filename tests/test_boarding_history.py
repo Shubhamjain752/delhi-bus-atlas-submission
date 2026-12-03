@@ -27,6 +27,44 @@ def history(series):
 
 
 class BoardingHistoryTest(unittest.TestCase):
+    def test_alternative_boarding_times_include_the_final_walk_and_keep_the_date(self):
+        from transit.router import alternative_exit
+        plan = {"arrival": "2026-12-04T00:16:00+05:30"}
+        other = {"egress_walk_seconds": 240, "legs": [
+            {"mode": "walk"},
+            {"mode": "bus", "boarding_routes": [
+                {"route_id": "1", "ride_seconds": 300},
+                {"route_id": "2", "ride_seconds": 900},
+                {"route_id": "3", "ride_seconds": 600},
+            ]},
+        ]}
+        result = alternative_exit(plan, other, ["2", "3"])
+        self.assertEqual(result["board_by_to_match_arrival"], {
+            "2": "2026-12-03T23:57:00+05:30", "3": "2026-12-04T00:02:00+05:30",
+        })
+
+    def test_other_exits_require_the_same_platform_a_new_line_and_a_short_final_walk(self):
+        forecast = BoardingForecast.__new__(BoardingForecast)
+        forecast.details = {}
+        patterns = []
+        forecast.q = SimpleNamespace(r=SimpleNamespace(patterns=patterns))
+        def direct(board, exit_id, walk, lines):
+            ride = SimpleNamespace(pid=len(patterns))
+            patterns.append(SimpleNamespace(stops=[board, exit_id]))
+            item = (None, [(ride, 0, 1)], None, {"seconds": walk})
+            model = {"routes": list(lines), "trip_details": {
+                route: {"ride_seconds": seconds} for route, seconds in lines.items()}}
+            forecast.details[id(item)] = ({"source": SOURCE}, [model])
+            return (1100, walk), item
+
+        first = {"mode": "bus", "from": {"id": "A"}, "to": {"id": "X"}, "route_id": "1",
+                 "boarding_routes": [{"route_id": "1"}, {"route_id": "2"}]}
+        plan = {"legs": [first], "ride_seconds": 600, "egress_walk_seconds": 100}
+        useful = direct("A", "Y", 200, {"2": 500, "3": 600, "4": 950})
+        others = [direct("B", "Y", 100, {"5": 300}), direct("A", "Z", 401, {"6": 200}),
+                  direct("A", "X", 100, {"7": 300}), direct("A", "Z", 100, {"2": 400})]
+        self.assertEqual(forecast.other_exits(plan, [useful, *others]), [(useful[1], ["3"])])
+
     def test_repeated_platform_lookups_respect_each_connection_time_and_service_window(self):
         model = history({(1, 11): {0: [480, 500]}})
         forecast = BoardingForecast.__new__(BoardingForecast)
@@ -44,7 +82,7 @@ class BoardingHistoryTest(unittest.TestCase):
             windows["1"] = [(29000, 86400)]
             self.assertEqual(lookup(28800), 30030)
 
-    def test_close_finishes_favour_shorter_slow_day_wait_only_with_comparable_evidence(self):
+    def test_close_finishes_offer_a_wait_alternative_without_replacing_the_recommendation(self):
         forecast = BoardingForecast.__new__(BoardingForecast)
         forecast.q = SimpleNamespace(preference="balanced", limit=2, start=0)
         first = ((1600, 160), ({"seconds": 160}, [(SimpleNamespace(departures=[460]), 0, 1)], None, {}))
@@ -55,21 +93,32 @@ class BoardingHistoryTest(unittest.TestCase):
         base, challenger = evidence(900, 200), evidence(300, 220)
         forecast.details = {id(first[1]): (base, [{}]), id(other[1]): (challenger, [{}])}
         def choose(candidate=other):
+            forecast.shorter_wait = None
             return forecast.prefer_evidence([first, candidate], [first, candidate])
-        self.assertEqual(choose(), [other, first])
+        self.assertEqual(choose(), [first, other])
+        self.assertIs(forecast.shorter_wait, other[1])
+        forecast.q.limit = 1
+        self.assertEqual(forecast.prefer_evidence([first], [first, other]), [first])
+        forecast.q.limit = 2
         self.assertEqual(choose(((1800, 161), other[1]))[0], first)
+        self.assertIsNone(forecast.shorter_wait)
         self.assertEqual(choose(((1620, 300), other[1]))[0], first)
+        self.assertIsNone(forecast.shorter_wait)
         challenger["arrival_spread_seconds"] = 1200
         self.assertEqual(choose()[0], first)
+        self.assertIsNone(forecast.shorter_wait)
         challenger["arrival_spread_seconds"] = 220
         challenger["witnessed_days"] = 8
         self.assertEqual(choose()[0], first)
+        self.assertIsNone(forecast.shorter_wait)
         challenger["witnessed_days"] = 10
         challenger["cautious_wait_seconds"] = 910
         other[1][1][0][0].departures[0] = 180
-        self.assertEqual(choose(), [other, first])
+        self.assertEqual(choose(), [first, other])
+        self.assertIs(forecast.shorter_wait, other[1])
         challenger.pop("cautious_wait_seconds")
         self.assertEqual(choose()[0], first)
+        self.assertIsNone(forecast.shorter_wait)
         forecast.q.preference = "earliest"
         self.assertEqual(choose()[0], first)
 

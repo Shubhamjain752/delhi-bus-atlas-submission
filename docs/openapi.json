@@ -468,6 +468,38 @@
   },
   "components": {
     "schemas": {
+      "AlternativeExit": {
+        "properties": {
+          "board_by_to_match_arrival": {
+            "additionalProperties": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "type": "object",
+            "title": "Board By To Match Arrival",
+            "description": "Latest boarding time per extra route to match the recommended finish, including the final walk. This is a comparison, not a predicted departure."
+          },
+          "additional_route_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Additional Route Ids",
+            "description": "Extra eligible lines at the first journey's boarding platform. Match these IDs to boarding_routes for line-specific ride times."
+          },
+          "journey": {
+            "$ref": "#/components/schemas/Itinerary",
+            "description": "Directions via the other exit. The forecast covers its full group of eligible lines."
+          }
+        },
+        "type": "object",
+        "required": [
+          "board_by_to_match_arrival",
+          "additional_route_ids",
+          "journey"
+        ],
+        "title": "AlternativeExit"
+      },
       "BalancedChoices": {
         "properties": {
           "primary_count": {
@@ -1610,6 +1642,14 @@
                 "type": "null"
               }
             ]
+          },
+          "other_exits": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeExit"
+            },
+            "type": "array",
+            "title": "Other Exits",
+            "description": "Up to two other mapped exits for the recommended direct journey, using additional lines from the same platform."
           },
           "walking_alternative": {
             "anyOf": [

@@ -242,6 +242,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-
 .platform-services li small {display:block}
 .service-list {margin:8px 0; font-size:13px}
 .service-list summary {cursor:pointer; color:var(--ink); font-weight:600}
+.other-exits {margin:16px 0; line-height:1.5; overflow-wrap:anywhere}
+.other-exits summary {padding:10px 0}
+.exit-option {border-top:1px solid #d8deea; padding:12px 0}
+.exit-option p {margin:4px 0}
+.details-card .exit-directions {display:block; min-height:44px; padding:8px 0; border:0; background:none; color:#373d9c; text-align:left; font-weight:600; text-decoration:underline; text-underline-offset:3px}
 #boarding-options h3 {font-size:20px; line-height:1.2; letter-spacing:-.55px; color:var(--ink)}
 .boarding-context,.boarding-assumption {margin:5px 0 10px; font-size:13px; line-height:1.45; color:#485675}
 .boarding-guidance {margin:-4px 0 10px; font-size:13px; font-weight:600; color:#263650; line-height:1.4}

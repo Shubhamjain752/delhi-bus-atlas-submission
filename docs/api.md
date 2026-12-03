@@ -1,5 +1,17 @@
 # Using the journey API
 
+The repository includes the December changes. To try these examples with this code, [run the planner locally](../README.md#run) and open [the local API guide](http://127.0.0.1:8765/api-guide). The competition recording shows an earlier version.
+
+## Other buses from the same stop
+
+For a direct first choice in Recommended, `other_exits` can contain up to two more places to get off. Each entry gives a complete `journey` with the walk from that exit. Match its `additional_route_ids` to the bus leg’s `boarding_routes` to see the extra lines. The boarding platform must match exactly. The map lets passengers open those directions and return to the recommended journey.
+
+Each extra line adds at most five minutes to the estimated ride plus final walk if boarded at the same time. The final walk itself can also grow by at most five minutes. The times shown when you open the other journey refer to its full group of suitable buses. A specific line can take longer. The first recommendation and its predicted time are scored separately.
+
+For each extra route, `board_by_to_match_arrival` subtracts that line’s estimated ride and the new final walk from the recommended arrival time. For example, to arrive by 9:00 with a 20-minute ride and a five-minute walk, board by 8:35. The time carries the Delhi date and offset. It gives no assurance that a bus will appear by then.
+
+## Finding the right platform
+
 A typed stop name can refer to several nearby platforms. If the first match returns no bus, Atlas checks up to two more platforms at each end with the same official name within 250 metres of that match. The response gives the selected platform IDs and flags an ambiguous name. Passing a stop ID or coordinates fixes that endpoint. The other-hour comparison uses the same resolved endpoints. In the stop picker, `via_stop` names a common next stop on services boarding there when one is available.
 
 If Atlas cannot map the last walk, `nearby_alighting_option` can show a bus that ends near the destination. Its arrival time is at the bus stop. The remaining distance is measured in a straight line. When complete journeys are also available, Atlas can show a direct bus alongside them. In that case `final_walk_budget_seconds` tells you how quickly you would have to walk from the stop to beat the earliest displayed arrival. A passenger who knows the area can judge whether that is realistic. If only a partial journey is available, `estimated_walk` can supply an independently mapped street route and crossing warning.
@@ -40,6 +52,16 @@ With `mixed_boarding_evidence`, Atlas could estimate at least one boarding separ
 A leg can also list other usable lines alongside a forecast for one bus. When `boarding_routes` is populated and `boarding_estimate` is absent, the displayed time and any vehicle update refer to the named bus in `route_id`. A listed alternative can be taken if it comes first. On a transfer, `board_by_for_connection` gives the latest estimated boarding time for that line to make the displayed change. Vehicle updates belong to the individual run that supplied them.
 
 `typical_arrival` is the middle simulated arrival on the days with enough evidence. If at least four in five comparable days have evidence, `cautious_arrival` gives the 80th percentile of the simulated arrivals on those traced days. Walking times and ride durations remain estimates. When there is too little history, the timetable can still supply a choice. A recent update for a particular bus takes priority over this historical boarding model.
+
+With that same coverage, the `reliability` object also reports three values in seconds.
+
+| Field | Meaning |
+| --- | --- |
+| `typical_wait_seconds` | Middle wait at the first stop across complete days. The itinerary follows the day with the middle **finish**, so its displayed wait can differ. |
+| `cautious_wait_seconds` | On at least four out of five complete days, a suitable first bus appeared within this time of reaching the stop. |
+| `arrival_spread_seconds` | Difference between the cautious and typical finish times. |
+
+When `recommendation_reason` is `shorter_historical_wait`, Atlas has highlighted a second option alongside the recommendation. Its displayed and cautious first waits add up to less than the original choice’s. An individual wait can still be longer. The alternative must cover at least as many days, add at most two minutes on foot, require no extra change and add less than 10% to the original duration. The [technical note](technical-note.md#choosing-between-close-arrivals) gives the calculation. The rule only affects Recommended. Earliest arrival sorts by the predicted finish.
 
 With `preference=balanced`, the planner can recommend a better-supported first pickup when the journey takes at most 10% longer, adds at most two minutes on foot and requires no extra change. For two choices with identical walks and platforms, it also considers half the gap to the next suitable scheduled run, capped at 15 minutes. If the first route number also serves short trips and a different group was witnessed on at least four of five comparable days, the planner allows up to 15 minutes for that group. The response can explain this preference through `recommendation_reason=better_supported_pickup`.
 

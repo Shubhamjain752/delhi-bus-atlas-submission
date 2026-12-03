@@ -291,6 +291,12 @@ class BalancedChoices(BaseModel):
     extra_walk_seconds: int | None = None
 
 
+class AlternativeExit(BaseModel):
+    board_by_to_match_arrival: dict[str, AwareDatetime] = Field(description="Latest boarding time per extra route to match the recommended finish, including the final walk. This is a comparison, not a predicted departure.")
+    additional_route_ids: list[str] = Field(description="Extra eligible lines at the first journey's boarding platform. Match these IDs to boarding_routes for line-specific ride times.")
+    journey: Itinerary = Field(description="Directions via the other exit. The forecast covers its full group of eligible lines.")
+
+
 class JourneyResult(BaseModel):
     origin: Place
     replay: ReplayInfo | None = None
@@ -299,6 +305,7 @@ class JourneyResult(BaseModel):
     issued_asof: AwareDatetime = Field(description="Cutoff for receiving observations used in this forecast or replay.")
     journeys: list[Itinerary] = Field(description="Ranked alternatives. Empty if no usable path was found within the search limits.")
     balanced_choices: BalancedChoices | None = None
+    other_exits: list[AlternativeExit] = Field(default_factory=list, description="Up to two other mapped exits for the recommended direct journey, using additional lines from the same platform.")
     walking_alternative: WalkingAlternative | None = None
     nearby_alighting_option: NearbyAlightingOption | None = Field(default=None, description="A ride ending near the destination with an uncertain final walk. Its arrival time refers to the bus stop.")
     direct_from_nearby_platforms: list[NearbyDirectDeparture] = Field(default_factory=list, description="Direct services from nearby platforms when the walk to board cannot be verified within the search limit. Times start at the boarding platform. These services are separate from the ranked door-to-door journeys.")

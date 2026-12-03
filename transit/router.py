@@ -253,6 +253,18 @@ class Router:
         return _Query(self, local(depart), kwargs).run(self._place(origin), self._place(destination))
 
 
+def alternative_exit(plan, journey, routes):
+    """Latest boarding time that matches the first plan's predicted finish, per extra line."""
+    finish = datetime.fromisoformat(plan["arrival"])
+    walk = journey["egress_walk_seconds"]
+    bus = next(leg for leg in journey["legs"] if leg["mode"] == "bus")
+    cutoffs = {
+        line["route_id"]: (finish - timedelta(seconds=walk + line["ride_seconds"])).isoformat()
+        for line in bus["boarding_routes"] if line["route_id"] in routes
+    }
+    return {"additional_route_ids": routes, "journey": journey, "board_by_to_match_arrival": cutoffs}
+
+
 class _Query:
     def __init__(self, router, depart, options):
         self.r, self.depart = router, depart
@@ -822,6 +834,11 @@ class _Query:
         platform_options = self.nearby_platform_options(unverified) if not plans or plans[0]["transfers"] else []
         result = self.result(plans,warnings,alerts,platform_options)
         if plans:
+            if self.boarding_forecast and self.preference == "balanced":
+                result["other_exits"] = [
+                    alternative_exit(plans[0], self.render_feasible(item), routes)
+                    for item, routes in self.boarding_forecast.other_exits(plans[0], ranked)
+                ]
             fastest = min(plan["duration_seconds"] for plan in plans)
             nearby = self.direct_near_exit(access, egress, fastest)
             if nearby:

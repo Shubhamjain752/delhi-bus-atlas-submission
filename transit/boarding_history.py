@@ -466,6 +466,47 @@ class BoardingForecast:
         if len(choices) > 1:
             leg["boarding_routes"] = choices
 
+    def other_exits(self, plan, ranked):
+        """Find additional direct lines a passenger can use without changing platforms."""
+        buses = [leg for leg in plan["legs"] if leg["mode"] == "bus"]
+        if len(buses) != 1:
+            return []
+        first = buses[0]
+        known = {first["route_id"], *(line["route_id"] for line in first.get("boarding_routes", []))}
+        exits = {first["to"]["id"]}
+        walk_limit = plan["egress_walk_seconds"] + EXTRA_WALK_SECONDS
+        remaining_limit = plan["ride_seconds"] + walk_limit
+        candidates = []
+        for cost, item in ranked:
+            _, rides, _, walk = item
+            if len(rides) != 1 or walk["seconds"] > walk_limit:
+                continue
+            ride, board, exit_index = rides[0]
+            stops = self.q.r.patterns[ride.pid].stops
+            if stops[board] != first["from"]["id"] or stops[exit_index] in exits:
+                continue
+            info = self.details.get(id(item))
+            if not info or info[0]["source"] != SOURCE:
+                continue
+            model = info[1][0]
+            lines = [route for route in model["routes"] if route not in known and
+                     model["trip_details"][route]["ride_seconds"] + walk["seconds"] <= remaining_limit]
+            if lines:
+                candidates.append((cost, stops[exit_index], item, lines))
+
+        choices = []
+        while candidates and len(choices) < 2:
+            # Cover as many new lines as possible. Break ties by predicted finish.
+            best = min(candidates, key=lambda c: (-sum(r not in known for r in c[3]), c[0]))
+            _, stop, item, lines = best
+            extra = [route for route in lines if route not in known]
+            if not extra:
+                break
+            choices.append((item, extra))
+            known.update(extra)
+            candidates = [candidate for candidate in candidates if candidate[1] != stop]
+        return choices
+
     def prefer_shorter_wait(self, selected, options, baseline):
         """Break close decisions using observed waits without changing the ETA."""
         (finish, walk), first = selected[0]
@@ -500,10 +541,19 @@ class BoardingForecast:
             candidate_score = score(cost, waiting, evidence)
             if candidate_score < best_score:
                 best, best_score = (cost, item), candidate_score
-        if best is selected[0]:
+        if best is selected[0] or self.q.limit < 2:
             return selected
+        # The held-out replay found that promoting this choice to first
+        # worsened pickup forecasts. Offer it alongside the original instead.
+        rest = [entry for entry in selected[1:] if entry[1] is not best[1]]
+        if len(rest) + 2 > self.q.limit:
+            fastest = min(selected + [best], key=lambda entry: entry[0])
+            removable = next((entry for entry in reversed(rest) if entry is not fastest), None)
+            if removable is None:
+                return selected
+            rest.remove(removable)
         self.shorter_wait = best[1]
-        return [best] + [entry for entry in selected if entry[1] is not best[1]][:self.q.limit-1]
+        return [selected[0], best, *rest]
 
     def prefer_evidence(self, selected, options):
         if not selected or self.q.preference != "balanced":
