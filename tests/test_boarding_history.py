@@ -27,6 +27,52 @@ def history(series):
 
 
 class BoardingHistoryTest(unittest.TestCase):
+    def test_repeated_platform_lookups_respect_each_connection_time_and_service_window(self):
+        model = history({(1, 11): {0: [480, 500]}})
+        forecast = BoardingForecast.__new__(BoardingForecast)
+        forecast.history, forecast.days, forecast.cut = model, np.array([0]), 1
+        forecast.passage_cache = {}
+        windows = {"1": [(0, 86400)]}
+        def lookup(ready, limit=5400):
+            return int(forecast.line_passages("1", "11", ready, windows, limit)[0])
+        with patch.object(model, "passages", wraps=model.passages) as read:
+            self.assertEqual(lookup(28800), 28830)
+            self.assertEqual(lookup(28800), 28830)
+            self.assertEqual(read.call_count, 1)
+            self.assertEqual(lookup(np.array([28831])), 30030)
+            self.assertEqual(lookup(np.array([28831]), 60), NO_BUS)
+            windows["1"] = [(29000, 86400)]
+            self.assertEqual(lookup(28800), 30030)
+
+    def test_close_finishes_favour_shorter_slow_day_wait_only_with_comparable_evidence(self):
+        forecast = BoardingForecast.__new__(BoardingForecast)
+        forecast.q = SimpleNamespace(preference="balanced", limit=2, start=0)
+        first = ((1600, 160), ({"seconds": 160}, [(SimpleNamespace(departures=[460]), 0, 1)], None, {}))
+        other = ((1620, 161), ({"seconds": 161}, [(SimpleNamespace(departures=[461]), 0, 1)], None, {}))
+        def evidence(wait, spread):
+            return dict(source=SOURCE, witnessed_days=10, eligible_days=10,
+                        typical_wait_seconds=150, cautious_wait_seconds=wait, arrival_spread_seconds=spread)
+        base, challenger = evidence(900, 200), evidence(300, 220)
+        forecast.details = {id(first[1]): (base, [{}]), id(other[1]): (challenger, [{}])}
+        def choose(candidate=other):
+            return forecast.prefer_evidence([first, candidate], [first, candidate])
+        self.assertEqual(choose(), [other, first])
+        self.assertEqual(choose(((1800, 161), other[1]))[0], first)
+        self.assertEqual(choose(((1620, 300), other[1]))[0], first)
+        challenger["arrival_spread_seconds"] = 1200
+        self.assertEqual(choose()[0], first)
+        challenger["arrival_spread_seconds"] = 220
+        challenger["witnessed_days"] = 8
+        self.assertEqual(choose()[0], first)
+        challenger["witnessed_days"] = 10
+        challenger["cautious_wait_seconds"] = 910
+        other[1][1][0][0].departures[0] = 180
+        self.assertEqual(choose(), [other, first])
+        challenger.pop("cautious_wait_seconds")
+        self.assertEqual(choose()[0], first)
+        forecast.q.preference = "earliest"
+        self.assertEqual(choose()[0], first)
+
     def test_supported_earlier_connection_can_justify_a_slightly_longer_walk(self):
         query = SimpleNamespace(preference="balanced",limit=2)
         forecast = BoardingForecast.__new__(BoardingForecast)

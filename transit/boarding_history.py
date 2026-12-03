@@ -111,8 +111,10 @@ class BoardingForecast:
         self.details = {}
         self.group_cache = {}
         self.pickup_cache = {}
+        self.passage_cache = {}
         self.preferred_pickup = None
         self.preferred_connection = None
+        self.shorter_wait = None
         self.restricted = set()
         for day, trip in (*query.exclusions, *query.instances):
             entry = getattr(query.eta, "ids", {}).get(trip)
@@ -265,6 +267,17 @@ class BoardingForecast:
             unique.append(entry)
         return unique
 
+    def line_passages(self, route, stop, ready, windows, window=WINDOW):
+        """Reuse identical lookups within this query, including day-specific transfer times."""
+        times = np.asarray(ready, dtype="i4")
+        key = route, stop, times.tobytes(), tuple(windows[route]), window
+        if key not in self.passage_cache:
+            if len(self.passage_cache) >= 16384:
+                self.passage_cache.clear()
+            self.passage_cache[key] = self.history.passages(
+                [route], stop, self.days, times, self.cut, windows, window)
+        return self.passage_cache[key]
+
     def estimate(self, entry, *, other_first_lines=False):
         q = self.q
         cost, item = entry
@@ -283,7 +296,7 @@ class BoardingForecast:
             choice = np.zeros(len(self.days),dtype="i4")
             def service_passes(window):
                 for ri, rid in enumerate(routes):
-                    times = self.history.passages([rid],p.stops[i],self.days,ready,self.cut,windows,window)
+                    times = self.line_passages(rid, p.stops[i], ready, windows, window)
                     take = times < first
                     first[take], choice[take] = times[take], ri
             service_passes(WINDOW)
@@ -316,9 +329,18 @@ class BoardingForecast:
             details.append(detail)
         result = access, changed, transfer, exit_walk
         when = int(arrival[typical])
-        self.details[id(result)] = ({"source":SOURCE, "witnessed_days":count, "eligible_days":eligible,
-                                     "typical_arrival":q.stamp(when),
-                                     "cautious_arrival":q.stamp(cautious) if cautious is not None else None}, details)
+        evidence = {"source":SOURCE, "witnessed_days":count, "eligible_days":eligible,
+                    "typical_arrival":q.stamp(when),
+                    "cautious_arrival":q.stamp(cautious) if cautious is not None else None}
+        if cautious is not None:
+            # Use the same complete days for the two distributions. The slow
+            # pickup and the slow finish can occur on different days.
+            pickups = np.sort(simulations[0][1][valid])
+            ready_at_stop = q.start + access["seconds"]
+            evidence["typical_wait_seconds"] = int(pickups[(count-1)//2]) - ready_at_stop
+            evidence["cautious_wait_seconds"] = int(pickups[ceil(.8*count)-1]) - ready_at_stop
+            evidence["arrival_spread_seconds"] = cautious - when
+        self.details[id(result)] = (evidence, details)
         return ((when, cost[1]), result)
 
     def historical_leg(self, routes, models, selected, departure, count):
@@ -358,7 +380,7 @@ class BoardingForecast:
                 routes, windows, models = self.group(ride, i, j, other_lines=(index == 0 and other_first_lines))
                 if routes:
                     stop = self.q.r.patterns[ride.pid].stops[i]
-                    times = np.stack([self.history.passages([r], stop, self.days, ready, self.cut, windows)
+                    times = np.stack([self.line_passages(r, stop, ready, windows)
                                       for r in routes])
                     first = times.min(axis=0)
                     found = np.flatnonzero((first < NO_BUS) & (first <= self.q.horizon))
@@ -383,7 +405,9 @@ class BoardingForecast:
         return (when, cost[1]), result
 
     def decorate(self, plan, item):
-        if item is self.preferred_pickup:
+        if item is self.shorter_wait:
+            plan["recommendation_reason"] = "shorter_historical_wait"
+        elif item is self.preferred_pickup:
             plan["recommendation_reason"] = "better_supported_pickup"
         elif item is self.preferred_connection:
             plan["recommendation_reason"] = "earlier_with_history"
@@ -442,11 +466,52 @@ class BoardingForecast:
         if len(choices) > 1:
             leg["boarding_routes"] = choices
 
+    def prefer_shorter_wait(self, selected, options, baseline):
+        """Break close decisions using observed waits without changing the ETA."""
+        (finish, walk), first = selected[0]
+
+        def wait_cost(item, evidence):
+            ride, board, _ = item[1][0]
+            displayed = ride.departures[board] - self.q.start - item[0]["seconds"]
+            return displayed + evidence["cautious_wait_seconds"]
+
+        def score(cost, waiting, evidence):
+            # Keep the forecast intact. Give equal weight to the displayed wait,
+            # the slower-day wait and the spread in arrival times.
+            arrival, walking = cost
+            return 3 * (arrival + walking) + waiting + evidence["arrival_spread_seconds"]
+
+        best = selected[0]
+        first_wait = wait_cost(first, baseline)
+        best_score = score(best[0], first_wait, baseline)
+        for cost, item in options:
+            if 10 * (cost[0] - finish) >= finish - self.q.start:
+                break
+            if cost[1] > walk + 120 or len(item[1]) > len(first[1]):
+                continue
+            evidence = self.details.get(id(item), ({}, []))[0]
+            if "cautious_wait_seconds" not in evidence:
+                continue
+            if evidence["witnessed_days"] < baseline["witnessed_days"]:
+                continue
+            waiting = wait_cost(item, evidence)
+            if waiting >= first_wait:
+                continue
+            candidate_score = score(cost, waiting, evidence)
+            if candidate_score < best_score:
+                best, best_score = (cost, item), candidate_score
+        if best is selected[0]:
+            return selected
+        self.shorter_wait = best[1]
+        return [best] + [entry for entry in selected if entry[1] is not best[1]][:self.q.limit-1]
+
     def prefer_evidence(self, selected, options):
         if not selected or self.q.preference != "balanced":
             return selected
         first_cost, first = selected[0]
         source = self.details.get(id(first))
+        if source and "cautious_wait_seconds" in source[0]:
+            return self.prefer_shorter_wait(selected, options, source[0])
         # A well-observed first pickup can still lead to a timetable-only
         # connection. Compare complete arrivals before accepting that change.
         if (source and source[0]["source"] == MIXED and source[1][0] and not source[1][1]

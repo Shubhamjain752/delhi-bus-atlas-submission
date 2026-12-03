@@ -1035,7 +1035,8 @@
                 "type": "string",
                 "enum": [
                   "better_supported_pickup",
-                  "earlier_with_history"
+                  "earlier_with_history",
+                  "shorter_historical_wait"
                 ]
               },
               {
@@ -1369,7 +1370,8 @@
                 "type": "string",
                 "enum": [
                   "better_supported_pickup",
-                  "earlier_with_history"
+                  "earlier_with_history",
+                  "shorter_historical_wait"
                 ]
               },
               {
@@ -1500,6 +1502,45 @@
               }
             ],
             "title": "Typical Arrival"
+          },
+          "typical_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typical Wait Seconds",
+            "description": "Median first-stop wait across complete historical scenarios. The itinerary follows a single day selected by finish time, so its displayed wait can differ."
+          },
+          "cautious_wait_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cautious Wait Seconds",
+            "description": "80th percentile of first-stop waits on days with a complete historical scenario."
+          },
+          "arrival_spread_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Spread Seconds",
+            "description": "Seconds from the typical finish to the 80th percentile finish on those days."
           },
           "cautious_arrival": {
             "anyOf": [

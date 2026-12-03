@@ -162,6 +162,9 @@ class JourneyEvidence(BaseModel):
     witnessed_days: int = Field(ge=0)
     eligible_days: int = Field(ge=1)
     typical_arrival: AwareDatetime | None = None
+    typical_wait_seconds: int | None = Field(default=None, ge=0, description="Median first-stop wait across complete historical scenarios. The itinerary follows a single day selected by finish time, so its displayed wait can differ.")
+    cautious_wait_seconds: int | None = Field(default=None, ge=0, description="80th percentile of first-stop waits on days with a complete historical scenario.")
+    arrival_spread_seconds: int | None = Field(default=None, ge=0, description="Seconds from the typical finish to the 80th percentile finish on those days.")
     cautious_arrival: AwareDatetime | None = Field(default=None, description="80th percentile of traced historical scenarios, when at least 80% of comparable days qualify. Walks and rides remain estimated.")
 
 
@@ -190,7 +193,7 @@ class Itinerary(BaseModel):
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
     transfers: int
-    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history"] | None = None
+    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history", "shorter_historical_wait"] | None = None
     reliability: JourneyEvidence | None = None
     walk_seconds: int
     access_walk_seconds: int = Field(description="Origin to first boarding platform. Zero when already there.")

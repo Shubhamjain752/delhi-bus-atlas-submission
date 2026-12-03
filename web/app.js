@@ -725,7 +725,9 @@ function choices() {
     }
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
-    if (journey.recommendation_reason==="better_supported_pickup") {
+    if (journey.recommendation_reason==="shorter_historical_wait") {
+      choice.append(element("div","choice-boarding","Similar arrival time. This option ranks higher when we weigh the predicted wait and longer waits seen on past days."));
+    } else if (journey.recommendation_reason==="better_supported_pickup") {
       choice.append(element("div","choice-boarding","Recommended because there is better evidence for when the first bus will reach your stop."));
     } else if (journey.recommendation_reason==="earlier_with_history") {
       const history=journey.reliability;
@@ -1007,6 +1009,7 @@ function details(journey) {
   const evidence=journey.reliability;
   if (evidence?.source==="gps_passage_history") {
     let description="On "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days, GPS saw a bus at each place you would board.";
+    if (Number.isFinite(evidence.cautious_wait_seconds)) description+=" The usual first wait was "+duration(evidence.typical_wait_seconds)+". On at least four in five of those days, a suitable bus appeared within "+duration(evidence.cautious_wait_seconds)+" of reaching the stop.";
     if (evidence.cautious_arrival) description+=" Using the estimated walks and rides, about four in five of those trips would finish by "+arrivalText(journey.departure,evidence.cautious_arrival)+".";
     panel.append(element("p","leg-source",description));
   } else if (evidence?.source==="mixed_boarding_evidence") {
