@@ -1,5 +1,7 @@
 # When is it worth walking to another stop?
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 On 3 December a passenger starting near Sheikh Sarai at 6:44 a.m. had two plausible places to board. Atlas recommended Sheikh Sarai More and a change of bus. Raftaar suggested walking to Shaheed Bhagat Singh College and taking a direct bus towards Andrews Ganj.
 
 The earlier comparison made these walks sound almost identical. It compared 100 seconds on Atlas’s street map with 108 seconds from Raftaar’s distance estimate. On the same Atlas map, the college walk takes five minutes. That makes the extra walk 3 minutes 20 seconds. The map may be missing a shorter way.

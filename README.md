@@ -2,15 +2,19 @@
 
 Delhi Bus Atlas plans trips on Delhi’s existing bus routes, including the time you spend walking and waiting. Give it two places and a departure time. Atlas uses the city’s timetable, bus GPS and a street map to show which bus you can reach, whether a change is worth making and when you could arrive.
 
-**[Open the public planner](https://iitboys-delhi-bus-atlas.vercel.app/) · [Watch the 69-second demo](submission/03-demo-recut.mp4) · [Try the API](https://iitboys-delhi-bus-atlas.vercel.app/api-guide)**
+**[Run the latest planner](#run) · [Compare Atlas, Raftaar and Promon](docs/wait-comparison.md) · [Read the API guide](docs/api.md)**
 
 Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2026. [Proposal](submission/01-proposal.pdf) · [Illustrated technical note](submission/02-technical-note.pdf) · [Validation report](submission/05-validation.pdf)
 
-This branch includes the December improvements. Passengers can take the first suitable bus from a list of lines serving their exact stops. The planner shows how many comparable days support the wait estimate. The public site and video above show the competition submission. [See the GPS comparison with Raftaar and Promon’s published results](docs/passenger-replay.md) · [Run this version locally](#run)
+The December code is in this repository. The public demo and recording were made for the November competition. Each PDF opens with the December findings and keeps the original submission for reference. [Public demo](https://iitboys-delhi-bus-atlas.vercel.app/) · [69-second video](submission/03-demo-recut.mp4) · [Hosted API guide](https://iitboys-delhi-bus-atlas.vercel.app/api-guide)
 
-At Sheikh Sarai, the choice of where to get off changed which bus Atlas could recommend. We traced both walks, revised how Atlas compares nearby stops and tested it against the previous version and Raftaar on 174 more requests. Raftaar still predicted pickups more accurately on average. [Sheikh Sarai and the comparison](docs/nearby-stop-replay.md)
+## Why the boarding stop matters
 
-Earlier tests tracked which buses reached the pickup stop and how accurately each planner predicted the wait. [The original trips](docs/pickup-case-traces.md) · [How the search changed](docs/pickup-method.md) · [November results](docs/november-pickup-revision.md) · [Tests on separate dates](docs/holdout-fresh-results.md) · [Atlas times on Promon’s requests](docs/promon-journey-times.md)
+At 6 a.m. near Karol Bagh, two stops were almost the same walk away. The earlier planner favoured the terminal because it predicted arrival at Super Bazar 20 seconds sooner. At Jhandewalan, a passenger could expect to board four minutes earlier. Atlas keeps the terminal first and shows Jhandewalan alongside it. GPS later tracked a 355 from Jhandewalan to Super Bazar about 42 minutes before the first suitable bus we could trace from the terminal.
+
+We tried putting the shorter predicted wait first. Across 204 other searches, that change made five pickup estimates worse and one better. We kept the original recommendation. Passengers can now compare the waits and see other buses from the same stop. For each extra line, Atlas shows where to get off and how soon to board to match the original arrival time. [Results, including losses and missing GPS](docs/wait-comparison.md) · [How the ranking works](docs/technical-note.md#choosing-between-close-arrivals) · [Earlier Sheikh Sarai test](docs/nearby-stop-replay.md)
+
+Earlier tests tracked which buses reached the pickup stop and how accurately each planner predicted the wait. [The original trips](docs/pickup-case-traces.md) · [How the search changed](docs/pickup-method.md) · [November results](docs/november-pickup-revision.md) · [Tests on separate dates](docs/holdout-fresh-results.md) · [Atlas times on Promon’s requests](docs/wait-comparison.md#atlas-on-promons-published-journeys)
 
 ## What a passenger sees
 
@@ -44,11 +48,18 @@ flowchart TD
 
 ## What we tested
 
+Raftaar still leads our paired test. Atlas sometimes wins by a wide margin, particularly when it finds more usable lines at the right stop. The largest remaining losses come when the two planners choose different boarding stops. [Read two examples and see where the evidence runs out](docs/wait-comparison.md#two-choices-that-made-a-large-difference)
+
 | Question | Result |
 | --- | --- |
+| How did Atlas compare with Raftaar? | Atlas found bus journeys for 187 of 204 requests. Raftaar found 202. On 118 comparable pickups, Atlas missed by 10.99 minutes on average and Raftaar by 9.77. On 31 comparable finishes, the errors were 10.82 and 7.37 minutes. Walking was estimated. [Latest comparison](docs/wait-comparison.md) · [Every result](docs/wait-comparison.csv) |
 | How close was the estimate for the next stop? | Across 5.94 million GPS-timed movements on 25–31 October, the timetable missed by 55 seconds on average. Atlas missed by 34 seconds. We trained it on 1–24 October and kept the seven test dates out of training. [October test](docs/october-eta-candidate.md) |
 | Did we pick the first direct bus? | GPS identified the first line in 655 October cases. Atlas picked it in 114 cases (17.4%) using individual vehicle positions, up from 107. First-bus waits remain harder to predict. [First-bus test](docs/first-direct-bus.md) |
 | How did Atlas compare with Google Maps? | We saved forecasts before departure and checked later bus sightings. GPS verified parts of the journeys. A rider would have to time the walks, boarding and final arrival to establish which forecast was closer door to door. [Journey comparisons](https://iitboys-delhi-bus-atlas.vercel.app/field-trials.html) |
+| How did Atlas compare with Promon? | We ran Atlas on all 801 published requests. Promon found routes for more November searches and reported smaller October errors. The teams could verify different journeys. [Comparison and limits](docs/wait-comparison.md#atlas-on-promons-published-journeys) · [Atlas results](docs/promon-december.csv) |
+| Has Atlas improved? | Against our earlier December baseline, pickup error fell from 40.54 to 30.91 minutes on 280 matched searches. On 23 matched finishes the error rose from 25.06 to 27.52 minutes. [Progress and regressions](docs/wait-comparison.md#did-atlas-itself-improve-on-the-longer-journeys) |
+
+<a id="run"></a>
 
 ## Run the Delhi planner
 
@@ -91,12 +102,15 @@ Use `GET /stops?q=AIIMS` to find a platform, `GET /arrivals?stop=2839&route=1882
 | Part | Implementation |
 | --- | --- |
 | Timetable and routing | Python reads the official schedule into SQLite. The router checks stop order, service dates, walks and transfers. [Router](transit/router.py) |
+| Passenger waits | A compressed October history records when suitable lines passed each platform. Atlas compares the predicted wait, longer waits on similar days and variation in finish times when two options are close. [Waiting model](transit/boarding_history.py) · [Study code](tools/replay_wait_comparison.py) |
 | Walking and bus times | NumPy and SciPy support the walking network and spatial lookup. Separate weekday and weekend model files supply historical ride times. [Walking search](transit/walking.py) · [Time estimates](transit/eta.py) · [Live GPS](transit/live.py) |
 | Map and API | Leaflet and JavaScript display the journey. FastAPI, Pydantic and Uvicorn serve the local app. Vercel hosts the public planner with its prepared data. [Web client](web/app.js) · [API implementation](transit/api.py) |
 
 To check the router, run `python -m unittest discover -s tests -p test_router.py -v` with the virtual environment’s Python. For the wider suite and model rebuild, see the [contributor guide](AGENTS.md) and [October rebuild instructions](docs/october-eta-candidate.md#reproduce-the-experiment).
 
 ## What to improve
+
+The clearest opportunity in the December test is the choice of boarding platform. When the two planners chose different platforms, Atlas missed pickup by 15.45 minutes on average and Raftaar by 10.70. A useful next test is to compare several possible exits while choosing the boarding stop. At present, the extra exits appear after Atlas selects a direct recommendation. [How we measured the gap](docs/wait-comparison.md)
 
 Pickup time is still the largest source of error in the November comparison. At Kirti Nagar, Atlas now offers five lines from its boarding stop. Raftaar found a different platform and a journey with two changes. Atlas could not map the walk to that platform and searches up to one change. Checking the missing pedestrian links and testing a second change would tell us how many such journeys passengers could actually use. Timed walks and boardings would also help check the full journey. [November results](docs/november-pickup-revision.md) · [Walking distances](docs/november-platform-walks.csv) · [Bus departure study](docs/november-departure-audit.md)
 

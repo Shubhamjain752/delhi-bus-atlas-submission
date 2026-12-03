@@ -1,5 +1,7 @@
 # Why the November pickup estimates differed
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 This page explains the original 32.51-minute result. Names and scores below refer to the versions in that replay. The subsequent change, including its remaining failures, is evaluated on the [same November requests](november-pickup-revision.md).
 
 On 16 general Delhi searches from 22–24 November 2026, revised Atlas predicted the first pickup more accurately twice and Raftaar did so 14 times. Their mean absolute errors were **32.51 and 8.76 minutes**. The largest difference came from deciding *which* bus the passenger should wait for. On the five searches where both choices led to the same observed bus passage, Atlas had the smaller average error. On the other eleven, Atlas typically promised a pickup well before the first qualifying bus appeared in the recording. These are the frozen November forecasts evaluated in the [original replay](passenger-replay.md).

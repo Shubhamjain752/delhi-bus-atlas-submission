@@ -1,5 +1,7 @@
 # Which bus should you wait for?
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 Delhi Bus Atlas originally searched the timetable for a bus and used GPS to estimate the ride. That could give good advice once a passenger was aboard while asking them to wait for the wrong bus. On a busy platform, several lines can take you to the same stop. Waiting for one particular number can cost more time than the planner can save by predicting the ride accurately.
 
 This build lets a passenger take the first of several suitable lines. It also says how much past bus activity supports its wait estimate. We tested the change against the submitted Atlas and the shortlisted Raftaar planner. Both did better than the original Atlas on busy routes. Raftaar still had the smaller average error for pickup and arrival on the comparable November searches.

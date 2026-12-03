@@ -2,11 +2,14 @@
 
 ## Where to begin
 
+For the December planner, start with [how Atlas compares stops](docs/technical-note.md#choosing-between-close-arrivals) and [the latest comparison](docs/wait-comparison.md). The video and the original November field forecasts describe the competition build.
+
 | Area | Files | What to check |
 | --- | --- | --- |
 | Passenger page and map | `web/index.html`, `web/app.js`, `web/style.css` | Two endpoints, an arrival time and the walk, wait and ride breakdown |
 | JSON API | `transit/api.py`, `transit/contract.py`, [OpenAPI](docs/openapi.json) | Query with coordinates, a stop name and an unknown stop |
 | Service search | `transit/schedule.py`, `transit/router.py` | The service date after midnight, route direction and time available for a change |
+| Waiting and recommendations | `transit/boarding_history.py`, `transit/preferences.py` | Run the boarding history and service strategy tests. Check Recommended and Earliest arrival separately. Keep historical estimates distinct from confirmed vehicle positions. |
 | Walking and travel times | `transit/walking.py`, `transit/eta.py`, `transit/live.py` | Reached boarding side, GPS quality and time known at departure |
 | Test evidence | `transit/field_trials.py`, `tools/`, `tests/` | Keep a later observation separate from an earlier forecast |
 
@@ -17,6 +20,12 @@ The original DTC v32 timetable is 30,058,932 bytes, with SHA-256 `8eb05d9c21e7a6
 The Git repository supplies `data/walk.npz` and the drawing layer, `data/walk-meta.json`, the weekday and weekend aggregate ETA models and their holdout metrics. It also supplies a summary of registered forecast comparisons. Individual GPS packets, full vehicle trajectories and Google Maps screenshots are held outside this public release. The submitted prototype includes extra historical replay and evidence screens.
 
 ## Testing and rebuilding
+
+The prepared `data/boarding-history.npz` holds October passage minutes by route and platform. Atlas checks the timetable fingerprint and chooses a historical cutoff using both the request and forecast clocks. The supplied file uses 1–24 October from 25 October, and the full month from 1 November. Earlier requests use other available evidence. The October comparison uses a separate earlier cutoff described in the report. [Builder](tools/fit_boarding_history.py)
+
+Run `python tools/summarize_nearby_replay.py --ledger docs/wait-comparison.csv` to verify the recorded errors. Use `python tools/check_pickup_calibration.py` to compare the earlier forecasts and the experimental pickup adjustment. Preserve earlier ledgers when changing the search or scoring. Evaluate any new weights on separate requests and report missing observations.
+
+For a direct recommendation, check that an alternative exit uses the same boarding platform and adds a usable line. Its latest boarding time must include the new walk and keep the correct date across midnight. The API gives these comparison times separately from predicted departures. Check the directions and return button at phone width.
 
 In the virtual environment from the README, install the build dependencies. These suites run without fetching the Delhi timetable. They check transfers, departures after midnight, buses about to leave and the pedestrian graph.
 

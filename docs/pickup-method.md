@@ -1,5 +1,7 @@
 # Why waiting for the wrong bus costs more than an inaccurate ride estimate
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 At INS Hostel on 22 November, both planners sent the passenger to the same boarding platform. Atlas named the 193DOWN. Raftaar offered seven lines. We gave both passengers the same estimated time to finish the walk. GPS showed a 140DOWN from Raftaar's list at 2:37 p.m. and tracked it to the suggested exit. The first 193DOWN we could verify appeared at 4:29 p.m. Earlier buses may have gone unrecorded. The choice of lines alone can account for a large part of the difference. [Case traces and observations](pickup-case-traces.md)
 
 ## What the two searches optimise

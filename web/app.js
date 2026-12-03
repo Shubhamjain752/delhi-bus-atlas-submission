@@ -1012,17 +1012,19 @@ function otherExitChoices(panel,journey) {
   }
   if (journey!==ui.data.journeys[0]) return;
   const group=element("details","service-list other-exits");
-  group.append(element("summary",null,"Other buses from this stop, with a different final walk"));
+  group.append(element("summary",null,"Other buses from here that stop near your destination"));
   const ready=Date.parse(journey.departure)+journey.access_walk_seconds*1000;
-  group.append(element("p","boarding-context","If one comes first, check when you would need to board to reach your destination by "+
-    arrivalText(journey.departure,journey.arrival)+". These times include the final walk. They don’t tell you when the bus will come."));
+  group.append(element("p","boarding-context","The recommended journey gets you there around "+
+    arrivalText(journey.departure,journey.arrival)+". If another bus comes first, board by the time below to arrive about as early. These are estimates including the final walk."));
   for (const option of choices) {
     const trip=option.journey;
     const bus=trip.legs.find(leg=>leg.mode==="bus");
     const lines=bus.boarding_routes.filter(line=>option.additional_route_ids.includes(line.route_id));
     const list=element("div","exit-option");
     list.append(element("strong",null,"Get off at "+bus.to.name),
-      element("p","leg-source","Then walk "+duration(trip.egress_walk_seconds)+" to your destination."));
+      element("p","leg-source",trip.egress_walk_seconds
+        ?"Then walk "+waitDuration(trip.egress_walk_seconds)+" to your destination."
+        :"Your destination is at this stop."));
     for (const line of lines) {
       const by=option.board_by_to_match_arrival?.[line.route_id];
       const advice=!by?"":Date.parse(by)<ready?" · likely to arrive later":

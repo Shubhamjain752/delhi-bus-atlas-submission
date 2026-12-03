@@ -1,5 +1,7 @@
 # First-pickup and journey replay on new Delhi requests
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 Atlas commit `33243dd` issued all 18 forecasts in the 06:43–06:48 December panel before departure. On 11 pickups witnessed for both planners, Atlas missed by 15.70 minutes on average and Raftaar by 11.53. Raftaar was closer on 8 of the 11. GPS verified both routes to the destination on only one request. Its arrival error was 18.02 minutes for Atlas and 15.98 for Raftaar.
 
 The [case ledger](holdout-fresh-cases.csv) contains 1,164 planner/request records, including every missing result, the original route options, actual computation clocks, observed lines and GPS intervals. The [score table](holdout-fresh-scores.csv) supplies date-specific, timetable-frequent, route-corridor and random-city results with paired denominators, including the two-planner comparisons.

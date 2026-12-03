@@ -1,5 +1,7 @@
 # Atlas journey times on Promon’s requests
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 For **ISBT Kashmiri Gate to Nehru Place at 08:30 IST on 17 November 2026**, revised Atlas’s first passenger-map suggestion was **69 min 11 sec**, arriving at **09:39:11**. Promon’s fastest suggestion was **82 min**, arriving at **09:52**, with an 85th-percentile arrival of 10:37. The 12 min 49 sec difference is between forecasts for different itineraries. No recorded passenger arrival or complete GPS outcome is available for this November request. [Promon’s dated input and forecast](https://github.com/aoi01/transport-stack-hackathon-2026/blob/7bf81e2515930de00d97e2205192be6000e0c038/README.md#api) · [Promon’s route screenshot](https://github.com/aoi01/transport-stack-hackathon-2026/blob/7bf81e2515930de00d97e2205192be6000e0c038/docs/img/planner.jpg)
 
 | Option | Buses and transfer | Door-to-door estimate |

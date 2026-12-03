@@ -1,5 +1,7 @@
 # What changed for passengers in the November replay
 
+> This study records an earlier version of Atlas. See the [December comparison](wait-comparison.md) for the current recommendation, the new Raftaar test and the repeat of Promon’s journeys.
+
 On the **original 16 general searches**, the previous Atlas pickup forecast missed by **32.51 minutes** on average, against **8.76** for Raftaar. The revision produced a measurable pickup on 15 of those 16. On those **same 15**, the previous Atlas missed by **31.24 minutes**, revised Atlas by **12.69**, and Raftaar by **8.73**. At Chhatarpur the revision changed boarding platforms. The GPS recording saw a bus at the new platform without recording its approach, so the previous 51.50-minute miss drops out of this comparison. [Original case traces](pickup-case-traces.md)
 
 ## Which pickup forecasts became more accurate?

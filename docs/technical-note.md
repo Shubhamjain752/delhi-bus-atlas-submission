@@ -6,15 +6,41 @@ Atlas compares the whole journey from the first walk to the destination. The tim
 flowchart TD
     schedule["Delhi timetable · routes, stop order and service dates"] --> planner
     archive["October bus GPS"] --> profiles["Typical stop-to-stop times by direction, time of day and weekday or weekend"]
+    archive --> waits["First suitable bus at each platform on comparable days"]
+    waits --> planner
     profiles --> planner
     streets["OpenStreetMap streets, crossings and stairs"] --> walks["A* walking search"]
     walks --> planner
     request["Two places and a departure time"] --> planner["Check direct buses and feasible changes"]
     recent["Recent, matching bus reports available at search time"] --> planner
-    planner --> api["Journey options with walks, waits, rides and estimated arrivals"]
+    planner --> rank["Compare complete journeys, including longer waits when finishes are close"]
+    rank --> api["Walks, waits, rides, arrival and evidence for the recommendation"]
     api --> map["Passenger map"]
     api --> client["Other apps via GET /journeys"]
 ```
+
+## Choosing between close arrivals
+
+Two buses may get a passenger to work a minute apart. At one stop, several lines may take the passenger all the way. At the other, missing a single bus can mean a long wait. Atlas checks which lines serve the exact boarding and exit platforms in order. It excludes ambiguous short workings from the group. A passenger can take the first suitable bus on the list.
+
+For each comparable weekday or weekend day, Atlas looks for the first such bus after the estimated walk. For a change it carries the ride, walk and 90-second allowance forward on that same day. It sorts the complete scenarios by finish time and shows the middle one, so the displayed legs fit together. If too few days have both pickups, it can estimate each leg separately or use the timetable. Dated vehicle evidence takes priority.
+
+When complete records cover at least four out of five comparable days, Atlas also calculates the wait and finish time that covered 80% of those days. The two can come from different days. A missing sighting can mean the tracker went quiet. These figures describe the days we could trace.
+
+Recommended starts with the existing walking and transfer preferences. For a close alternative to appear beside the first choice, it must have at least as many complete days, require no extra change, add at most two minutes on foot and add less than 10% to the journey. Its displayed and slower-day first waits must also be shorter in total. Atlas offers the lowest scoring alternative in second place if it beats the original score and there is room to keep the fastest choice. All terms are in seconds.
+
+```text
+score = journey duration + walking time
+        + (displayed first wait + slower-day first wait + spread in finish times) / 3
+```
+
+The spread is the difference between the middle and the 80th percentile finish. Counting walking again expresses a preference for less walking. The equal weights are a design choice. We tested putting that alternative first. Pickup predictions got worse on average, so the score leaves the first choice in place. Passengers see the original estimated times and can choose Earliest arrival. [Implementation](../transit/boarding_history.py) · [API fields](api.md) · [Comparison and limitations](wait-comparison.md)
+
+Each search can reuse earlier lookups for the same line, platform, passenger readiness times and permitted service windows. This saves repeated work on busy routes. The cache lasts for that search.
+
+### When another bus arrives first
+
+A bus to the next street can be useful even if it misses the recommended exit. For a direct recommendation, Atlas checks other direct journeys from that exact boarding platform. It looks for additional lines with historical boarding evidence and a mapped walk from a different exit. Both the final walk and the combined ride and final walk must be within five extra minutes of the original. Atlas shows up to two exits, favouring the ones that add the most new lines. Opening an exit displays its own map and directions. For each extra line Atlas subtracts that ride and the new walk from the original arrival time. This gives the latest boarding time that would match the original estimate. A passenger can use it if that bus arrives first.
 
 ## Service and geometry
 
@@ -23,6 +49,8 @@ Atlas uses the Delhi timetable supplied for the event, DTC v32. It contains 6,86
 The service calendar and stop order determine which buses can serve a journey. After midnight, a bus can still belong to the previous service day. The map uses the published road shape when it aligns with the stops. Otherwise the API labels the line `ordered_stops`, a schematic connecting the stops. [Schedule and routing code](../transit/router.py)
 
 ## Travel-time estimation
+
+The boarding history and ride history answer different questions. The first estimates when a suitable bus might reach a platform. The second estimates how long a bus takes once the passenger is on board. The repository includes both. The hosted competition demo predates the December boarding changes. [Latest tests and comparison](wait-comparison.md)
 
 We measure how long the same bus takes to reach consecutive stops in the right order. Time at traffic lights and stops stays in the measurement. The historical fit excludes duplicate fixes, reports over 90 seconds old at receipt and broken sequences. It stores the median and sample count by route, ordered stop pair and two-hour period. Weekdays and weekends have separate profiles. A sparse time window borrows from the pair’s other hours and the broader route. The timetable supplies the starting estimate when GPS history is missing. [Estimator](../transit/eta.py)
 
@@ -38,7 +66,13 @@ Recent reports can change a prediction. For example, if three buses have complet
 
 When the map cannot establish a walk, Atlas can list departures from up to two nearby platforms separately. Their clock starts at the platform. Opening a direct bus leg also shows other lines serving the same pair of platforms within the applicable window. [Platform access checks](journey-access-check.md)
 
-## What the judge can try
+## Try the December planner
+
+Run the repository version and use Recommended. Enter `28.533939,77.230846` and `28.566949,77.225115`, leaving at 6:44 a.m. on 3 December 2026. The first journey boards at Shaheed Bhagat Singh College and changes at Central School. Compare it with Sheikh Sarai More. The map also offers a direct bus separately because Atlas cannot verify the final walk. [What GPS showed](nearby-stop-replay.md)
+
+For a direct example, enter `28.633064,77.215455` and `28.643911,77.188747` at 6 a.m. on the same date. Open the other buses from Shaheed Bhagat Singh Marg. The 943UP can take you to Karol Bagh Metro Station. Boarding by about 6:21 would match the recommended arrival around 6:31. That comparison assumes the estimated riding time.
+
+## The November competition demo
 
 Open the evening Rohini trip at 5:30 p.m. on 24 November. *Recommended* gives the direct 102ADOWN. Under *Earliest arrival*, the 808STDOWN connection saves 49 seconds and adds about 15 minutes on foot. Open its bus leg to compare the scheduled pickup with the evidence that the run started. Atlas confirms a start only after it has received GPS reports placing the bus at the first passenger stop and then the second. A missing sighting leaves the scheduled option available. The actual time the bus left the depot yard is unknown. [Try the trip](https://iitboys-delhi-bus-atlas.vercel.app/?example=rohini-evening) · [Departure study](november-departure-audit.md)
 

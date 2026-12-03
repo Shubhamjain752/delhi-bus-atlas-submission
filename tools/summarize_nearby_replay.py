@@ -41,7 +41,7 @@ def load_cases(path):
             assert row["planner"] not in case
             case[row["planner"]] = row
     for case in cases.values():
-        assert set(case) == set(PLANNERS)
+        assert set(case) in (set(PLANNERS), {"Atlas", "Wait trial", "Raftaar"})
         for field in ("depart", "origin", "destination", "new_pair"):
             assert len({row[field] for row in case.values()}) == 1
     return cases
@@ -59,27 +59,34 @@ def compare(cases, names, metric):
         return
     wins = sum(x < y for x, y in zip(*errors))
     losses = sum(x > y for x, y in zip(*errors))
-    print("  Revised forecast closer / farther / tied", wins, losses, len(shared)-wins-losses)
+    print(" ", names[0], "forecast closer / farther / tied", wins, losses, len(shared)-wins-losses)
     if metric == "finish":
         def earlier(a, b):
             return sum(seconds(c[a]["simulated_finish_until"]) < seconds(c[b]["simulated_finish_from"])
                        for c in shared)
         wins = earlier(*names)
         losses = earlier(*reversed(names))
-        print("  Revised journey earlier / later / overlapping", wins, losses, len(shared)-wins-losses)
+        print(" ", names[0], "journey earlier / later / overlapping", wins, losses, len(shared)-wins-losses)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--new-pairs", action="store_true", help="Keep one request per previously unused pair")
+    parser.add_argument("--ledger", type=Path, default=LEDGER, help="Three-planner comparison CSV")
     args = parser.parse_args()
-    cases = [c for c in load_cases(LEDGER).values() if not args.new_pairs or c["revised"]["new_pair"] == "1"]
-    dates = sorted({c["revised"]["depart"][:10] for c in cases})
+    records = load_cases(args.ledger)
+    current = "Atlas" in next(iter(records.values()), {})
+    planners = ("Wait trial", "Atlas", "Raftaar") if current else PLANNERS
+    trial, primary, competitor = planners
+    cases = [c for c in records.values() if not args.new_pairs or c[primary]["new_pair"] == "1"]
+    dates = sorted({c[primary]["depart"][:10] for c in cases})
     for day in dates + [""]:
-        selected = [c for c in cases if c["revised"]["depart"].startswith(day)]
+        selected = [c for c in cases if c[primary]["depart"].startswith(day)]
         print(day or "Combined", len(selected), "requests")
+        for name in planners:
+            print(name, "bus plans", sum(bool(c[name]["board"]) for c in selected))
         for metric in ("pickup", "finish"):
-            for names in (PLANNERS, ("revised", "previous"), ("revised", "Raftaar")):
+            for names in (planners, (trial, primary), (primary, competitor)):
                 compare(selected, names, metric)
 
 
