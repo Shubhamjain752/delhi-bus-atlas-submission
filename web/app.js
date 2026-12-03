@@ -691,6 +691,15 @@ function choices() {
     box.append(card);
     return;
   }
+  const partial=ui.data?.nearby_alighting_option;
+  if (partial?.final_walk_budget_seconds) {
+    const stop=partial.alighting_stop.name;
+    box.append(button("Compare a direct bus to "+stop+" if you know the last walk","text-btn",()=>{
+      const heading=$("nearby-alighting-title");
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"center",behavior:reducedMotion?"instant":"smooth"});
+    }));
+  }
   options.forEach((journey,index) => {
     if (sameBoardingJourney(journey,ui.boarding?.fallback_itinerary)) return;
     const selected=index===ui.selected;
@@ -718,6 +727,9 @@ function choices() {
     choice.append(top,bottom);
     if (journey.recommendation_reason==="better_supported_pickup") {
       choice.append(element("div","choice-boarding","Recommended because there is better evidence for when the first bus will reach your stop."));
+    } else if (journey.recommendation_reason==="earlier_with_history") {
+      const history=journey.reliability;
+      choice.append(element("div","choice-boarding","Earlier arrival. We could estimate every pickup from bus records on "+history.witnessed_days+" of "+history.eligible_days+" similar days."));
     }
     if (buses.length && ui.data?.limits?.max_walk_m > 1100) {
       const approach = "Longer walk · " + duration(journey.access_walk_seconds) + " to the bus · " +
@@ -757,14 +769,15 @@ function choices() {
 function nearbyAlightingChoice() {
   const box=$("nearby-alighting"), option=ui.data?.nearby_alighting_option;
   box.replaceChildren();
-  box.hidden=!option || !!ui.data.journeys?.length;
+  box.hidden=!option;
   if (box.hidden) return;
   const {journey, alighting_stop:stop, destination, straight_line_distance_m:distance, estimated_walk:walk}=option;
   const sameName=stop.name===destination.name && stop.id!==destination.id;
   const stopLabel=sameName && stop.id?stop.name+" (stop "+stop.id+")":stop.name;
   const destinationLabel=sameName && destination.id?destination.name+" (stop "+destination.id+")":destination.name;
-  const heading=element("h3",null,"Bus to "+stopLabel);
+  const heading=element("h3",null,(option.final_walk_budget_seconds?"Direct bus to ":"Bus to ")+stopLabel);
   heading.id="nearby-alighting-title";
+  heading.tabIndex=-1;
   box.append(heading,element("p","boarding-context",
     "Estimated arrival at this stop: "+arrivalText(journey.departure,journey.arrival)+" ("+duration(journey.duration_seconds)+" from your start)."));
   const steps=element("ol","platform-services");
@@ -778,6 +791,11 @@ function nearbyAlightingChoice() {
     }
   }
   box.append(steps);
+  if (option.final_walk_budget_seconds) {
+    const seconds=option.final_walk_budget_seconds;
+    const budget=Math.floor(seconds/60)+" min "+(seconds%60)+" sec";
+    box.append(element("p","boarding-guidance","Check the last walk. If it takes less than "+budget+", this bus could get you there before the earliest complete journey above."));
+  }
   const separation=destinationLabel+" is "+distanceText(distance)+" from this stop in a straight line.";
   if (walk) {
     const finish=new Date(Date.parse(journey.arrival)+walk.seconds*1000).toISOString();
@@ -786,7 +804,7 @@ function nearbyAlightingChoice() {
       destinationLabel+" around "+arrivalText(journey.departure,finish)+"."),
       element("p","boarding-context",separation+" Walking estimate: "+sourceName(walk.source)+". "+walk.warning));
   } else {
-    box.append(element("p","boarding-context",separation+" Atlas could not verify a walking route or estimate when you would reach your destination."));
+    box.append(element("p","boarding-context",separation+" Atlas could not map the last walk within your walking limit."));
   }
 }
 function walkingChoice() {

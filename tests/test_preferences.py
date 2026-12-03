@@ -4,6 +4,12 @@ from transit.preferences import balanced_selection
 
 
 class JourneyPreferenceTests(unittest.TestCase):
+    def test_ten_percent_gain_also_counts_between_nearby_platforms(self):
+        # Both walks are in the shorter-walk group. Walking an extra two
+        # minutes saves one minute overall on a ten-minute journey.
+        order, _ = balanced_selection([(540,150,0),(600,30,0)], 3)
+        self.assertEqual(order,[0,1])
+
     def test_comparable_walks_trade_one_second_on_foot_for_one_second_of_arrival(self):
         for saved, first in [(43, 0), (44, 0), (45, 1)]:
             with self.subTest(saved=saved):

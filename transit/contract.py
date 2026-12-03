@@ -190,7 +190,7 @@ class Itinerary(BaseModel):
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
     transfers: int
-    recommendation_reason: Literal["better_supported_pickup"] | None = None
+    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history"] | None = None
     reliability: JourneyEvidence | None = None
     walk_seconds: int
     access_walk_seconds: int = Field(description="Origin to first boarding platform. Zero when already there.")
@@ -272,6 +272,7 @@ class EstimatedStreetWalk(BaseModel):
 
 
 class NearbyAlightingOption(BaseModel):
+    final_walk_budget_seconds: int | None = Field(default=None, gt=0, description="Time from the estimated bus exit to the earliest displayed complete arrival. The actual walking route is unknown.")
     journey: Itinerary = Field(description="From the requested origin through the last bus stop only.")
     alighting_stop: Place
     destination: Place
@@ -296,7 +297,7 @@ class JourneyResult(BaseModel):
     journeys: list[Itinerary] = Field(description="Ranked alternatives. Empty if no usable path was found within the search limits.")
     balanced_choices: BalancedChoices | None = None
     walking_alternative: WalkingAlternative | None = None
-    nearby_alighting_option: NearbyAlightingOption | None = Field(default=None, description="A usable bus ride ending near the chosen destination when no complete mapped journey was found.")
+    nearby_alighting_option: NearbyAlightingOption | None = Field(default=None, description="A ride ending near the destination with an uncertain final walk. Its arrival time refers to the bus stop.")
     direct_from_nearby_platforms: list[NearbyDirectDeparture] = Field(default_factory=list, description="Direct services from nearby platforms when the walk to board cannot be verified within the search limit. Times start at the boarding platform. These services are separate from the ranked door-to-door journeys.")
     boarding_alerts: list[BoardingAlert] = Field(default_factory=list, description="Direct services whose fresh live estimate just precedes the rider’s platform arrival. These are excluded from feasible itineraries.")
     earlier_boarding_options: list[EarlierBoardingOption] = Field(default_factory=list, description="Upcoming direct departures before the mapped walk to board can finish. One upcoming departure per platform and line. Board only if you can reach that exact stop by its predicted departure; the planner does not time an alternative first mile.")

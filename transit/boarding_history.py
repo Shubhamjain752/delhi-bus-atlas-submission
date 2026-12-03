@@ -11,6 +11,8 @@ from zipfile import BadZipFile
 
 import numpy as np
 
+from .preferences import EXTRA_WALK_SECONDS
+
 
 WINDOW = 90 * 60
 NO_BUS = 10 ** 7
@@ -110,6 +112,7 @@ class BoardingForecast:
         self.group_cache = {}
         self.pickup_cache = {}
         self.preferred_pickup = None
+        self.preferred_connection = None
         self.restricted = set()
         for day, trip in (*query.exclusions, *query.instances):
             entry = getattr(query.eta, "ids", {}).get(trip)
@@ -382,6 +385,8 @@ class BoardingForecast:
     def decorate(self, plan, item):
         if item is self.preferred_pickup:
             plan["recommendation_reason"] = "better_supported_pickup"
+        elif item is self.preferred_connection:
+            plan["recommendation_reason"] = "earlier_with_history"
         info = self.details.get(id(item))
         models = []
         if info is not None:
@@ -442,6 +447,22 @@ class BoardingForecast:
             return selected
         first_cost, first = selected[0]
         source = self.details.get(id(first))
+        # A well-observed first pickup can still lead to a timetable-only
+        # connection. Compare complete arrivals before accepting that change.
+        if (source and source[0]["source"] == MIXED and source[1][0] and not source[1][1]
+                and not any(self.protected(*leg) for leg in first[1])):
+            for candidate in options:
+                (arrival, walk), item = candidate
+                if arrival >= first_cost[0]:
+                    break
+                if walk >= first_cost[1] + EXTRA_WALK_SECONDS or len(item[1]) > len(first[1]):
+                    continue
+                info = self.details.get(id(item))
+                if not info or info[0]["source"] != SOURCE:
+                    continue
+                if 5 * info[0]["witnessed_days"] >= 4 * info[0]["eligible_days"]:
+                    self.preferred_connection = item
+                    return [candidate] + [entry for entry in selected if entry[1] is not item][:self.q.limit-1]
         if not source or (source[0]["source"] == SOURCE or (source[1] and source[1][0])):
             return selected
         slack = (first_cost[0] - self.q.start) // 10

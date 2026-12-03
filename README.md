@@ -8,7 +8,9 @@ Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2
 
 This branch includes the December improvements. Passengers can take the first suitable bus from a list of lines serving their exact stops. The planner shows how many comparable days support the wait estimate. The public site and video above show the competition submission. [See the GPS comparison with Raftaar and Promon’s published results](docs/passenger-replay.md) · [Run this version locally](#run)
 
-At INS Hostel, waiting for the single line Atlas originally suggested could have cost a passenger nearly two hours. We followed the buses, changed how Atlas chooses a pickup, and tested the change on other dates. The new comparisons show where it helped and where Raftaar still did better. [The original trips](docs/pickup-case-traces.md) · [How the search changed](docs/pickup-method.md) · [November results](docs/november-pickup-revision.md) · [Tests on separate dates](docs/holdout-fresh-results.md) · [Atlas times on Promon’s requests](docs/promon-journey-times.md)
+At Sheikh Sarai, the choice of where to get off changed which bus Atlas could recommend. We traced both walks, revised how Atlas compares nearby stops and tested it against the previous version and Raftaar on 174 more requests. Raftaar still predicted pickups more accurately on average. [Sheikh Sarai and the comparison](docs/nearby-stop-replay.md)
+
+Earlier tests tracked which buses reached the pickup stop and how accurately each planner predicted the wait. [The original trips](docs/pickup-case-traces.md) · [How the search changed](docs/pickup-method.md) · [November results](docs/november-pickup-revision.md) · [Tests on separate dates](docs/holdout-fresh-results.md) · [Atlas times on Promon’s requests](docs/promon-journey-times.md)
 
 ## What a passenger sees
 

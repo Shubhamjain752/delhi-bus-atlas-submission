@@ -22,10 +22,30 @@ def extra_platforms(data):
 
 
 class StopNamesTest(unittest.TestCase):
+    def test_unmapped_last_walk_can_be_shown_beside_a_complete_route(self):
+        def timetable(st):
+            st["stops"].append(["D","Other side",28.6009,77.24])
+            st["trips"].append(["r1","s","direct",""])
+            st["stop_times"].extend([["direct","A",0,"08:01:00","08:01:00"],
+                                     ["direct","D",1,"08:15:00","08:15:00"]])
+        folder = self.folder
+        feed(folder/"other.zip",timetable)
+        router = Router(folder/"other.zip",folder,None,None)
+        result = router.journeys("A","C",self.at)
+        self.assertTrue(all(j["legs"][-1]["to"]["id"]=="C" for j in result["journeys"]))
+        partial = result["nearby_alighting_option"]
+        self.assertEqual(partial["journey"]["legs"][-1]["to"]["id"],"D")
+        self.assertEqual(partial["final_walk_budget_seconds"],480)
+        self.assertAlmostEqual(partial["straight_line_distance_m"],100,delta=1)
+        self.assertNotIn("estimated_walk",partial)
+        restricted = router.journeys("A","C",self.at,max_walk_m=50)
+        self.assertNotIn("nearby_alighting_option",restricted)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
+        self.folder = Path(temp.name)
         self.addCleanup(temp.cleanup)
-        root = Path(temp.name)
+        root = self.folder
         feed(root / "feed.zip", extra_platforms)
         (root / "metro-entrances.json").write_text(json.dumps([{
             "osm_node": 123, "name": "Clock Tower Metro Gate 7", "street": "Market Road",

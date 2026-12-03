@@ -36,6 +36,12 @@ def balanced_selection(choices, limit):
         # Extra walking must buy at least as many seconds of earlier arrival.
         return duration + walk, duration
     short.sort(key=walking_preference)
+    # Nearby stops can fall in the same walking group. Do not charge the
+    # walk twice when the quicker journey already saves a tenth overall.
+    preferred_duration = choices[short[0]][0]
+    if short_duration < preferred_duration and 10 * short_duration <= 9 * preferred_duration:
+        short.remove(quickest_short)
+        short.insert(0, quickest_short)
 
     # A longer walk needs to buy time. A second one must offer something
     # different from the fastest one, such as fewer changes or less walking.

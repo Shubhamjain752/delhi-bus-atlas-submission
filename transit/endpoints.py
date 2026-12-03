@@ -2,12 +2,11 @@
 from collections import Counter
 from itertools import product
 
-from .router import approximate_m, coords, normalized
+from .router import NEARBY_ALIGHTING_RADIUS_M, approximate_m, coords, normalized
 
 
 SAME_NAME_RADIUS_M = 250
 MAX_ALTERNATE_PLATFORMS = 2
-NEARBY_ALIGHTING_RADIUS_M = 400
 MAX_NEARBY_EXIT_SEARCHES = 3
 EXTENDED_ENDPOINT_WALK_M = 1600
 
@@ -75,6 +74,8 @@ def plan_with_stop_names(router, origin, destination, depart, **options):
             # Only replace the ordinary bus options and the limits that produced them.
             result.update(journeys=expanded["journeys"], limits=expanded["limits"],
                           balanced_choices=expanded["balanced_choices"], warnings=[notice, *expanded["warnings"]])
+            if "nearby_alighting_option" in expanded:
+                result["nearby_alighting_option"] = expanded["nearby_alighting_option"]
     for field, matches in (("origin", starts), ("destination", ends)):
         if len(matches) > 1:
             stop = result[field]

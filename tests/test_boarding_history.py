@@ -3,11 +3,13 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 
 from test_router import feed
-from transit.boarding_history import BoardingHistory, NO_BUS, SOURCE
+from transit.boarding_history import BoardingForecast, BoardingHistory, MIXED, NO_BUS, SOURCE
 from transit.router import IST, Router
 
 
@@ -25,6 +27,74 @@ def history(series):
 
 
 class BoardingHistoryTest(unittest.TestCase):
+    def test_supported_earlier_connection_can_justify_a_slightly_longer_walk(self):
+        query = SimpleNamespace(preference="balanced",limit=2)
+        forecast = BoardingForecast.__new__(BoardingForecast)
+        forecast.q = query
+        rides = [(object(),0,1),(object(),0,1)]
+        short = ((2200,350), ({},rides,{},{}))
+        early = ((2140,550), ({},rides,{},{}))
+        evidence = dict(source=SOURCE,witnessed_days=8,eligible_days=10)
+        forecast.details = {
+            id(short[1]): (dict(source=MIXED,witnessed_days=0,eligible_days=10),[{"routes":["1"]},None]),
+            id(early[1]): (evidence,[{},{}]),
+        }
+        def select(candidate):
+            return forecast.prefer_evidence([short,candidate],[candidate,short])[0]
+        with patch.object(forecast,"protected",return_value=False):
+            self.assertIs(select(early),early)
+            self.assertIs(select(((2140,650),early[1])),short)
+            self.assertIs(select(((2201,550),early[1])),short)
+            evidence["witnessed_days"] = 7
+            self.assertIs(select(early),short)
+        evidence["witnessed_days"] = 10
+        with patch.object(forecast,"protected",return_value=True):
+            self.assertIs(select(early),short)
+
+    def test_keep_nearby_boardings_until_after_wait_and_final_walk(self):
+        # Both stops serve the same line. The timetable favours boarding at
+        # home, but the nearby stop also gets a frequent short working.
+        def edit(st):
+            st['stops'][1:] = [['11','Home',28.6,77.2], ['12','Nearby',28.6,77.201],
+                               ['13','Office',28.6,77.24]]
+            st['routes'][1:] = [['1','1','DTC']]
+            st['trips'][1:] = [['1','s','through',''], ['1','s','short','']]
+            st['stop_times'][1:] = [
+                [trip,stop,i,time,time] for trip, calls in [
+                    ('through',[('11','08:00:00'),('12','08:02:00'),('13','08:15:00')]),
+                    ('short',[('12','08:10:00'),('13','08:23:00')])]
+                for i,(stop,time) in enumerate(calls)]
+            st['stops'].append(['14','Beyond',28.6,77.27])
+            st['routes'].append(['2','2','DTC'])
+            for trip, start, end in [('early','08:20:00','08:30:00'),('late','08:50:00','09:00:00')]:
+                st['trips'].append(['2','s',trip,''])
+                st['stop_times'].extend([[trip,'13',0,start,start],[trip,'14',1,end,end]])
+
+        class Streets:
+            def route(self, a, b, **kwargs):
+                return dict(seconds=100,distance_m=125,geometry=[a,b],source='test')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            feed(folder/'test.zip', edit)
+            router = Router(folder/'test.zip',folder,Streets(),None)
+            router.boarding_history = history({
+                (1,11):{d:[509] for d in range(31)},
+                (1,12):{d:[483,511] for d in range(31)},
+                (2,13):{d:[500,530] for d in range(31)}})
+            depart = datetime(2026,10,26,7,57,tzinfo=IST)
+            for preference in ('earliest','balanced'):
+                trip = router.journeys('11','13',depart,preference=preference)['journeys'][0]
+                bus = next(l for l in trip['legs'] if l['mode']=='bus')
+                self.assertEqual(bus['from']['id'],'12')
+                self.assertEqual(trip['arrival'],'2026-10-26T08:16:30+05:30')
+                self.assertEqual(trip['duration_seconds'],sum(l['seconds'] for l in trip['legs']))
+                onward = router.journeys('11','14',depart,preference=preference)['journeys'][0]
+                buses = [l for l in onward['legs'] if l['mode']=='bus']
+                self.assertEqual([l['from']['id'] for l in buses],['12','13'])
+                self.assertEqual(onward['arrival'],'2026-10-26T08:30:30+05:30')
+                self.assertEqual(onward['duration_seconds'],sum(l['seconds'] for l in onward['legs']))
+
     def test_chronology_weekend_midnight_and_future_receipt_cutoff(self):
         model = history({(910,1374322):{22:[1439], 23:[1], 24:[1]}})
         dates, cutoff = model.dates(date(2026,11,2),date(2026,10,24))

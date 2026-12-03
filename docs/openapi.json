@@ -1033,7 +1033,10 @@
             "anyOf": [
               {
                 "type": "string",
-                "const": "better_supported_pickup"
+                "enum": [
+                  "better_supported_pickup",
+                  "earlier_with_history"
+                ]
               },
               {
                 "type": "null"
@@ -1364,7 +1367,10 @@
             "anyOf": [
               {
                 "type": "string",
-                "const": "better_supported_pickup"
+                "enum": [
+                  "better_supported_pickup",
+                  "earlier_with_history"
+                ]
               },
               {
                 "type": "null"
@@ -1583,7 +1589,7 @@
                 "type": "null"
               }
             ],
-            "description": "A usable bus ride ending near the chosen destination when no complete mapped journey was found."
+            "description": "A ride ending near the destination with an uncertain final walk. Its arrival time refers to the bus stop."
           },
           "direct_from_nearby_platforms": {
             "items": {
@@ -1649,6 +1655,19 @@
       },
       "NearbyAlightingOption": {
         "properties": {
+          "final_walk_budget_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Walk Budget Seconds",
+            "description": "Time from the estimated bus exit to the earliest displayed complete arrival. The actual walking route is unknown."
+          },
           "journey": {
             "$ref": "#/components/schemas/Itinerary",
             "description": "From the requested origin through the last bus stop only."
