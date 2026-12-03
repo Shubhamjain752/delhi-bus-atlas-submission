@@ -82,3 +82,19 @@ class BoardingHistoryTest(unittest.TestCase):
             self.assertEqual(sparse["reliability"]["witnessed_days"],1)
             original = router.journeys("11","13",depart,use_boarding_history=False)["journeys"][0]
             self.assertEqual(sparse["arrival"],original["arrival"])
+            primary = next(leg for leg in sparse["legs"] if leg["mode"]=="bus")
+            self.assertEqual({r["route_id"] for r in primary["boarding_routes"]}, {"1","3"})
+            self.assertNotIn("boarding_estimate", primary)
+            self.assertIn("origin_departure", primary)
+
+            # Good pickup history must survive a sparse change. The typical
+            # first bus misses the 08:13 connection, so take the 08:25 run.
+            router.boarding_history = history({(1,11):days(486), (3,11):days(484)})
+            mixed = router.journeys("11","13",depart)["journeys"][0]
+            first, onward = [leg for leg in mixed["legs"] if leg["mode"] == "bus"]
+            self.assertEqual(first["departure"], "2026-10-26T08:04:30+05:30")
+            self.assertEqual({line["route_id"] for line in first["boarding_routes"]}, {"1", "3"})
+            self.assertEqual(onward["trip_id"], "late")
+            self.assertNotIn("boarding_estimate", onward)
+            self.assertEqual(mixed["reliability"]["source"], "mixed_boarding_evidence")
+            self.assertEqual(mixed["duration_seconds"],sum(leg["seconds"] for leg in mixed["legs"]))

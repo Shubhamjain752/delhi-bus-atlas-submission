@@ -15,6 +15,7 @@ import numpy as np
 WINDOW = 90 * 60
 NO_BUS = 10 ** 7
 SOURCE = "gps_passage_history"
+MIXED = "mixed_boarding_evidence"
 LOG = logging.getLogger(__name__)
 
 
@@ -107,27 +108,57 @@ class BoardingForecast:
         self.days, self.cut = history.dates(query.depart.date(), query.asof.date())
         self.details = {}
         self.group_cache = {}
+        self.pickup_cache = {}
+        self.preferred_pickup = None
         self.restricted = set()
         for day, trip in (*query.exclusions, *query.instances):
             entry = getattr(query.eta, "ids", {}).get(trip)
             if entry is not None:
                 self.restricted.add(query.r.patterns[entry[0]].route)
-        for day, pid in query.position_runs:
-            self.restricted.add(query.r.patterns[pid].route)
+        self.protected_runs = {(day, pid, index) for (day, pid), runs in query.position_runs.items()
+                               for index in runs}
         issue = int(query.asof.timestamp())
         active_days = {day for _, day, _ in query.days}
-        for (day, pid, _), proof in getattr(query.eta, "confirmed_starts", {}).items():
+        for key, proof in getattr(query.eta, "confirmed_starts", {}).items():
+            day, pid, _ = key
             if (day in active_days and proof.next_received <= issue <= proof.expires
                     and (proof.disputed_at is None or proof.disputed_at > issue)):
-                self.restricted.add(query.r.patterns[pid].route)
+                self.protected_runs.add(key)
 
-    def group(self, ride, i, j):
+    def protected(self, ride, i, j):
+        pattern = self.q.r.patterns[ride.pid]
+        if (ride.live_run_id or ride.position_anchor or ride.forecast_calls or ride.skipped
+                or pattern.route in self.restricted
+                or any(source in {"live", "live_inferred"} for source in ride.board_source[i:j+1])):
+            return True
+        return bool(self.protected_runs and
+                    (ride.service_date, ride.pid, pattern.trips.index(ride.trip)) in self.protected_runs)
+
+    def pickup_offset(self, label):
+        """Prioritise a second transfer search by typical pickup at the origin platform."""
+        _, pid, access, ride, i, _ = label
+        pattern = self.q.r.patterns[pid]
+        ready = self.q.start + access["seconds"]
+        if self.protected(ride, i, i):
+            # Only a boarding fix/forecast can justify an evidence-led search.
+            return 0 if ride.position_anchor or ride.board_source[i] == "live" else None
+        key = pattern.route, pattern.stops[i], ready
+        if key not in self.pickup_cache:
+            times = self.history.passages([pattern.route], pattern.stops[i], self.days, ready, self.cut)
+            found = times[times < NO_BUS]
+            self.pickup_cache[key] = (int(np.median(found)) if len(found) >= max(3, ceil(len(self.days)/2))
+                                      else None)
+        typical = self.pickup_cache[key]
+        return None if typical is None else typical - ride.departures[i]
+
+    def group(self, ride, i, j, *, other_lines=False):
         """Each active variant must serve the same directed pair with comparable riding time."""
         q = self.q
         pattern = q.r.patterns[ride.pid]
         key = ride.pid, ride.trip, ride.service_date, i, j
         if key in self.group_cache:
-            return self.group_cache[key]
+            base, alternatives = self.group_cache[key]
+            return alternatives if other_lines else base
         board, path = pattern.stops[i], pattern.stops[i:j+1]
         duration = pattern.arrivals[j] - pattern.departures[i]
         supported, operating, templates, unsafe = {}, {}, {}, set(self.restricted)
@@ -161,10 +192,7 @@ class BoardingForecast:
                         diff = abs(shift+other.starts[k]-ride.departures[i])
                         if other.route not in templates or diff < templates[other.route][0]:
                             templates[other.route] = diff, other_pid, k, day, offset, a, b
-        routes = []
-        if pattern.route in supported and pattern.route not in unsafe:
-            routes = [pattern.route] + sorted((r for r in supported if r not in unsafe and r != pattern.route),
-                                              key=lambda r: (-supported[r], r))
+        routes = sorted((r for r in supported if r not in unsafe), key=lambda r:(r != pattern.route, -supported[r], r))
         windows = {}
         for route in routes:
             intervals = []
@@ -175,15 +203,18 @@ class BoardingForecast:
                     intervals.append((lo,hi))
             windows[route] = intervals
         models = {pattern.route:(ride,i,j)}
-        for rid in routes[1:]:
+        for rid in routes:
+            if rid == pattern.route:
+                continue
             _, pid, k, day, offset, a, b = templates[rid]
             ref = q.timeline(pid,k,day,offset,boarding_index=a)
-            if (ref and not ref.skipped and not ref.live_run_id and not ref.position_anchor
-                    and not any(s.startswith("live") for s in ref.board_source[a:b+1])):
+            if ref and not self.protected(ref, a, b):
                 models[rid] = ref,a,b
         safe = [r for r in routes if r in models]
-        self.group_cache[key] = safe, windows, models
-        return safe, windows, models
+        alternatives = safe, windows, models
+        base = alternatives if pattern.route in safe else ([], {}, {})
+        self.group_cache[key] = base, alternatives
+        return alternatives if other_lines else base
 
     def rank(self, ranked):
         if not len(self.days) or not ranked:
@@ -191,33 +222,52 @@ class BoardingForecast:
         # The timetable search already bounds transfer enumeration. A delay
         # applied to an early choice can make any retained later choice viable.
         results = [self.estimate(entry) for entry in ranked]
-        if not any(result[1] is not entry[1] for result, entry in zip(results, ranked)):
+        replaced = any(result is not entry for result, entry in zip(results, ranked))
+        for entry in ranked:
+            ride, i, j = entry[1][1][0]
+            if self.protected(ride,i,j) or self.group(ride,i,j)[0] or not self.group(ride,i,j,other_lines=True)[0]:
+                continue
+            # A short-turning line can still have a specific through trip.
+            # Keep that trip, and price a separate set containing only lines all
+            # of whose active variants can pick up here and serve this exit.
+            original_note = self.details.get(id(entry[1]))
+            alternative = self.estimate(entry, other_first_lines=True)
+            # An unsuccessful trial can record a fallback against its input.
+            # Preserve the evidence of the specific scheduled choice we kept.
+            if original_note is None:
+                self.details.pop(id(entry[1]), None)
+            else:
+                self.details[id(entry[1])] = original_note
+            if alternative is not None and alternative is not entry:
+                details = self.details.get(id(alternative[1]))
+                if details and details[1] and details[1][0]:
+                    results.append(alternative)
+                    replaced = True
+        if not replaced:
             return ranked
-        ordered = sorted(results, key=lambda entry: entry[0])
+        ordered = sorted((result for result in results if result is not None), key=lambda entry: entry[0])
         # A line group is one passenger instruction even when several scheduled
         # lines originally led to it. Exact boarding and exit platforms matter.
         unique, seen = [], set()
         for entry in ordered:
             item = entry[1]
             info = self.details.get(id(item))
-            if info and info[0]["source"] == SOURCE:
+            if info and info[0]["source"] in (SOURCE, MIXED):
                 key = tuple((self.q.r.patterns[r.pid].stops[i], self.q.r.patterns[r.pid].stops[j],
-                             frozenset(leg["routes"])) for (r,i,j),leg in zip(item[1],info[1]))
+                             frozenset(leg["routes"]) if leg else (r.pid, r.trip, r.departures[i]))
+                            for (r,i,j),leg in zip(item[1],info[1]))
                 if key in seen:
                     continue
                 seen.add(key)
             unique.append(entry)
         return unique
 
-    def estimate(self, entry):
+    def estimate(self, entry, *, other_first_lines=False):
         q = self.q
         cost, item = entry
         access, rides, transfer, exit_walk = item
-        # Preserve specific vehicle/trip forecasts and operational restrictions.
-        if any(r.live_run_id or r.position_anchor or r.forecast_calls or r.skipped
-               or any(s.startswith("live") for s in r.board_source[i:j+1])
-               or q.r.patterns[r.pid].route in self.restricted for r,i,j in rides):
-            return entry
+        if any(self.protected(r, i, j) for r, i, j in rides):
+            return self.by_leg(entry, 0, other_first_lines) if len(rides) > 1 else entry
         ready = np.full(len(self.days), q.start + access["seconds"], dtype="i4")
         available = np.ones(len(self.days), dtype=bool)
         simulations = []
@@ -225,7 +275,7 @@ class BoardingForecast:
             p = q.r.patterns[ride.pid]
             if n:
                 ready = ready + transfer["seconds"] + q.buffer
-            routes, windows, models = self.group(ride, i, j)
+            routes, windows, models = self.group(ride, i, j, other_lines=(n == 0 and other_first_lines))
             first = np.full(len(self.days),NO_BUS,dtype="i4")
             choice = np.zeros(len(self.days),dtype="i4")
             def service_passes(window):
@@ -245,6 +295,8 @@ class BoardingForecast:
         valid = np.flatnonzero(available & (arrival <= q.horizon))
         count, eligible = len(valid), len(self.days)
         if count < max(3, ceil(eligible / 2)):
+            if len(rides) > 1:
+                return self.by_leg(entry, count, other_first_lines)
             self.details[id(item)] = ({"source":"timetable_fallback", "status":"insufficient_history",
                                        "witnessed_days":count, "eligible_days":eligible}, [])
             return entry
@@ -255,23 +307,10 @@ class BoardingForecast:
         cautious = int(arrival[ordered[ceil(.8*count)-1]]) if count >= ceil(.8*eligible) else None
         changed, details = [], []
         for routes, departures, choices, models in simulations:
-            selected_route = routes[int(choices[typical])]
-            ride,i,j = models[selected_route]
-            shift = int(departures[typical]) - ride.departures[i]
-            sources = list(ride.board_source)
-            sources[i] = SOURCE
-            adjusted = replace(ride, arrivals=[t+shift for t in ride.arrivals],
-                               departures=[t+shift for t in ride.departures], board_source=sources)
-            changed.append((adjusted,i,j))
-            pattern = q.r.patterns[ride.pid]
-            day_offset = (ride.service_date - q.depart.date()).days * 86400
-            scheduled = day_offset + pattern.starts[pattern.trips.index(ride.trip)] + pattern.departures[i]
-            ordered_routes = [selected_route]+[r for r in routes if r!=selected_route]
-            rides_by_route = {r:{"ride_seconds":ref.arrivals[b]-ref.departures[a],"stop_count":b-a,
-                                 "stop_ids":q.r.patterns[ref.pid].stops[a:b+1]}
-                             for r,(ref,a,b) in models.items() if r in routes}
-            details.append({"routes":ordered_routes, "trip_details":rides_by_route,
-                            "scheduled_reference_departure":q.stamp(scheduled)})
+            leg, detail = self.historical_leg(routes, models, routes[int(choices[typical])],
+                                              int(departures[typical]), count)
+            changed.append(leg)
+            details.append(detail)
         result = access, changed, transfer, exit_walk
         when = int(arrival[typical])
         self.details[id(result)] = ({"source":SOURCE, "witnessed_days":count, "eligible_days":eligible,
@@ -279,37 +318,170 @@ class BoardingForecast:
                                      "cautious_arrival":q.stamp(cautious) if cautious is not None else None}, details)
         return ((when, cost[1]), result)
 
+    def historical_leg(self, routes, models, selected, departure, count):
+        ride, i, j = models[selected]
+        shift = departure - ride.departures[i]
+        sources = list(ride.board_source)
+        sources[i] = SOURCE
+        adjusted = replace(ride, arrivals=[t+shift for t in ride.arrivals],
+                           departures=[t+shift for t in ride.departures], board_source=sources)
+        pattern = self.q.r.patterns[ride.pid]
+        offset = (ride.service_date - self.q.depart.date()).days * 86400
+        scheduled = offset + pattern.starts[pattern.trips.index(ride.trip)] + pattern.departures[i]
+        lines = {r: {"ride_seconds": ref.arrivals[b]-ref.departures[a], "stop_count": b-a,
+                     "stop_ids": self.q.r.patterns[ref.pid].stops[a:b+1]} for r, (ref,a,b) in models.items()
+                 if r in routes}
+        return (adjusted, i, j), {"routes": [selected]+[r for r in routes if r != selected],
+                                 "trip_details": lines, "sample_days": count,
+                                 "scheduled_reference_departure": self.q.stamp(scheduled)}
+
+    def by_leg(self, entry, witnessed_chain, other_first_lines=False):
+        """Use platform evidence independently, then recheck the actual connection."""
+        cost, item = entry
+        access, rides, transfer, exit_walk = item
+        ready = self.q.start + access["seconds"]
+        legs, details = [], []
+        minimum = max(3, ceil(len(self.days) / 2))
+        for index, (ride, i, j) in enumerate(rides):
+            if index:
+                ready += transfer["seconds"] + self.q.buffer
+                if details[0]:
+                    candidates = self.q.next_rides(ride.pid, i, ready)
+                    ride = min((r for r in candidates if r.serves(j)), key=lambda r: r.arrivals[j], default=None)
+                    if ride is None:
+                        return None
+            leg, detail = (ride, i, j), None
+            if not self.protected(ride, i, j):
+                routes, windows, models = self.group(ride, i, j, other_lines=(index == 0 and other_first_lines))
+                if routes:
+                    stop = self.q.r.patterns[ride.pid].stops[i]
+                    times = np.stack([self.history.passages([r], stop, self.days, ready, self.cut, windows)
+                                      for r in routes])
+                    first = times.min(axis=0)
+                    found = np.flatnonzero((first < NO_BUS) & (first <= self.q.horizon))
+                    if len(found) >= minimum:
+                        day = found[np.argsort(first[found], kind="stable")[(len(found)-1)//2]]
+                        selected = routes[int(times[:,day].argmin())]
+                        leg, detail = self.historical_leg(routes, models, selected, int(first[day]), len(found))
+            legs.append(leg)
+            details.append(detail)
+            ready = leg[0].arrivals[leg[2]]
+        if not any(details):
+            if not any(self.protected(r, i, j) for r, i, j in rides):
+                self.details[id(item)] = ({"source":"timetable_fallback", "status":"insufficient_history",
+                                           "witnessed_days":witnessed_chain, "eligible_days":len(self.days)}, [])
+            return entry
+        when = ready + exit_walk["seconds"]
+        if when > self.q.horizon:
+            return None
+        result = access, legs, transfer, exit_walk
+        self.details[id(result)] = ({"source":MIXED, "eligible_days":len(self.days),
+                                     "witnessed_days":witnessed_chain}, details)
+        return (when, cost[1]), result
+
     def decorate(self, plan, item):
+        if item is self.preferred_pickup:
+            plan["recommendation_reason"] = "better_supported_pickup"
         info = self.details.get(id(item))
-        if info is None:
-            return
-        reliability, models = info
-        plan["reliability"] = reliability
-        for leg, model in zip((l for l in plan["legs"] if l["mode"] == "bus"), models):
+        models = []
+        if info is not None:
+            reliability, models = info
+            plan["reliability"] = reliability
+        access, rides, transfer, _ = item
+        ready = self.q.start + access["seconds"]
+        bus_legs = [l for l in plan["legs"] if l["mode"] == "bus"]
+        for index, (leg, (ride, i, j)) in enumerate(zip(bus_legs, rides)):
+            model = models[index] if index < len(models) else None
+            if model is None:
+                if len(self.days):
+                    allowed = None
+                    if index + 1 < len(rides):
+                        onward, board, _ = rides[index+1]
+                        allowed = onward.departures[board] - transfer["seconds"] - self.q.buffer
+                    self.add_other_lines(leg, ride, i, j, ready, allowed)
+                ready = ride.arrivals[j] + ((transfer["seconds"] + self.q.buffer) if transfer else 0)
+                continue
             leg.pop("origin_departure", None)
             leg.pop("boarding_position", None)
             leg["boarding_routes"] = [{"route_id":rid,"route":self.q.r.routes[rid][0],
                                        **model["trip_details"][rid]} for rid in model["routes"]]
-            leg["boarding_estimate"] = {"source":SOURCE, "sample_days":reliability["witnessed_days"],
+            leg["boarding_estimate"] = {"source":SOURCE, "sample_days":model["sample_days"],
                                         "eligible_days":reliability["eligible_days"],
                                         "scheduled_reference_departure":model["scheduled_reference_departure"],
                                         "ride_time_basis":"specific_line_in_historical_scenario"}
+            ready = ride.arrivals[j] + ((transfer["seconds"] + self.q.buffer) if transfer else 0)
+
+    def add_other_lines(self, leg, ride, i, j, ready, latest_arrival):
+        """A forecast for one vehicle does not remove other usable lines at its platform."""
+        routes, _, refs = self.group(ride, i, j)
+        if len(routes) < 2:
+            return
+        choices = []
+        for rid in routes:
+            ref, a, b = refs[rid]
+            if rid == leg["route_id"]:
+                candidate = ride
+            else:
+                candidates = self.q.next_rides(ref.pid, a, ready)
+                candidate = next((r for r in candidates if r.serves(b)
+                                  and r.departures[a] <= ready + WINDOW
+                                  and (latest_arrival is None or r.arrivals[b] <= latest_arrival)), None)
+            if candidate is None:
+                continue
+            duration = candidate.arrivals[b] - candidate.departures[a]
+            choice = {"route_id":rid, "route":self.q.r.routes[rid][0], "ride_seconds":duration,
+                      "stop_count":b-a, "stop_ids":self.q.r.patterns[candidate.pid].stops[a:b+1]}
+            if latest_arrival is not None:
+                choice["board_by_for_connection"] = self.q.stamp(latest_arrival - duration)
+            choices.append(choice)
+        if len(choices) > 1:
+            leg["boarding_routes"] = choices
 
     def prefer_evidence(self, selected, options):
         if not selected or self.q.preference != "balanced":
             return selected
         first_cost, first = selected[0]
         source = self.details.get(id(first))
-        if not source or source[0]["source"] != "timetable_fallback":
+        if not source or (source[0]["source"] == SOURCE or (source[1] and source[1][0])):
             return selected
         slack = (first_cost[0] - self.q.start) // 10
+        first_ride, a, b = first[1][0]
+        if first_ride.position_anchor or first_ride.board_source[a] == "live":
+            return selected
+        substitute_slack = None
         credible = []
         for cost, item in options:
             info = self.details.get(id(item))
-            if (info and info[0]["source"] == SOURCE and len(item[1]) <= len(first[1])
-                    and cost[0] <= first_cost[0]+slack and cost[1] <= first_cost[1]+120):
+            ride, board, _ = item[1][0]
+            anchored = ride.position_anchor or ride.board_source[board] == "live"
+            supported = info and (info[0]["source"] == SOURCE or (info[0]["source"] == MIXED and info[1][0]))
+            if not (anchored or supported) or len(item[1]) > len(first[1]) or cost[1] > first_cost[1]+120:
+                continue
+            allowance = slack
+            if (cost[0] > first_cost[0]+slack and cost[1] == first_cost[1] and info and info[1]
+                    and info[1][0] and self.same_platforms(first, item)):
+                # At identical stops, compare a regular line group with the
+                # risk of waiting for the next through run of the named bus.
+                if substitute_slack is None:
+                    subsequent = self.q.next_rides(first_ride.pid, a, first_ride.departures[a]+1)
+                    gaps = [r.departures[a]-first_ride.departures[a] for r in subsequent if r.serves(b)]
+                    substitute_slack = min(900, min(gaps)//2) if gaps else 900
+                ambiguous = not self.group(first_ride,a,b)[0] and self.group(first_ride,a,b,other_lines=True)[0]
+                # If the label also covers short turns, a second timetable
+                # entry gives no assurance of another through bus. Prefer the
+                # co-located group when GPS saw the complete chain on four of
+                # five comparable days. Keep the earlier specific run listed.
+                regular = info[0]["source"] == SOURCE and info[0]["witnessed_days"] * 5 >= info[0]["eligible_days"] * 4
+                allowance = max(slack, 900 if ambiguous and regular else substitute_slack)
+            if cost[0] <= first_cost[0]+allowance:
                 credible.append((cost,item))
         if not credible:
             return selected
         best = min(credible,key=lambda e:(e[0][0]+e[0][1],e[0][0]))
+        self.preferred_pickup = best[1]
         return [best]+[entry for entry in selected if entry[1] is not best[1]][:self.q.limit-1]
+
+    def same_platforms(self, first, other):
+        def platforms(item):
+            return [(self.q.r.patterns[r.pid].stops[i], self.q.r.patterns[r.pid].stops[j]) for r,i,j in item[1]]
+        return platforms(first) == platforms(other)

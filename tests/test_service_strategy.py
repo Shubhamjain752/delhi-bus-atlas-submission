@@ -6,11 +6,29 @@ import unittest
 
 from test_boarding_history import history
 from test_router import feed
-from transit.boarding_history import BoardingForecast, SOURCE
+from transit.boarding_history import BoardingForecast, SOURCE, MIXED
 from transit.router import Router, IST
 
 
 class ServiceStrategyTest(unittest.TestCase):
+    def test_an_alternate_must_arrive_in_time_for_the_connection(self):
+        def service(pid, at):
+            return SimpleNamespace(pid=pid, departures=[at], arrivals=[at, at+600], serves=lambda _i: True)
+        primary, earlier, late = service(0, 9*3600), service(1, 9*3600-60), service(2, 9*3600+540)
+        refs = {str(r.pid):(r,0,1) for r in (primary, earlier, late)}
+        planner = BoardingForecast.__new__(BoardingForecast)
+        planner.group = lambda *_args: (list(refs), {}, refs)
+        planner.q = SimpleNamespace(
+            r=SimpleNamespace(routes={k:(k,) for k in refs},
+                              patterns=[SimpleNamespace(stops=["10","11"])]*3),
+            next_rides=lambda pid,i,when: [refs[str(pid)][0]],
+            stamp=lambda seconds: seconds)
+        leg = {"route_id":"0"}
+        deadline = 9*3600 + 14*60 - 90
+        planner.add_other_lines(leg, primary, 0, 1, 9*3600-120, deadline)
+        self.assertEqual([row["route_id"] for row in leg["boarding_routes"]], ["0", "1"])
+        self.assertEqual(leg["boarding_routes"][1]["board_by_for_connection"], deadline-600)
+
     def test_terminal_and_drop_only_sightings_do_not_count_as_boardable(self):
         def build(t):
             t["stops"] = [t["stops"][0]] + [[str(i), str(i), 28.6, 77.1+i/1000] for i in (11,12,14,15)]
@@ -42,17 +60,31 @@ class ServiceStrategyTest(unittest.TestCase):
             scheduled=[l for l in buses if l["route_id"] in {"1","2"}]
             self.assertTrue(scheduled)
             self.assertTrue(all(l["departure"].endswith("08:10:00+05:30") for l in scheduled))
+            router.boarding_history=history({(3,11):{0:[482]}})
+            sparse=router.journeys("11","14",now,max_transfers=0,limit=5)["journeys"]
+            for plan in sparse:
+                bus=next(leg for leg in plan["legs"] if leg["mode"]=="bus")
+                if bus["route_id"] in {"1","2"}:
+                    self.assertEqual(plan["reliability"]["witnessed_days"],0)
 
     def test_a_still_valid_start_confirmation_survives_an_aging_last_fix(self):
         depart=datetime(2026,10,26,7,55,tzinfo=IST)
         now=int(depart.timestamp())
         proof=SimpleNamespace(next_received=now-600,expires=now+600,disputed_at=None)
         q=SimpleNamespace(depart=depart,asof=depart,days=[(0,depart.date(),{})],
-                          exclusions={},instances={},position_runs={},r=SimpleNamespace(patterns=[SimpleNamespace(route="7")]),
+                          exclusions={},instances={},position_runs={},
+                          r=SimpleNamespace(patterns=[SimpleNamespace(route="7",trips=["early","later"])]),
                           eta=SimpleNamespace(confirmed_starts={(depart.date(),0,1):proof}))
-        self.assertEqual(BoardingForecast(q,history({})).restricted,{"7"})
+        forecast = BoardingForecast(q,history({}))
+        self.assertEqual(forecast.protected_runs, {(depart.date(), 0, 1)})
+        self.assertEqual(forecast.restricted, set())
+        run = SimpleNamespace(pid=0,service_date=depart.date(),trip="early",board_source=["schedule"],
+                              live_run_id=None,position_anchor=None,forecast_calls=None,skipped=set())
+        self.assertFalse(forecast.protected(run,0,0))
+        run.trip = "later"
+        self.assertTrue(forecast.protected(run,0,0))
         proof.disputed_at=now
-        self.assertEqual(BoardingForecast(q,history({})).restricted,set())
+        self.assertEqual(BoardingForecast(q,history({})).protected_runs,set())
 
     def test_lines_take_different_streets_and_short_turn_is_excluded(self):
         def build(t):
@@ -98,10 +130,10 @@ class ServiceStrategyTest(unittest.TestCase):
     def test_better_supported_nearby_choice_preserves_scheduled_option(self):
         obj=BoardingForecast.__new__(BoardingForecast)
         obj.q=SimpleNamespace(start=0,preference="balanced",limit=5)
-        # These small placeholders only express the number of rides.
-        fallback=(None,[1,2])
-        later=(None,[2])
-        slow=(None,[3])
+        bus=(SimpleNamespace(position_anchor=None,board_source=["schedule"]),0,1)
+        fallback=(None,[bus,bus])
+        later=(None,[bus])
+        slow=(None,[bus])
         obj.details={id(fallback):({"source":"timetable_fallback"},[]),id(later):({"source":SOURCE},[]),
                      id(slow):({"source":SOURCE},[])}
         base=((2000,300),fallback)
@@ -109,6 +141,38 @@ class ServiceStrategyTest(unittest.TestCase):
         discounted=((2600,300),slow)
         self.assertEqual(obj.prefer_evidence([base],[base,higher,discounted]),[higher,base])
         self.assertEqual(obj.prefer_evidence([base],[base,discounted]),[base])
+
+    def test_history_only_on_the_second_bus_cannot_win_a_pickup_tie(self):
+        obj = BoardingForecast.__new__(BoardingForecast)
+        obj.q = SimpleNamespace(start=0,preference="balanced",limit=5)
+        ride = SimpleNamespace(position_anchor=None,board_source=["schedule"])
+        legs = [(ride,0,1), (ride,0,1)]
+        timed = ({"seconds":42},legs,{}, {})
+        observed = ({"seconds":49},list(legs),{}, {})
+        obj.details = {id(timed):({"source":MIXED},[None,{"routes":["2"]}]),
+                       id(observed):({"source":SOURCE},[{"routes":["1","3"]},{"routes":["2"]}])}
+        entries = [((3000,742),timed),((3000,749),observed)]
+        chosen = obj.prefer_evidence(entries,entries)
+        self.assertIs(chosen[0][1],observed)
+
+    def test_regular_group_at_identical_stops_can_beat_unconfirmed_short_turn_line(self):
+        obj = BoardingForecast.__new__(BoardingForecast)
+        stops = SimpleNamespace(stops=["board","exit"])
+        next_bus = SimpleNamespace(departures=[520],serves=lambda _i:True)
+        obj.q = SimpleNamespace(start=0,preference="balanced",limit=5,
+                                next_rides=lambda *_: [next_bus], r=SimpleNamespace(patterns=[stops,stops]))
+        obj.group = lambda *_args,other_lines=False: (["through"] if other_lines else [], {}, {})
+        scheduled = SimpleNamespace(pid=0,position_anchor=None,board_source=["schedule"],departures=[100])
+        regular = SimpleNamespace(pid=1,position_anchor=None,board_source=[SOURCE],departures=[600])
+        specific = (None,[(scheduled,0,1)],None,None)
+        group = (None,[(regular,0,1)],None,None)
+        confidence = {"source":SOURCE, "witnessed_days":4, "eligible_days":5}
+        obj.details = {id(specific):({"source":"timetable_fallback"},[]),
+                       id(group):(confidence,[{"routes":["through"]}])}
+        choices = [((900,0),specific), ((1380,0),group)]
+        self.assertIs(obj.prefer_evidence(choices,choices)[0][1],group)
+        confidence["witnessed_days"]=3
+        self.assertIs(obj.prefer_evidence(choices,choices)[0][1],specific)
 
 
 if __name__=="__main__":

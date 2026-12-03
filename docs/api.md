@@ -31,9 +31,15 @@ Several bus lines may leave from the same platform and reach the passenger’s e
 
 When `boarding_estimate.source` is `gps_passage_history`, the boarding time is an estimate from comparable days. At a change, Atlas carries forward the first ride, the connecting walk and the time allowed to change before looking for the next bus on that historical day. The journey's `reliability.witnessed_days` counts days with a suitable sighting for every boarding. `eligible_days` includes comparable days with gaps in GPS. Neither measures the probability that a bus ran.
 
+With `mixed_boarding_evidence`, Atlas could estimate at least one boarding separately. Read each bus leg's `boarding_estimate.sample_days` and the source on its first call. Atlas recalculates an onward service after the estimated first ride, transfer walk and time allowed to change.
+
+A leg can also list other usable lines alongside a forecast for one bus. When `boarding_routes` is populated and `boarding_estimate` is absent, the displayed time and any vehicle update refer to the named bus in `route_id`. A listed alternative can be taken if it comes first. On a transfer, `board_by_for_connection` gives the latest estimated boarding time for that line to make the displayed change. Vehicle updates belong to the individual run that supplied them.
+
 `typical_arrival` is the middle simulated arrival on the days with enough evidence. If at least four in five comparable days have evidence, `cautious_arrival` gives the 80th percentile of the simulated arrivals on those traced days. Walking times and ride durations remain estimates. When there is too little history, the timetable can still supply a choice. A recent update for a particular bus takes priority over this historical boarding model.
 
-With `preference=balanced`, a journey backed by GPS history can move ahead of a timetable-only first choice if it takes at most 10% longer, adds at most two minutes on foot and requires no extra change. If a balanced search finds no journey within the usual 1.1 km walking distance at either end, it can try up to 1.6 km at each end. The response and the passenger's route card show the longer walk. A search with an explicit walking ceiling keeps that ceiling.
+With `preference=balanced`, the planner can recommend a better-supported first pickup when the journey takes at most 10% longer, adds at most two minutes on foot and requires no extra change. For two choices with identical walks and platforms, it also considers half the gap to the next suitable scheduled run, capped at 15 minutes. If the first route number also serves short trips and a different group was witnessed on at least four of five comparable days, the planner allows up to 15 minutes for that group. The response can explain this preference through `recommendation_reason=better_supported_pickup`.
+
+If a balanced search finds no journey within the usual 1.1 km walking distance at either end, it can try up to 1.6 km at each end. The route card shows the longer walk. A search with an explicit walking ceiling keeps that ceiling.
 
 ### GPS evidence for an individual departure
 

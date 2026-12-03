@@ -508,11 +508,14 @@ class _Query:
                 missing.intersection_update(ride.skipped)
         return selected
 
-    def save(self, access, rides, transfer, egress):
+    def save(self, access, rides, transfer, egress, *, keep_platforms=False):
         arrival = rides[-1][0].arrivals[rides[-1][2]]+egress["seconds"]
         if arrival > self.horizon:
             return
         signature = tuple(self.r.patterns[ride.pid].route for ride,_,_ in rides)
+        if keep_platforms:
+            signature += tuple((self.r.patterns[r.pid].stops[i], self.r.patterns[r.pid].stops[j])
+                               for r,i,j in rides)
         previous = self.itineraries.get(signature)
         walking = access["seconds"]+egress["seconds"]+(transfer["seconds"] if transfer else 0)
         cost = arrival,walking
@@ -756,6 +759,9 @@ class _Query:
                 self.connect(near_first,near_destinations,checked)
                 self.max_transfer_candidates += TRANSFER_CANDIDATES_PER_PASS
             self.connect(first,destinations,checked)
+            if self.boarding_forecast and len(self.boarding_forecast.days):
+                self.max_transfer_candidates += TRANSFER_CANDIDATES_PER_PASS
+                self.connect(first, destinations, checked, pickup_history=True)
         unverified = self.remaining_direct_links(access, egress)
         ranked = sorted(self.itineraries.values(),key=lambda v:v[0])
         distinct = self.distinct_choices(ranked)
@@ -949,7 +955,7 @@ class _Query:
                 "max_transfer_candidates":self.max_transfer_candidates},
                 "source":"GTFS fixed-route schedule, walking graph and available ETA estimates"}
 
-    def connect(self, first, destinations, checked):
+    def connect(self, first, destinations, checked, *, pickup_history=False):
         downstream = defaultdict(list)
         for pid, ends in destinations.items():
             if not ends:
@@ -965,11 +971,19 @@ class _Query:
         for s,labels in first.items():
             if not labels:
                 continue
-            labels.sort(key=lambda l:l[0])
+            if pickup_history:
+                supported = []
+                for label in labels:
+                    shift = self.boarding_forecast.pickup_offset(label)
+                    if shift is not None:
+                        supported.append((label[0] + shift, label))
+                arrivals = sorted(supported, key=lambda row:row[0])
+            else:
+                arrivals = sorted(((label[0], label) for label in labels), key=lambda row:row[0])
             # Keep the earliest arriving first bus for each of up to two route choices.
             unique = {}
-            for label in labels:
-                unique.setdefault(self.r.patterns[label[1]].route,label)
+            for arrival, label in arrivals:
+                unique.setdefault(self.r.patterns[label[1]].route,(arrival,label))
                 if len(unique)==2:
                     break
             near = [(0,s)]
@@ -979,11 +993,11 @@ class _Query:
             for d,t in near:
                 for pid,i,j,endwalk in downstream.get(t,()):
                     p = self.r.patterns[pid]
-                    for rt,label in unique.items():
+                    for rt,(arrival,label) in unique.items():
                         if rt == p.route:
                             continue
                         # Geometric distance ranks candidates only; the walking graph verifies each transfer.
-                        rank = label[0]+int(d/1.25)+self.buffer+p.arrivals[j]-p.departures[i]+endwalk["seconds"]
+                        rank = arrival+int(d/1.25)+self.buffer+p.arrivals[j]-p.departures[i]+endwalk["seconds"]
                         item = (rank,label,s,t,pid,i,j,endwalk)
                         key = rt,pid,i,t
                         if key not in candidates or rank<candidates[key][0]:
@@ -1001,7 +1015,7 @@ class _Query:
             counts[pair]+=1
             evaluated += 1
             _,_,access,ride1,board,alight = label
-            connection = (id(ride1),board,alight,t,pid,i,j)
+            connection = (id(ride1),board,alight,t,pid,i,j,pickup_history)
             if connection in checked:
                 continue
             checked.add(connection)
@@ -1009,7 +1023,8 @@ class _Query:
             for ride2 in self.next_rides(pid,i,ready):
                 if not ride2.serves(j):
                     continue
-                self.save(access,[(ride1,board,alight),(ride2,i,j)],transfer,endwalk)
+                self.save(access,[(ride1,board,alight),(ride2,i,j)],transfer,endwalk,
+                          keep_platforms=pickup_history)
 
     def stamp(self, seconds):
         return (self.midnight+timedelta(seconds=int(seconds))).isoformat()

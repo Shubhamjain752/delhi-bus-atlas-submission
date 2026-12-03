@@ -685,6 +685,19 @@
             ],
             "title": "Ride Seconds"
           },
+          "board_by_for_connection": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Board By For Connection",
+            "description": "Latest estimated boarding time for the displayed connection, allowing for the transfer walk and buffer."
+          },
           "stop_count": {
             "anyOf": [
               {
@@ -1016,6 +1029,18 @@
             "type": "integer",
             "title": "Transfers"
           },
+          "recommendation_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "better_supported_pickup"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendation Reason"
+          },
           "reliability": {
             "anyOf": [
               {
@@ -1280,7 +1305,7 @@
             "type": "integer",
             "minimum": 0.0,
             "title": "Sample Days",
-            "description": "Historical days with sufficiently observed boarding opportunities for the whole itinerary."
+            "description": "Comparable historical days used to estimate this boarding."
           },
           "eligible_days": {
             "type": "integer",
@@ -1334,6 +1359,18 @@
           "transfers": {
             "type": "integer",
             "title": "Transfers"
+          },
+          "recommendation_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "better_supported_pickup"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendation Reason"
           },
           "reliability": {
             "anyOf": [
@@ -1419,7 +1456,8 @@
             "type": "string",
             "enum": [
               "gps_passage_history",
-              "timetable_fallback"
+              "timetable_fallback",
+              "mixed_boarding_evidence"
             ],
             "title": "Source"
           },

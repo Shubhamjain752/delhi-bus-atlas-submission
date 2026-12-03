@@ -8,6 +8,8 @@ Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2
 
 This branch includes the December improvements. Passengers can take the first suitable bus from a list of lines serving their exact stops. The planner shows how many comparable days support the wait estimate. The public site and video above show the competition submission. [See the GPS comparison with Raftaar and Promon’s published results](docs/passenger-replay.md) · [Run this version locally](#run)
 
+The pickup study traces the cases where waiting for one line cost passengers the most time. It also explains how Atlas handles a tracked bus when another suitable line could arrive first. [Trip evidence](docs/pickup-case-traces.md) · [What changed in the search](docs/pickup-method.md)
+
 ## What a passenger sees
 
 For an 8:45 a.m. departure from Rohini Sector 22 to Azadpur on 15 October, Atlas offered these two choices among its results. Both used the timetable for the ride estimates.

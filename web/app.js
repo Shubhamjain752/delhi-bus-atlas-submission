@@ -105,6 +105,12 @@ function busLines(leg, compact=false) {
   if (compact && names.length>2) return names[0]+" +"+(names.length-1)+" more";
   return names.length?names.join(" or "):String(leg.route || leg.route_id || "Bus");
 }
+function boardingTimeText(leg, formattedTime, compact=false) {
+  if (!leg.boarding_estimate && leg.boarding_routes?.length>1) {
+    return leg.route+" expected at "+formattedTime+" · other lines can get you there";
+  }
+  return "Board "+busLines(leg,compact)+(leg.boarding_estimate?" around ":" at ")+formattedTime;
+}
 function boardingObservation(position) {
   return position ? "Bus GPS recorded upstream at "+exactTime(position.observed_at)+
     ", received at "+exactTime(position.received_at)+" IST." : "";
@@ -577,7 +583,7 @@ function selectedSummary(journey) {
   if (board) {
     boardLine.append(icon("bus"),element("span",null,conditional?
       board.route+" departure forecast "+exactTime(journey.boardingAlert.predicted_departure):
-      "Board "+busLines(board,true)+(board.boarding_estimate?" around ":" at ")+clock(board.departure)));
+      boardingTimeText(board,clock(board.departure),true)));
   } else if (onFoot) {
     boardLine.append(icon("walk"),element("span",null,"Assumed pace "+journey.legs[0].assumed_pace_m_s+" m/s"));
   }
@@ -699,7 +705,7 @@ function choices() {
     const bottom=element("div","choice-bottom"), chain=element("span","route-chain");
     const buses=(journey.legs || []).filter(l=>l.mode==="bus");
     if (buses.length) choice.setAttribute("aria-label","Journey "+(index+1)+", arrival "+arrivalText(journey.departure,journey.arrival)+
-      ", "+duration(journey.duration_seconds)+", board "+busLines(buses[0])+(buses[0].boarding_estimate?" around ":" at ")+timeText(buses[0].departure)+
+      ", "+duration(journey.duration_seconds)+", "+boardingTimeText(buses[0],timeText(buses[0].departure))+
       ", total wait "+waitDuration(journey.wait_seconds)+", "+duration(journey.walk_seconds)+" on foot");
     buses.forEach((leg,i) => chain.append(routeChip(leg,i)));
     if (!chain.children.length) chain.append(icon("walk"),"Walk");
@@ -710,6 +716,9 @@ function choices() {
     }
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
+    if (journey.recommendation_reason==="better_supported_pickup") {
+      choice.append(element("div","choice-boarding","Recommended because there is better evidence for when the first bus will reach your stop."));
+    }
     if (buses.length && ui.data?.limits?.max_walk_m > 1100) {
       const approach = "Longer walk · " + duration(journey.access_walk_seconds) + " to the bus · " +
         duration(journey.egress_walk_seconds) + " after getting off";
@@ -729,7 +738,7 @@ function choices() {
     }
     if (buses.length) {
       const basis=[boardingBasis(buses[0].boarding_estimate?.source || buses[0].calls?.[0]?.source),departureStatus(buses[0].origin_departure)].filter(Boolean).join(" · ");
-      choice.append(element("div","choice-boarding",(buses[0].boarding_estimate?"Typical boarding ":"Board ")+timeText(buses[0].departure)+
+      choice.append(element("div","choice-boarding",boardingTimeText(buses[0],timeText(buses[0].departure),true)+
         " · "+waitDuration(journey.wait_seconds)+" total wait · "+duration(journey.walk_seconds)+" on foot"));
       if (basis) {
         choice.append(element("div","choice-boarding",basis));
@@ -761,8 +770,7 @@ function nearbyAlightingChoice() {
   const steps=element("ol","platform-services");
   for (const leg of journey.legs) {
     if (leg.mode==="bus") {
-      steps.append(element("li",null,"Take "+busLines(leg)+" from "+leg.from.name+(leg.boarding_estimate?" around ":" at ")+
-        arrivalText(journey.departure,leg.departure)+" to "+leg.to.name+"."));
+      steps.append(element("li",null,leg.from.name+" → "+leg.to.name+". "+boardingTimeText(leg,arrivalText(journey.departure,leg.departure))+"."));
     } else if (leg.mode==="walk" && leg.seconds>0) {
       steps.append(element("li",null,"Walk "+duration(leg.seconds)+" to "+leg.to.name+"."));
     } else if (leg.mode==="wait" && leg.seconds>0) {
@@ -983,6 +991,8 @@ function details(journey) {
     let description="On "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days, GPS saw a bus at each place you would board.";
     if (evidence.cautious_arrival) description+=" Using the estimated walks and rides, about four in five of those trips would finish by "+arrivalText(journey.departure,evidence.cautious_arrival)+".";
     panel.append(element("p","leg-source",description));
+  } else if (evidence?.source==="mixed_boarding_evidence") {
+    panel.append(element("p","leg-source","Atlas estimated each boarding separately. Open each bus leg to see which times come from earlier trips, the timetable or a vehicle update."));
   } else if (evidence?.source==="timetable_fallback") {
     panel.append(element("p","leg-source","Too few comparable days had GPS sightings for this journey. Boarding times come from the timetable."));
   }
@@ -1012,18 +1022,20 @@ function details(journey) {
     if (description) body.append(element("p","leg-destination",description));
     if (leg.boarding_estimate) {
       body.append(element("p","leg-source","The boarding estimate uses past buses seen at this stop."));
-      if (leg.boarding_routes?.length>1) {
+    }
+    if (leg.boarding_routes?.length>1) {
+        if (!leg.boarding_estimate) body.append(element("p","leg-source","Take a listed line if it comes first. The times and vehicle updates shown here are for "+leg.route+"."));
         body.append(element("p","leg-source","These lines serve both stops. The map shows the path for "+leg.route+"."));
         const lines=element("details","service-list");
         lines.append(element("summary",null,"Which buses can I take?"));
         const list=element("ul","platform-services");
         for (const member of leg.boarding_routes) {
           const ride=Number.isFinite(member.ride_seconds)?" · about "+duration(member.ride_seconds)+" on board":"";
-          list.append(element("li",null,member.route+ride));
+          const cutoff=member.board_by_for_connection?" · board by "+clock(member.board_by_for_connection)+" for this change":"";
+          list.append(element("li",null,member.route+ride+cutoff));
         }
         lines.append(list);
         body.append(lines);
-      }
     }
     const meta=[leg.mode==="wait"?waitDuration(leg.seconds):duration(leg.seconds)];
     if (leg.distance_m>0) meta.push(leg.distance_m<1000?Math.round(leg.distance_m)+" m":(leg.distance_m/1000).toFixed(1)+" km");

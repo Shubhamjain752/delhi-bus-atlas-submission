@@ -143,20 +143,21 @@ class BoardingLine(BaseModel):
     route_id: str
     route: str
     ride_seconds: int | None = Field(default=None, ge=0)
+    board_by_for_connection: AwareDatetime | None = Field(default=None, description="Latest estimated boarding time for the displayed connection, allowing for the transfer walk and buffer.")
     stop_count: int | None = Field(default=None, ge=1)
     stop_ids: list[str] | None = Field(default=None, description="Ordered calls for this member of the line group.")
 
 
 class HistoricalBoarding(BaseModel):
     source: Literal["gps_passage_history"]
-    sample_days: int = Field(ge=0, description="Historical days with sufficiently observed boarding opportunities for the whole itinerary.")
+    sample_days: int = Field(ge=0, description="Comparable historical days used to estimate this boarding.")
     eligible_days: int = Field(ge=1)
     scheduled_reference_departure: AwareDatetime = Field(description="Timetable reference for the representative service. Boarding uses the historical estimate.")
     ride_time_basis: Literal["representative_line_same_stops", "specific_line_in_historical_scenario"]
 
 
 class JourneyEvidence(BaseModel):
-    source: Literal["gps_passage_history", "timetable_fallback"]
+    source: Literal["gps_passage_history", "timetable_fallback", "mixed_boarding_evidence"]
     status: Literal["insufficient_history"] | None = None
     witnessed_days: int = Field(ge=0)
     eligible_days: int = Field(ge=1)
@@ -189,6 +190,7 @@ class Itinerary(BaseModel):
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
     transfers: int
+    recommendation_reason: Literal["better_supported_pickup"] | None = None
     reliability: JourneyEvidence | None = None
     walk_seconds: int
     access_walk_seconds: int = Field(description="Origin to first boarding platform. Zero when already there.")
