@@ -1,5 +1,7 @@
 # Which planner got the passenger there sooner?
 
+This report covers the earlier planner at `eb1c018`. The [new comparison](joint-comparison.md) tests the change proposed below, choosing each bus’s exit while comparing boarding platforms.
+
 We asked Delhi Bus Atlas and Raftaar to plan the same 204 trips. We then followed the buses in the GPS records. Raftaar found more routes and predicted both pickup and arrival more accurately on average. Atlas sometimes gave substantially better advice. Most of the difference in pickup accuracy came from the smaller sample outside the frequent corridors.
 
 [Every forecast and observation](wait-comparison.csv) · [Run Atlas](../README.md#run) · [How Atlas chooses stops](technical-note.md#choosing-between-close-arrivals)

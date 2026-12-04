@@ -13,11 +13,25 @@ flowchart TD
     walks --> planner
     request["Two places and a departure time"] --> planner["Check direct buses and feasible changes"]
     recent["Recent, matching bus reports available at search time"] --> planner
-    planner --> rank["Compare complete journeys, including longer waits when finishes are close"]
+    planner --> exits["At each platform, compare the ride and final walk for each usable line"]
+    exits --> rank["Replay the first suitable bus on past days and compare arrival times across platforms"]
     rank --> api["Walks, waits, rides, arrival and evidence for the recommendation"]
     api --> map["Passenger map"]
     api --> client["Other apps via GET /journeys"]
 ```
+
+## Choosing a platform and an exit together
+
+Suppose two buses leave the same stop. One drops you outside your destination. The other gets you close enough to walk the last five minutes. If the second bus comes ten minutes earlier and both rides take the same time, taking it saves five minutes. A planner that insists on one exit before comparing the buses misses that choice.
+
+Atlas now makes the comparison before it ranks journeys. It keeps the original fixed routes as alternatives.
+
+1. For every reachable platform in the search, find each line’s quickest combination of ride and final walk. A line must lead to an unambiguous exit. For a change, combine choices only when they share the first ride instructions, the transfer platform and the times the passenger can reach it.
+2. Start with the line with the shortest remaining journey. Add lines in order of ride plus final walk. For each list, replay comparable days. Take the first listed bus after the passenger reaches the platform and follow that line to its own exit. A slow bus can make a longer list worse.
+3. Require at least three usable days and at least half of comparable days. To choose a list, compare middle finishes with missing days placed last. Break ties by coverage and then the slower days. For display and comparison with other platforms, use a complete journey in the middle of the observed finishes. This keeps its walk, wait and ride consistent.
+4. Compare those journeys across platforms. Earliest arrival orders by estimated finish. Recommended also weighs walking, transfers and how often we saw a usable bus. If a change relies on a timetable pickup, a direct service seen on at least four in five comparable days can now take priority even with up to five extra minutes on foot, within the existing 10% journey allowance. A matched live pickup keeps its protection.
+
+This search tests progressively longer lists of buses. It can miss a better subset, an unexamined transfer or a street missing from the walking map. It cannot see which bus will come next without a fresh report. [Code](../transit/joint.py) · [Directions returned by the API](api.md) · [Comparison on separate trips](joint-comparison.md)
 
 ## Choosing between close arrivals
 
@@ -38,7 +52,9 @@ The spread is the difference between the middle and the 80th percentile finish. 
 
 Each search can reuse earlier lookups for the same line, platform, passenger readiness times and permitted service windows. This saves repeated work on busy routes. The cache lasts for that search.
 
-### When another bus arrives first
+### Extra suggestions outside the forecast
+
+When the first journey already includes several exits, the map shows those directions together. Otherwise the following older feature can offer extra choices outside the forecast.
 
 A bus to the next street can be useful even if it misses the recommended exit. For a direct recommendation, Atlas checks other direct journeys from that exact boarding platform. It looks for additional lines with historical boarding evidence and a mapped walk from a different exit. Both the final walk and the combined ride and final walk must be within five extra minutes of the original. Atlas shows up to two exits, favouring the ones that add the most new lines. Opening an exit displays its own map and directions. For each extra line Atlas subtracts that ride and the new walk from the original arrival time. This gives the latest boarding time that would match the original estimate. A passenger can use it if that bus arrives first.
 

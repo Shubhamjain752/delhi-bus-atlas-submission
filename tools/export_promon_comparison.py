@@ -32,6 +32,7 @@ def export(ledger, outcomes, checked):
             "options", "arrival", "duration_seconds", "walk_seconds", "wait_seconds", "ride_seconds", "transfers",
         )}
         legs = r.get("legs", [])
+        item["exit_by_route"] = json.dumps(legs[-1].get("exit_by_route", {}), sort_keys=True) if legs else "{}"
         item["platforms"] = " | ".join(f"{leg['from_id']} to {leg['to_id']}" for leg in legs)
         item["lines"] = " | ".join("/".join(a["route"] for a in leg.get("boarding_routes", []))
                                    or leg["route"] for leg in legs)

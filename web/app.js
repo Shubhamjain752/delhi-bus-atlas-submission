@@ -1000,6 +1000,35 @@ function platformArrival(leg) {
   panel.append(action,result);
   return panel;
 }
+function beforeWalking(panel,journey) {
+  // A forecast cannot see a bus the passenger can already see at the origin.
+  // Only offer a listed direct alternative to the very same exit platform.
+  const options=ui.data?.journeys || [];
+  if (journey!==options[0] || journey.transfers || !journey.access_walk_seconds) return;
+  const bus=journey.legs.find(l=>l.mode==="bus");
+  if (!bus) return;
+  const lines=new Set((bus.boarding_routes || []).map(r=>r.route_id));
+  lines.add(bus.route_id);
+  for (const [index,other] of options.entries()) {
+    if (other.transfers || other.access_walk_seconds!==0) continue;
+    const here=other.legs.find(l=>l.mode==="bus");
+    if (!here?.boarding_estimate || here.from.id===bus.from.id || here.to.id!==bus.to.id) continue;
+    const shared=here.boarding_routes.filter(r=>lines.has(r.route_id)).map(r=>r.route);
+    if (!shared.length) continue;
+    const box=element("section","joint-board before-walk");
+    box.append(element("strong",null,"Before you walk to "+bus.from.name),
+      element("p",null,"If you’re already at "+here.from.name+", check for "+shared.join(", ")+
+        ". If one is boarding for "+here.to.name+", you can take it here."),
+      button("See directions from this stop","text-btn",()=>{
+        selectJourney(index);
+        const title=$("details").querySelector("h3");
+        title.tabIndex=-1;
+        title.focus();
+      }));
+    panel.append(box);
+    return;
+  }
+}
 function boardingOptions(panel,journey) {
   const index=ui.data?.journeys?.findIndex(j=>j===journey || j.boarding_options?.includes(journey));
   const main=ui.data?.journeys?.[index];
@@ -1090,6 +1119,7 @@ function details(journey) {
     item.append(icon(key),label+" "+(key==="clock"?waitDuration(value):duration(value)));
     stats.append(item);
   });
+  beforeWalking(panel,journey);
   boardingOptions(panel,journey);
   panel.append(stats);
   otherExitChoices(panel,journey);

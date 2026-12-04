@@ -2,7 +2,9 @@
 
 ## Where to begin
 
-For the December planner, start with [how Atlas compares stops](docs/technical-note.md#choosing-between-close-arrivals) and [the latest comparison](docs/wait-comparison.md). The video and the original November field forecasts describe the competition build.
+For the December planner, start with [how Atlas compares stops](docs/technical-note.md#choosing-a-platform-and-an-exit-together) and [the latest comparison](docs/joint-comparison.md). The video and the original November field forecasts describe the competition build.
+
+When changing boarding advice, check `transit/joint.py`, `transit/boarding_history.py` and `tests/test_joint.py`. A line may have its own exit and final walk. Preserve that choice in the map, API, frozen predictions and replay. Run `python tools/compare_joint.py` for the published figures. Keep 26 October separate because we inspected those errors while choosing the rule.
 
 | Area | Files | What to check |
 | --- | --- | --- |

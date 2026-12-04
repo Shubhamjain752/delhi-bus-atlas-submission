@@ -1,6 +1,14 @@
 # Using the journey API
 
-The repository includes the December changes. To try these examples with this code, [run the planner locally](../README.md#run) and open [the local API guide](http://127.0.0.1:8765/api-guide). The competition recording shows an earlier version.
+Use the [hosted API guide](https://iitboys-delhi-bus-atlas.vercel.app/api-guide) or [run the planner locally](../README.md#run). The competition recording shows an earlier version.
+
+## When different buses need different exits
+
+Start with the first journey. If it includes `boarding_options`, the passenger can take the first suitable bus across the main directions and those alternatives. For each set of directions, read the **last bus leg**. Its `boarding_routes` lists the lines to use, its `to` gives the stop to get off at and the walk that follows leads to the destination. Show these choices together at that platform. If the journey involves a change, the choice applies after the change.
+
+The main arrival is one representative journey from past days. An alternative shows a representative trip for its exit. Switch the complete directions and map together. Adding the alternative walk to the main ride would give the wrong total. The field can be absent or empty. The separate `other_exits` suggestions below are outside the first forecast.
+
+[Try a search with several exits](https://iitboys-delhi-bus-atlas.vercel.app/journeys?from=28.695213%2C77.214096&to=28.682082%2C77.197945&depart=2026-10-26T08%3A35&preference=balanced&limit=5) · [How the planner compares them](technical-note.md#choosing-a-platform-and-an-exit-together)
 
 ## Other buses from the same stop
 

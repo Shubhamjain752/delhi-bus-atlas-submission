@@ -1,0 +1,87 @@
+{
+  "2026-10-26": {
+    "requests_sha256": "3fb93a6f8e88f1c6297d029bc787a6dbc167fa0f97045c25818100e92d714484",
+    "sample": "development",
+    "joint_base": {
+      "forecasts_sha256": "5908910cd6d17b10fcc2b70f01a24b4aff1c8456fce65976c464db984093a24e",
+      "inputs_sha256": "9ae877b3b19ddd6768878cd8e28d64086ddfeb619153cd5c93c603e15ab85908"
+    },
+    "joint_final": {
+      "forecasts_sha256": "673a13846f2eae19ad357d13bb8ef32c102ed8c3a5e37cb87236b38d5c75143a",
+      "inputs_sha256": "f2d6effce39ba91ea9fa6548cf767a52aa1556200b836e29fe3878f0b4ed9417"
+    },
+    "raftaar": {
+      "forecasts_sha256": "372f32669eca719f0f37eaf96d2118ea3e01d2d55beb244a7a8ad5967a56990f",
+      "inputs_sha256": "7f90803ffefc2600b7e57a5d845a7dcbb63f102065d675ecdf7a7d2cdffd8752"
+    },
+    "passages_sha256": "74a18f712f6af21401645139eac1705c4138c43b44d9ace237aa2464a1e076c3"
+  },
+  "2026-10-28": {
+    "requests_sha256": "32a4f44d239d1dcf0e89b618be96ad2f93f25d1f77798d32d642237122c56b5b",
+    "sample": "test",
+    "joint_base": {
+      "forecasts_sha256": "1ca43b2650753cd298cdcacf3bcf39d0db7784550021f44442ecaaec6f769511",
+      "inputs_sha256": "ccca6ad1bbe7546a779170b1e5f91f2866dc0b3c933b45469c5b87f1601cea80"
+    },
+    "joint_final": {
+      "forecasts_sha256": "0460d28c3f404e3e891ac5b2073a6ce1806004204e88d0ed0f481543f34cf11a",
+      "inputs_sha256": "143abef80f29ba4005f461cc12d8316455d979f1c798d5c4fc55c015c691c010"
+    },
+    "raftaar": {
+      "forecasts_sha256": "6f96c473db254d37bb0bbeb3ef568cb675f934dcde9ad7b5fcda6db0069075c4",
+      "inputs_sha256": "5f53f151701b77742ce15f8071e685a1265b5524d537c830cad5e98695e38f8e"
+    },
+    "passages_sha256": "d4c6274b3219ee3d9a6ce3fcb794768472727f68a93c37fc91d39e03621d2e84"
+  },
+  "2026-10-30": {
+    "requests_sha256": "f6b88d508b5927a0ed544493333fdf94fdbbf68ce5b77af8f76c0d7e9f7a8e61",
+    "sample": "test",
+    "joint_base": {
+      "forecasts_sha256": "dd146f017d5ff5762e747931c85bfd69ca5acd15d3011a4b831f84308cd3ca9e",
+      "inputs_sha256": "488ac111541c33ec54d86bcb856faa7f0894a03f8a9ff2e16742e1d35d5e8f74"
+    },
+    "joint_final": {
+      "forecasts_sha256": "cc2d492f17196ef26ecd1c85eda63d3b1bdd47a1cdf309599ce4587d249fc448",
+      "inputs_sha256": "0fd10b085a6e5d94dc2d9d8ae9089a4ed698e5be41207cfce67e44f3f82a6c81"
+    },
+    "raftaar": {
+      "forecasts_sha256": "af5e7f47e1418024d8cb7e862374e4c02fb1cb3bfa1b2ee51710aee2a9ab1f36",
+      "inputs_sha256": "29fa711f2a72f6ce9d872f9c2fce40a9b2894ea1dc22fdab973236ba3fb643bd"
+    },
+    "passages_sha256": "9a33742231fb710e5b8c0ea7ab52b6e9f3fbf2009f38d98f7cbc77545473d19c"
+  },
+  "2026-10-31": {
+    "requests_sha256": "54151de0e9521a8545f13bf2b49e9fde940c12f706fa607a186422db36482281",
+    "sample": "test",
+    "joint_base": {
+      "forecasts_sha256": "8a1190be753836329fafa4f45b60f33beeeb7b819bd7f46489d1caf87604065a",
+      "inputs_sha256": "ef1a3d5fe973cce09ab995d7cf89207752d636b79943250c8e279d52391d3f57"
+    },
+    "joint_final": {
+      "forecasts_sha256": "dc1ab853dd9b0897383413d57f2f5704f9497fe610e16dc610f704e9ade606a8",
+      "inputs_sha256": "a58cb35816343c9a4090ce94d385e33405276ac66174218afe69a6d4050210dd"
+    },
+    "raftaar": {
+      "forecasts_sha256": "1eb1395d42750dcc19777da8de422e075a055e14ed69b0e8355b25d209aced56",
+      "inputs_sha256": "5678975b73ff5c1ed798080035e1c8aed4c5298c47ed9403e4f509ea09ced134"
+    },
+    "passages_sha256": "35c1f0ca78f440da5f2b53230c26dd4ea891f62f42e7bdf50b61c16ababbe160"
+  },
+  "2026-12-03": {
+    "requests_sha256": "76333f70dcee99dac2cc113582a0774e5e8567ad7c669331a2bef19ae381b9e1",
+    "sample": "test",
+    "joint_base": {
+      "forecasts_sha256": "fd59495dd02e6e1feb13e1598e90f94a53b85700f4473aaca246bd4079149ae1",
+      "inputs_sha256": "a41ac9bd93dd87a8d1b0409678c821d3597d42d750ea6644c31c1630efca408d"
+    },
+    "joint_final": {
+      "forecasts_sha256": "9cb259bbc8b2020549d5aa078eb54384d77ad4f4ae3c6d3ca1af96bae69d9d9c",
+      "inputs_sha256": "d22d2777502600e7bfed9046a9f956ef21a2afc9aaa7204f1339bf0da9ea404d"
+    },
+    "raftaar": {
+      "forecasts_sha256": "731781205f984c46238cf4ee19a6343c7111b13297896dc231d6e431e8a5507a",
+      "inputs_sha256": "31f967441a0eeb66c316fad1cfc71467d0dadf44af9fab4ad5671cec458909a9"
+    },
+    "passages_sha256": "5c450b2ab5aaf8fac8d0663bbeaf6ce7330a9f2285d7024837af092bd66061c1"
+  }
+}
