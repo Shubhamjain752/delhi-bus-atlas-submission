@@ -12,6 +12,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .preferences import EXTRA_WALK_SECONDS
+from .joint import Line, choose
 
 
 WINDOW = 90 * 60
@@ -112,6 +113,8 @@ class BoardingForecast:
         self.group_cache = {}
         self.pickup_cache = {}
         self.passage_cache = {}
+        self.platforms = None
+        self.branches = {}
         self.preferred_pickup = None
         self.preferred_connection = None
         self.shorter_wait = None
@@ -221,9 +224,11 @@ class BoardingForecast:
         self.group_cache[key] = base, alternatives
         return alternatives if other_lines else base
 
-    def rank(self, ranked):
+    def rank(self, ranked, *, joint=False):
         if not len(self.days) or not ranked:
             return ranked
+        # A partial journey with no mapped final walk cannot compare exits.
+        self.platforms = {} if joint else None
         # The timetable search already bounds transfer enumeration. A delay
         # applied to an early choice can make any retained later choice viable.
         results = [self.estimate(entry) for entry in ranked]
@@ -248,9 +253,15 @@ class BoardingForecast:
                 if details and details[1] and details[1][0]:
                     results.append(alternative)
                     replaced = True
+        if self.platforms:
+            for entry in self.platform_choices():
+                results.append(entry)
+                replaced = True
+        self.platforms = None
         if not replaced:
             return ranked
-        ordered = sorted((result for result in results if result is not None), key=lambda entry: entry[0])
+        ordered = sorted((result for result in results if result is not None),
+                         key=lambda entry: (entry[0], id(entry[1]) not in self.branches))
         # A line group is one passenger instruction even when several scheduled
         # lines originally led to it. Exact boarding and exit platforms matter.
         unique, seen = [], set()
@@ -261,11 +272,99 @@ class BoardingForecast:
                 key = tuple((self.q.r.patterns[r.pid].stops[i], self.q.r.patterns[r.pid].stops[j],
                              frozenset(leg["routes"]) if leg else (r.pid, r.trip, r.departures[i]))
                             for (r,i,j),leg in zip(item[1],info[1]))
+                if id(item) in self.branches:
+                    key += (("multiple exits",),)
                 if key in seen:
                     continue
                 seen.add(key)
             unique.append(entry)
         return unique
+
+    def collect_platform(self, access, transfer, prefix, ready, board, walk, routes, models, times):
+        """Pool final buses only when the passenger reaches exactly the same platform.
+
+        For transfers the first instruction, first platforms and day-by-day
+        readiness must agree. The second bus can use a different final stop.
+        """
+        feeder = ()
+        if prefix:
+            names, departures, choices, refs = prefix[0]
+            feeder = (tuple((rid, refs[rid][0].pid, *refs[rid][1:]) for rid in names),
+                      departures.tobytes(), choices.tobytes(), transfer["seconds"])
+        key = board, access["seconds"], feeder, ready.tobytes()
+        pool = self.platforms.setdefault(key, {})
+        for rid in routes:
+            ride, i, j = models[rid]
+            stop = self.q.r.patterns[ride.pid].stops[j]
+            tail = ride.arrivals[j] - ride.departures[i] + walk["seconds"]
+            candidate = Line(rid, stop, tail, walk["seconds"], times[rid],
+                             (access, transfer, prefix, walk, models[rid]))
+            old = pool.get((rid, stop))
+            if old is None or candidate.tail < old.tail:
+                pool[rid, stop] = candidate
+
+    def platform_choices(self):
+        for pool in self.platforms.values():
+            if len({line.route for line in pool.values()}) < 2:
+                continue
+            policy = choose(pool.values(), self.q.horizon)
+            if policy is None:
+                continue
+            valid = np.flatnonzero(policy.winner >= 0)
+            ordered = valid[np.argsort(policy.finish[valid], kind="stable")]
+            by_exit = {}
+            for day in ordered:
+                stop = policy.lines[policy.winner[day]].stop
+                by_exit.setdefault(stop, []).append(day)
+            # A passenger can only follow a line number if it leads to one
+            # unambiguous exit, including when two operators share the label.
+            exits = {}
+            for line in policy.lines:
+                exits.setdefault(self.q.r.routes[line.route][0], set()).add(line.stop)
+            if any(len(stops) > 1 for stops in exits.values()):
+                continue
+            if len(policy.lines) < 2:
+                continue
+            middle = ordered[(len(ordered)-1)//2]
+            main_stop = policy.lines[policy.winner[middle]].stop
+            alternatives = []
+            for stop, days in by_exit.items():
+                typical = middle if stop == main_stop else days[(len(days)-1)//2]
+                line = policy.lines[policy.winner[typical]]
+                access, transfer, prefix, walk, _ = line.template
+                refs = {r.route: r.template[-1] for r in policy.lines if r.stop == stop}
+                rides, details = [], []
+                for names, departures, choices, models in prefix:
+                    ride, info = self.historical_leg(names, models, names[int(choices[typical])],
+                                                     int(departures[typical]), len(valid))
+                    rides.append(ride)
+                    details.append(info)
+                ride, info = self.historical_leg(list(refs), refs, line.route,
+                                                 int(line.times[typical]), len(days))
+                rides.append(ride)
+                details.append(info)
+                item = access, rides, transfer, walk
+                finish = int(policy.finish[typical])
+                sample = ordered if stop == main_stop else days
+                evidence = dict(source=SOURCE, witnessed_days=len(sample), eligible_days=len(self.days),
+                                typical_arrival=self.q.stamp(finish), cautious_arrival=None)
+                if len(sample) >= ceil(.8*len(self.days)):
+                    k = ceil(.8*len(sample))-1
+                    slow = int(policy.finish[sample[k]])
+                    pickups = sorted(int(prefix[0][1][d] if prefix else policy.lines[policy.winner[d]].times[d])
+                                     - self.q.start - access["seconds"] for d in sample)
+                    evidence.update(cautious_arrival=self.q.stamp(slow),
+                                    typical_wait_seconds=pickups[(len(sample)-1)//2],
+                                    cautious_wait_seconds=pickups[k], arrival_spread_seconds=slow-finish)
+                self.details[id(item)] = evidence, details
+                if stop == main_stop:
+                    walking = access["seconds"] + walk["seconds"] + (transfer["seconds"] if transfer else 0)
+                    primary = ((finish, walking), item)
+                else:
+                    alternatives.append(item)
+            if alternatives:
+                self.branches[id(primary[1])] = alternatives
+            yield primary
 
     def line_passages(self, route, stop, ready, windows, window=WINDOW):
         """Reuse identical lookups within this query, including day-specific transfer times."""
@@ -294,14 +393,19 @@ class BoardingForecast:
             routes, windows, models = self.group(ride, i, j, other_lines=(n == 0 and other_first_lines))
             first = np.full(len(self.days),NO_BUS,dtype="i4")
             choice = np.zeros(len(self.days),dtype="i4")
+            line_times = {}
             def service_passes(window):
                 for ri, rid in enumerate(routes):
                     times = self.line_passages(rid, p.stops[i], ready, windows, window)
+                    line_times[rid] = times
                     take = times < first
                     first[take], choice[take] = times[take], ri
             service_passes(WINDOW)
             if n == 0 and np.count_nonzero(first < NO_BUS) < max(3,ceil(len(self.days)/2)):
                 service_passes(180*60)
+            if self.platforms is not None and n == len(rides)-1 and routes:
+                self.collect_platform(access, transfer, tuple(simulations), ready, p.stops[i],
+                                      exit_walk, routes, models, line_times)
             durations = [ref.arrivals[b]-ref.departures[a] for ref,a,b in (models[r] for r in routes)]
             dep = first
             available &= dep < NO_BUS
@@ -479,6 +583,8 @@ class BoardingForecast:
         candidates = []
         for cost, item in ranked:
             _, rides, _, walk = item
+            if id(item) in self.branches:
+                continue
             if len(rides) != 1 or walk["seconds"] > walk_limit:
                 continue
             ride, board, exit_index = rides[0]

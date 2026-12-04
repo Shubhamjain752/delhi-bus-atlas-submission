@@ -1138,6 +1138,14 @@
             "type": "array",
             "title": "Legs"
           },
+          "boarding_options": {
+            "items": {
+              "$ref": "#/components/schemas/JourneySteps"
+            },
+            "type": "array",
+            "title": "Boarding Options",
+            "description": "Additional exits already included in this journey's forecast. At the final boarding platform, take the first eligible line across the main journey and these branches. Follow the exit and walk for that line. Each branch illustrates a complete historical scenario."
+          },
           "boarding_status": {
             "type": "string",
             "const": "only_if_bus_is_present",
@@ -1472,6 +1480,14 @@
             },
             "type": "array",
             "title": "Legs"
+          },
+          "boarding_options": {
+            "items": {
+              "$ref": "#/components/schemas/JourneySteps"
+            },
+            "type": "array",
+            "title": "Boarding Options",
+            "description": "Additional exits already included in this journey's forecast. At the final boarding platform, take the first eligible line across the main journey and these branches. Follow the exit and walk for that line. Each branch illustrates a complete historical scenario."
           }
         },
         "type": "object",
@@ -1733,6 +1749,123 @@
           "source"
         ],
         "title": "JourneyResult"
+      },
+      "JourneySteps": {
+        "properties": {
+          "departure": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departure",
+            "description": "Requested time to leave the origin."
+          },
+          "arrival": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Arrival",
+            "description": "Estimated arrival at the destination after the final walk."
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "title": "Duration Seconds",
+            "description": "Sum of walk, wait and ride seconds."
+          },
+          "transfers": {
+            "type": "integer",
+            "title": "Transfers"
+          },
+          "recommendation_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "better_supported_pickup",
+                  "earlier_with_history",
+                  "shorter_historical_wait"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendation Reason"
+          },
+          "reliability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JourneyEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "walk_seconds": {
+            "type": "integer",
+            "title": "Walk Seconds"
+          },
+          "access_walk_seconds": {
+            "type": "integer",
+            "title": "Access Walk Seconds",
+            "description": "Origin to first boarding platform. Zero when already there."
+          },
+          "transfer_walk_seconds": {
+            "type": "integer",
+            "title": "Transfer Walk Seconds"
+          },
+          "egress_walk_seconds": {
+            "type": "integer",
+            "title": "Egress Walk Seconds",
+            "description": "Final alighting platform to destination."
+          },
+          "wait_seconds": {
+            "type": "integer",
+            "title": "Wait Seconds"
+          },
+          "ride_seconds": {
+            "type": "integer",
+            "title": "Ride Seconds"
+          },
+          "legs": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Walk"
+                },
+                {
+                  "$ref": "#/components/schemas/Wait"
+                },
+                {
+                  "$ref": "#/components/schemas/Bus"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "mode",
+                "mapping": {
+                  "bus": "#/components/schemas/Bus",
+                  "wait": "#/components/schemas/Wait",
+                  "walk": "#/components/schemas/Walk"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Legs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "departure",
+          "arrival",
+          "duration_seconds",
+          "transfers",
+          "walk_seconds",
+          "access_walk_seconds",
+          "transfer_walk_seconds",
+          "egress_walk_seconds",
+          "wait_seconds",
+          "ride_seconds",
+          "legs"
+        ],
+        "title": "JourneySteps"
       },
       "NearbyAlightingOption": {
         "properties": {

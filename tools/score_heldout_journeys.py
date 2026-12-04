@@ -34,7 +34,15 @@ def eligible_lines(leg):
     """Score precisely the route IDs the rider was told they could board."""
     ids = {int(leg["route_id"])}
     ids.update(int(item["route_id"]) for item in leg.get("boarding_routes", []))
+    ids.update(int(route) for route in leg.get("exit_by_route", {}))
     return sorted(ids)
+
+
+def observation_keys(leg):
+    for route in eligible_lines(leg):
+        branch = leg.get("exit_by_route", {}).get(str(route), {})
+        yield route, int(leg["board"])
+        yield route, int(branch.get("alight", leg["alight"]))
 
 
 def arrivals_by_time(visits, routes, board):
@@ -77,8 +85,10 @@ def follow(journey, visits, start, horizon, check, margin=90, allow_traced_branc
     report = {'legs': []}
     for i, leg in enumerate(journey['legs']):
         if i:
-            ready_lo += journey['transfer_walk_seconds'] + margin
-            ready_hi += journey['transfer_walk_seconds'] + margin
+            walk = (journey['transfer_walks'][i-1] if 'transfer_walks' in journey
+                    else journey['transfer_walk_seconds'])
+            ready_lo += walk + margin
+            ready_hi += walk + margin
         route, board, alight = (int(leg[k]) for k in ('route_id','board','alight'))
         rec = {'route_id': str(route), 'board': str(board), 'alight': str(alight),
                'ready_lower': ready_lo, 'ready_upper': ready_hi}
@@ -99,7 +109,8 @@ def follow(journey, visits, start, horizon, check, margin=90, allow_traced_branc
                     break
                 continue
             early = datetime.fromtimestamp(hit.upper, IST).hour < 4
-            branch = check(actual_route, board, alight, hit.minute, early)
+            option = leg.get("exit_by_route", {}).get(str(actual_route), {})
+            branch = check(actual_route, board, int(option.get("alight", alight)), hit.minute, early)
             if branch == 'cannot_board':
                 continue
             if selected and hit.track == selected[0][0].track:
@@ -115,6 +126,11 @@ def follow(journey, visits, start, horizon, check, margin=90, allow_traced_branc
         if not selected:
             return {**report, 'status': 'no_witnessed_pickup_within_horizon'}
         first, branch, route = selected[0]
+        option = leg.get("exit_by_route", {}).get(str(route))
+        if option:
+            assert i == len(journey["legs"])-1
+            alight = int(option["alight"])
+            rec.update(alight=str(alight), exit_walk_seconds=option["walk"])
         rec["route_id"] = str(route)
         boards = visits.get((route, board), ())
         rec.update(board_lower=first.lower or None, board_upper=first.upper)
@@ -136,7 +152,7 @@ def follow(journey, visits, start, horizon, check, margin=90, allow_traced_branc
         if branch == 'ambiguous':
             rec['branch_resolved_by_same_track_exit'] = True
         ready_lo, ready_hi = observed_exit.lower, observed_exit.upper
-    last_walk = journey['egress_walk_seconds']
+    last_walk = report['legs'][-1].get('exit_walk_seconds', journey['egress_walk_seconds'])
     finish_lo, finish_hi = ready_lo + last_walk, ready_hi + last_walk
     middle = (finish_lo + finish_hi) / 2
     return {**report, 'status': 'complete', 'arrival_lower': finish_lo, 'arrival_upper': finish_hi,
@@ -150,8 +166,8 @@ def score(rows, index_dir, router, horizon_hours, margin):
         day = datetime.fromtimestamp(epoch(case['depart']), IST).date()
         dated[day].append(case)
     for day, cases in sorted(dated.items()):
-        wanted = {(route, int(leg[k])) for case in cases for j in case['journeys']
-                  for leg in j['legs'] for route in eligible_lines(leg) for k in ('board', 'alight')}
+        wanted = {key for case in cases for j in case['journeys']
+                  for leg in j['legs'] for key in observation_keys(leg)}
         visits = read_visits(index_dir/(day.isoformat() + '.npz'), wanted)
         check = branch_checker(router, day)
         midnight_after = int(datetime.combine(day + timedelta(days=1), datetime.min.time(), IST).timestamp())

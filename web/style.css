@@ -1369,6 +1369,12 @@ h2 {
   .feed-status {max-width:108px}
   .feed-status .ico {display:none}
 }
+.joint-board { margin:12px 0 16px; padding:14px; background:#f0f5ff; border-radius:12px; }
+.joint-board p { margin:6px 0 12px; line-height:1.45; }
+.joint-line { display:block; width:100%; min-height:44px; padding:10px 12px; margin:6px 0;
+  border:1px solid #b8c6db; border-radius:8px; background:white; color:#192c4d;
+  text-align:left; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
+.joint-line[aria-pressed=true] { border-color:#4045a0; box-shadow:inset 3px 0 #4045a0; font-weight:650; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     scroll-behavior:auto!important;

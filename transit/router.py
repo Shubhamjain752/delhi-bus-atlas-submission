@@ -785,7 +785,7 @@ class _Query:
         ranked = sorted(self.itineraries.values(),key=lambda v:v[0])
         alert_choices = ranked
         if self.boarding_forecast:
-            revised = self.boarding_forecast.rank(ranked)
+            revised = self.boarding_forecast.rank(ranked, joint=True)
             if revised is not ranked:
                 # Compare just-due buses with the revised feasible arrivals
                 # shown to the passenger. Keep all original fallbacks otherwise.
@@ -823,6 +823,11 @@ class _Query:
                 if direct:
                     selected[-1] = direct
         plans = [self.render_feasible(item) for _,item in selected]
+        if self.boarding_forecast:
+            for plan, (_, item) in zip(plans, selected):
+                branches = self.boarding_forecast.branches.get(id(item))
+                if branches:
+                    plan["boarding_options"] = [self.render_feasible(branch) for branch in branches]
         warnings = []
         if not plans and (not access or not egress):
             warnings.append("No mapped walking connection to a serviced stop within the endpoint walking limit.")
@@ -834,7 +839,7 @@ class _Query:
         platform_options = self.nearby_platform_options(unverified) if not plans or plans[0]["transfers"] else []
         result = self.result(plans,warnings,alerts,platform_options)
         if plans:
-            if self.boarding_forecast and self.preference == "balanced":
+            if self.boarding_forecast and self.preference == "balanced" and not plans[0].get("boarding_options"):
                 result["other_exits"] = [
                     alternative_exit(plans[0], self.render_feasible(item), routes)
                     for item, routes in self.boarding_forecast.other_exits(plans[0], ranked)

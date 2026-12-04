@@ -96,6 +96,9 @@ def forecast(router, model, case, *, diagnose_empty=False):
                         "boarding_routes": [{"route": r["route"], "route_id": r["route_id"]}
                                             for r in bus.get("boarding_routes", [])]}
                        for bus in buses]
+        if first.get("boarding_options"):
+            from tools.freeze_journey_holdout import compact
+            row["legs"][-1]["exit_by_route"] = compact(first)["legs"][-1]["exit_by_route"]
         row["fastest_returned_seconds"] = min(j["duration_seconds"] for j in result["journeys"])
         if case["cohort"] == "readme":
             row["alternatives"] = [{"duration_seconds": j["duration_seconds"], "arrival": j["arrival"],

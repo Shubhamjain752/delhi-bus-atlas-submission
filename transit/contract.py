@@ -188,7 +188,7 @@ class Bus(Leg):
     same_platform_services: list[PlatformService] = Field(default_factory=list, description="Other direct lines serving the same boarding and alighting platforms. One eligible departure per line within 30 minutes of the passenger’s ready time.")
 
 
-class Itinerary(BaseModel):
+class JourneySteps(BaseModel):
     departure: AwareDatetime = Field(description="Requested time to leave the origin.")
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
@@ -202,6 +202,13 @@ class Itinerary(BaseModel):
     wait_seconds: int
     ride_seconds: int
     legs: list[Annotated[Walk | Wait | Bus, Field(discriminator="mode")]]
+
+
+class Itinerary(JourneySteps):
+    boarding_options: list[JourneySteps] = Field(default_factory=list, description=(
+        "Additional exits already included in this journey's forecast. At the final boarding platform, "
+        "take the first eligible line across the main journey and these branches. Follow the exit and "
+        "walk for that line. Each branch illustrates a complete historical scenario."))
 
 
 class SearchLimits(BaseModel):

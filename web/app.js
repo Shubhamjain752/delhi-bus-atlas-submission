@@ -725,6 +725,12 @@ function choices() {
     }
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
+    if (journey.boarding_options?.length) {
+      const count=[journey,...journey.boarding_options].reduce((n,trip)=>
+        n+trip.legs.filter(l=>l.mode==="bus").at(-1).boarding_routes.length,0);
+      choice.append(element("div","choice-boarding",count+" possible lines "+
+        (journey.transfers?"after the change":"from this stop")+". Open directions to see where to get off each bus."));
+    }
     if (journey.recommendation_reason==="shorter_historical_wait") {
       const first=options[0];
       const pickup=trip=>trip.legs.find(leg=>leg.mode==="bus");
@@ -994,6 +1000,30 @@ function platformArrival(leg) {
   panel.append(action,result);
   return panel;
 }
+function boardingOptions(panel,journey) {
+  const index=ui.data?.journeys?.findIndex(j=>j===journey || j.boarding_options?.includes(journey));
+  const main=ui.data?.journeys?.[index];
+  if (!main?.boarding_options?.length) return;
+  const group=element("section","joint-board");
+  const last=trip=>trip.legs.filter(l=>l.mode==="bus").at(-1);
+  group.append(element("strong",null,"At "+last(main).from.name+", take the first of these buses"),
+    element("p",null,"Choose the line you board to see your stop and final walk. The map and times show one example for that choice."));
+  for (const trip of [main,...main.boarding_options]) {
+    const bus=last(trip);
+    const lines=bus.boarding_routes.map(line=>line.route).join(", ");
+    const walk=trip.egress_walk_seconds?"Walk "+waitDuration(trip.egress_walk_seconds):"Destination at this stop";
+    const pick=button(lines+" → "+bus.to.name+" · "+walk,"joint-line",()=>{
+      details(trip);
+      showRoute(trip);
+      const title=$("details").querySelector("h3");
+      title.tabIndex=-1;
+      title.focus();
+    });
+    pick.setAttribute("aria-pressed",String(trip===journey));
+    group.append(pick);
+  }
+  panel.append(group);
+}
 function otherExitChoices(panel,journey) {
   const choices=ui.data?.other_exits || [];
   if (!choices.length) return;
@@ -1057,6 +1087,7 @@ function details(journey) {
     item.append(icon(key),label+" "+(key==="clock"?waitDuration(value):duration(value)));
     stats.append(item);
   });
+  boardingOptions(panel,journey);
   panel.append(stats);
   otherExitChoices(panel,journey);
   const evidence=journey.reliability;

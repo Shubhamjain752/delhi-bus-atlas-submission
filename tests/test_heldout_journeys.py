@@ -29,6 +29,18 @@ def seen(track, lower, upper):
 
 
 class HeldoutJourneys(unittest.TestCase):
+    def test_follow_first_line_to_its_own_exit_and_include_its_walk(self):
+        journey = fixture()
+        journey["legs"][0]["exit_by_route"] = {"3": {"alight": "14", "walk": 120}}
+        visits = {(1, 10): [seen(5, 1100, 1120)], (1, 11): [seen(5, 1400, 1410)],
+                  (3, 10): [seen(6, 1070, 1080)], (3, 14): [seen(6, 1200, 1210)]}
+        check = lambda route, board, exit_id, *_: "serves" if (route, exit_id) in {(1,11),(3,14)} else "cannot_board"
+        result = follow(journey, visits, 1000, 2000, check)
+        self.assertEqual(result["legs"][0]["alight"], "14")
+        self.assertEqual(result["arrival_lower"], 1320)
+        del visits[3,14]
+        self.assertEqual(follow(journey, visits, 1000, 2000, check)["status"], "same_bus_exit_unobserved")
+
     def group(self, visits):
         journey = fixture()
         journey["legs"][0]["boarding_routes"] = [{"route_id": "1"}, {"route_id": "3"}]

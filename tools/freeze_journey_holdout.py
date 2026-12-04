@@ -94,6 +94,16 @@ def compact(journey):
                    for l in journey["legs"] if l["mode"] == "bus"]
     if row["duration_seconds"] != sum(row[k] for k in ("walk_seconds", "wait_seconds", "ride_seconds")):
         raise ValueError("Inconsistent journey duration")
+    for branch in journey.get("boarding_options", []):
+        final = row["legs"][-1]
+        bus = [leg for leg in branch["legs"] if leg["mode"] == "bus"][-1]
+        assert bus["from"]["id"] == final["board"]
+        exits = final.setdefault("exit_by_route", {})
+        for line in bus["boarding_routes"]:
+            rid = str(line["route_id"])
+            assert rid not in exits and all(str(r["route_id"]) != rid for r in final["boarding_routes"])
+            exits[rid] = dict(alight=bus["to"]["id"], name=bus["to"]["name"],
+                              walk=branch["egress_walk_seconds"], route=line["route"])
     return row
 
 
