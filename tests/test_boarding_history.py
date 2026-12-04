@@ -45,6 +45,7 @@ class BoardingHistoryTest(unittest.TestCase):
 
     def test_other_exits_require_the_same_platform_a_new_line_and_a_short_final_walk(self):
         forecast = BoardingForecast.__new__(BoardingForecast)
+        forecast.branches = {}
         forecast.details = {}
         patterns = []
         forecast.q = SimpleNamespace(r=SimpleNamespace(patterns=patterns))
@@ -81,6 +82,30 @@ class BoardingHistoryTest(unittest.TestCase):
             self.assertEqual(lookup(np.array([28831]), 60), NO_BUS)
             windows["1"] = [(29000, 86400)]
             self.assertEqual(lookup(28800), 30030)
+
+    def test_well_observed_direct_bus_can_replace_a_timetable_change(self):
+        forecast = BoardingForecast.__new__(BoardingForecast)
+        forecast.q = SimpleNamespace(preference="balanced", limit=3, start=0)
+        ride = SimpleNamespace(position_anchor=None, board_source=["timetable"])
+        change = ({}, [(ride, 0, 1)] * 2, {}, {})
+        direct = ({}, [(ride, 0, 1)], None, {})
+        first = ((1500, 60), change)
+        history = dict(source=SOURCE, witnessed_days=8, eligible_days=10)
+        forecast.details = {id(change): (dict(source="timetable_fallback"), []),
+                            id(direct): (history, [dict(routes=["1"])])}
+
+        def winner(arrival=1610, walk=200):
+            entries = [first, ((arrival, walk), direct)]
+            return forecast.prefer_evidence(entries, entries)[0][1]
+
+        self.assertIs(winner(), direct)
+        self.assertIs(winner(arrival=1651), change)
+        self.assertIs(winner(walk=361), change)
+        history["witnessed_days"] = 7
+        self.assertIs(winner(), change)
+        history["witnessed_days"] = 10
+        ride.board_source[0] = "live"
+        self.assertIs(winner(), change)
 
     def test_close_finishes_offer_a_wait_alternative_without_replacing_the_recommendation(self):
         forecast = BoardingForecast.__new__(BoardingForecast)

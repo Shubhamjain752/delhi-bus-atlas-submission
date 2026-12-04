@@ -29,6 +29,18 @@ def seen(track, lower, upper):
 
 
 class HeldoutJourneys(unittest.TestCase):
+    def test_each_change_uses_its_own_walk_and_the_final_line_uses_its_own_exit(self):
+        journey = fixture(True)
+        journey.update(transfer_walks=[10, 80], transfer_walk_seconds=90)
+        journey["legs"].append(dict(route_id="3", board="14", alight="15",
+                                    exit_by_route={"4": dict(alight="16", walk=100)}))
+        visits = {(1, 10): [seen(1, 1100, 1110)], (1, 11): [seen(1, 1200, 1210)],
+                  (2, 12): [seen(2, 1320, 1330)], (2, 13): [seen(2, 1400, 1410)],
+                  (4, 14): [seen(3, 1590, 1600)], (4, 16): [seen(3, 1700, 1710)]}
+        hit = follow(journey, visits, 1000, 2000, lambda *_: "serves")
+        self.assertEqual([l["ready_upper"] for l in hit["legs"]], [1060, 1310, 1580])
+        self.assertEqual((hit["arrival_lower"], hit["arrival_upper"]), (1800, 1810))
+
     def test_follow_first_line_to_its_own_exit_and_include_its_walk(self):
         journey = fixture()
         journey["legs"][0]["exit_by_route"] = {"3": {"alight": "14", "walk": 120}}

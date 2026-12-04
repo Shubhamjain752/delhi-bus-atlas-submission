@@ -697,7 +697,14 @@ class BoardingForecast:
             ride, board, _ = item[1][0]
             anchored = ride.position_anchor or ride.board_source[board] == "live"
             supported = info and (info[0]["source"] == SOURCE or (info[0]["source"] == MIXED and info[1][0]))
-            if not (anchored or supported) or len(item[1]) > len(first[1]) or cost[1] > first_cost[1]+120:
+            # A modest walk can remove a transfer and the risk of waiting for
+            # an unobserved first bus. Keep the same whole-trip time ceiling.
+            regular_direct = (len(first[1]) > 1 and len(item[1]) == 1 and info
+                              and info[0]["source"] == SOURCE
+                              and info[0].get("eligible_days", 0) > 0
+                              and 5 * info[0].get("witnessed_days", 0) >= 4 * info[0]["eligible_days"])
+            walk_allowance = EXTRA_WALK_SECONDS if regular_direct else 120
+            if not (anchored or supported) or len(item[1]) > len(first[1]) or cost[1] > first_cost[1]+walk_allowance:
                 continue
             allowance = slack
             if (cost[0] > first_cost[0]+slack and cost[1] == first_cost[1] and info and info[1]

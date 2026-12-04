@@ -1006,13 +1006,16 @@ function boardingOptions(panel,journey) {
   if (!main?.boarding_options?.length) return;
   const group=element("section","joint-board");
   const last=trip=>trip.legs.filter(l=>l.mode==="bus").at(-1);
+  const trips=[main,...main.boarding_options];
   group.append(element("strong",null,"At "+last(main).from.name+", take the first of these buses"),
-    element("p",null,"Choose the line you board to see your stop and final walk. The map and times show one example for that choice."));
-  for (const trip of [main,...main.boarding_options]) {
+    element("p",null,"Select your bus to see where to get off and how to walk from there. Times are examples from past journeys."));
+  for (const trip of trips) {
     const bus=last(trip);
-    const lines=bus.boarding_routes.map(line=>line.route).join(", ");
+    const lines=[...new Set(bus.boarding_routes.map(line=>line.route))].join(", ");
     const walk=trip.egress_walk_seconds?"Walk "+waitDuration(trip.egress_walk_seconds):"Destination at this stop";
-    const pick=button(lines+" → "+bus.to.name+" · "+walk,"joint-line",()=>{
+    const repeated=trips.some(t=>last(t).to.name===bus.to.name && last(t).to.id!==bus.to.id);
+    const exit=bus.to.name+(repeated?" (stop "+bus.to.id+")":"");
+    const pick=button(lines+" → "+exit+" · "+walk,"joint-line",()=>{
       details(trip);
       showRoute(trip);
       const title=$("details").querySelector("h3");
@@ -1093,6 +1096,12 @@ function details(journey) {
   const evidence=journey.reliability;
   if (evidence?.source==="gps_passage_history") {
     let description="On "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days, GPS saw a bus at each place you would board.";
+    if (journey.boarding_options?.length) {
+      description="The main estimate covers all the buses listed above. On "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days, GPS saw a suitable bus at each boarding stop.";
+    } else if (ui.data?.journeys?.some(j=>j.boarding_options?.includes(journey))) {
+      description="This exit was the one to use on "+evidence.witnessed_days+" of "+evidence.eligible_days+" comparable days when we followed the first suitable bus in the GPS records.";
+      if (evidence.witnessed_days===1) description+=" Its times come from just one day.";
+    }
     if (Number.isFinite(evidence.cautious_wait_seconds)) description+=" The usual first wait was "+duration(evidence.typical_wait_seconds)+". On at least four in five of those days, a suitable bus appeared within "+duration(evidence.cautious_wait_seconds)+" of reaching the stop.";
     if (evidence.cautious_arrival) description+=" Using the estimated walks and rides, about four in five of those trips would finish by "+arrivalText(journey.departure,evidence.cautious_arrival)+".";
     panel.append(element("p","leg-source",description));
