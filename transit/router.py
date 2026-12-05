@@ -259,16 +259,22 @@ class Router:
     def between_nearby_stops(self, origin, destination, depart, **options):
         """A separate platform-to-platform example when either outside walk is unknown.
 
-        The rider supplies their own access. Fifteen minutes is an explicit
-        what-if clock. It is never added as a walking estimate or scored as a trip.
+        The rider supplies their own access. The assumed ready time is never
+        added as a walking estimate or scored as a complete trip.
         """
-        radius = min(800, options.get("max_walk_m", 1100))
-        if radius <= 0:
-            return None
-        ready = local(depart) + timedelta(minutes=15)
+        limit = min(1100, options.get("max_walk_m", 1100))
+        if limit > 0:
+            result = self._stop_example(origin, destination, depart, min(800, limit), 15, options)
+            if result or limit <= 800:
+                return result
+            return self._stop_example(origin, destination, depart, limit, 20, options)
+        return None
+
+    def _stop_example(self, origin, destination, depart, radius, minutes, options):
+        ready = local(depart) + timedelta(minutes=minutes)
         opts = dict(options, limit=1, preference="earliest", allow_estimated_walks=False)
         opts.setdefault("asof", depart)
-        opts["horizon_seconds"] = max(0, opts.get("horizon_seconds", 14400)-900)
+        opts["horizon_seconds"] = max(0, opts.get("horizon_seconds", 14400)-minutes*60)
         query = _Query(self, ready, opts)
         # Each platform is a possible start/end in its own right. Only
         # the intervening bus rides, waits and mapped transfers are returned.

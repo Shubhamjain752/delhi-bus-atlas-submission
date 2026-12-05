@@ -191,6 +191,19 @@ class MultiChange(unittest.TestCase):
         self.assertIsNone(r.between_nearby_stops(result["origin"], result["destination"], when,
                                                 max_transfers=1))
 
+    def test_stop_only_retry_respects_a_smaller_limit_and_keeps_the_original_clock(self):
+        r = self.make()
+        when = datetime(2026,10,15,7,39,tzinfo=IST)
+        result = r.journeys("28.609,77.20","28.609,77.28",when)
+        self.assertFalse(result["journeys"])
+        args = result["origin"],result["destination"],when
+        self.assertIsNone(r.between_nearby_stops(*args,max_walk_m=950))
+        self.assertIsNone(r.between_nearby_stops(*args,horizon_seconds=45*60))
+        option = r.between_nearby_stops(*args)
+        self.assertEqual(option["ready_at"],"2026-10-15T07:59:00+05:30")
+        self.assertGreater(option["origin_gap_m"],950)
+        self.assertNotIn("arrival",option)
+
     def test_history_carries_each_walk_and_arrival_into_the_next_pickup(self):
         from test_boarding_history import history
         def numbered(data):

@@ -2024,7 +2024,7 @@
             "type": "string",
             "format": "date-time",
             "title": "Ready At",
-            "description": "Assume the rider reaches the boarding platform 15 minutes after the search departure. Access is unverified."
+            "description": "Illustrative time to be at the platform, 15 minutes after departure or 20 in the wider search. Access is unverified."
           },
           "origin_gap_m": {
             "type": "integer",

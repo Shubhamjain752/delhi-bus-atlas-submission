@@ -311,7 +311,7 @@ class AlternativeExit(BaseModel):
 
 
 class NearbyStopService(BaseModel):
-    ready_at: AwareDatetime = Field(description="Assume the rider reaches the boarding platform 15 minutes after the search departure. Access is unverified.")
+    ready_at: AwareDatetime = Field(description="Illustrative time to be at the platform, 15 minutes after departure or 20 in the wider search. Access is unverified.")
     origin_gap_m: int = Field(ge=0, description="Straight-line distance to boarding. No walking route implied.")
     destination_gap_m: int = Field(ge=0, description="Straight-line distance from last stop to destination.")
     legs: list[Annotated[Walk | Wait | Bus, Field(discriminator="mode")]]
