@@ -92,6 +92,18 @@ def compact(journey):
                         stop_ids=[s["id"] for s in l["stops"]],
                         **{key: l[key] for key in ("boarding_routes", "boarding_estimate") if l.get(key)})
                    for l in journey["legs"] if l["mode"] == "bus"]
+    if len(row["legs"]) > 2:
+        gaps = []
+        seconds = 0
+        for leg in journey["legs"]:
+            if leg["mode"] == "bus":
+                gaps.append(seconds)
+                seconds = 0
+            elif leg["mode"] == "walk":
+                seconds += leg["seconds"]
+        row["transfer_walks"] = gaps[1:]
+        if sum(row["transfer_walks"]) != row["transfer_walk_seconds"]:
+            raise ValueError("Inconsistent transfer walks")
     if row["duration_seconds"] != sum(row[k] for k in ("walk_seconds", "wait_seconds", "ride_seconds")):
         raise ValueError("Inconsistent journey duration")
     for branch in journey.get("boarding_options", []):

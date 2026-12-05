@@ -105,6 +105,12 @@ class Leg(BaseModel):
 class Walk(Leg):
     mode: Literal["walk"]
     distance_m: int
+    estimated: bool | None = Field(default=None, description="Distance estimate only. No mapped path or directions.")
+    alternate_snap: bool | None = Field(default=None, description="A second nearby street joined this point to the walking network.")
+    warning: str | None = None
+    straight_line_m: float | None = None
+    detour_factor: float | None = None
+    assumed_pace_m_s: float | None = None
     origin_snap_m: float | None = None
     destination_snap_m: float | None = None
     includes_arterial_without_mapped_sidewalk: bool | None = None
@@ -304,7 +310,15 @@ class AlternativeExit(BaseModel):
     journey: Itinerary = Field(description="Directions via the other exit. The forecast covers its full group of eligible lines.")
 
 
+class NearbyStopService(BaseModel):
+    ready_at: AwareDatetime = Field(description="Assume the rider reaches the boarding platform 15 minutes after the search departure. Access is unverified.")
+    origin_gap_m: int = Field(ge=0, description="Straight-line distance to boarding. No walking route implied.")
+    destination_gap_m: int = Field(ge=0, description="Straight-line distance from last stop to destination.")
+    legs: list[Annotated[Walk | Wait | Bus, Field(discriminator="mode")]]
+
+
 class JourneyResult(BaseModel):
+    nearby_stop_service: NearbyStopService | None = Field(default=None, description="Illustrative service between nearby platforms. Both outside walks are excluded. No destination arrival is claimed.")
     origin: Place
     replay: ReplayInfo | None = None
     destination: Place

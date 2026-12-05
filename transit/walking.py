@@ -15,6 +15,8 @@ from scipy.sparse.csgraph import connected_components
 SPEED = 1.25
 MAX_SNAP = 65.
 MAX_CROSSING_APPROACH_M = 40.
+MAX_GAP_RADIUS_M = 800.
+GAP_DETOUR_FACTOR = 1.3
 # Local equirectangular coordinates in metres, centred within the Delhi extract.
 SCALE = np.array([111195., 111195. * math.cos(math.radians(28.60))])
 ORIGIN = np.array([28.60, 77.20])
@@ -45,11 +47,72 @@ def cross(a, b):
     return a[...,0] * b[...,1] - a[...,1] * b[...,0]
 
 
+# OSM stores coordinates to seven decimal places. Keep the additional access
+# checks in that precision and look up only the roughly 100 m tiles a link spans.
+OSM_SCALE = 10_000_000
+
+
+def osm_coordinates(points):
+    return np.rint(np.asarray(points) * OSM_SCALE).astype(np.int64)
+
+
+def intersects(a, b, p, q):
+    """Inclusive segment intersection in integer OSM coordinates."""
+    lo, hi = np.minimum(a, b), np.maximum(a, b)
+    overlaps = ((np.maximum(p, q) >= lo) & (np.minimum(p, q) <= hi)).all(axis=1)
+    sides = np.sign(cross(b - a, p - a)) * np.sign(cross(b - a, q - a))
+    opposite = np.sign(cross(q - p, a - p)) * np.sign(cross(q - p, b - p))
+    return bool(np.any(overlaps & (sides <= 0) & (opposite <= 0)))
+
+
+def access_tiles(lo, hi):
+    for lat in range(int(lo[0] // 10_000), int(hi[0] // 10_000) + 1):
+        for lon in range(int(lo[1] // 10_000), int(hi[1] // 10_000) + 1):
+            yield lat * 400_000 + lon
+
+
+class SurfaceAccess:
+    """Extra building, water and restricted-access checks for inferred approaches."""
+
+    def __init__(self, path, checksum, edge_count):
+        with np.load(path, allow_pickle=False) as data:
+            self.eligible = data['eligible']
+            if str(data['source_md5']) != checksum or len(self.eligible) != edge_count:
+                raise ValueError('The walking approaches belong to a different map extract')
+            self.tiles, self.ids = data['tiles'], data['ids']
+            self.offsets, self.points = data['offsets'], data['points']
+        self.lo = np.minimum.reduceat(self.points, self.offsets[:-1], axis=0)
+        self.hi = np.maximum.reduceat(self.points, self.offsets[:-1], axis=0)
+
+    def blocked(self, start, end):
+        a, b = osm_coordinates([start, end])
+        lo, hi = np.minimum(a, b), np.maximum(a, b)
+        keys = list(access_tiles(lo, hi))
+        first = np.searchsorted(self.tiles, keys)
+        last = np.searchsorted(self.tiles, keys, side='right')
+        candidates = np.unique(np.concatenate([self.ids[left:right] for left, right in zip(first, last)]))
+        near = ((self.hi[candidates] >= lo) & (self.lo[candidates] <= hi)).all(axis=1)
+        for i in candidates[near]:
+            points = self.points[self.offsets[i]:self.offsets[i + 1]].astype(np.int64)
+            p, q = points[:-1], points[1:]
+            if intersects(a, b, p, q):
+                return True
+            if np.array_equal(points[0], points[-1]):
+                # Both ends can lie inside one building or restricted area.
+                straddles = (p[:, 1] > a[1]) != (q[:, 1] > a[1])
+                crosses = cross(q - p, a - p)
+                if np.count_nonzero(straddles & ((crosses < 0) == (q[:, 1] > p[:, 1]))) % 2:
+                    return True
+        return False
+
+
 class Walking:
     """Offline street routes. Coordinates and line geometry are (latitude, longitude)."""
 
     def __init__(self, data_dir: Path, *, use_crossing_access=False):
         data_dir = Path(data_dir)
+        self.data_dir = data_dir
+        self.use_crossing_access = use_crossing_access
         with np.load(data_dir/'walk.npz',allow_pickle=False) as data:
             self.coords = data['coords']
             self.edges = data['edges'].astype('i4', copy=False)
@@ -64,6 +127,9 @@ class Walking:
             self.obstacles = SegmentIndex(project(barriers[:,:2]), project(barriers[:,2:]))
         info_path = data_dir/'walk-meta.json'
         self.metadata = json.loads(info_path.read_text(encoding='utf-8')) if info_path.exists() else {}
+        approaches = data_dir / 'walk-approaches.npz'
+        self.access = (SurfaceAccess(approaches, self.metadata.get('input_md5'), len(self.edges))
+                       if approaches.is_file() else None)
         self.below_grade = np.zeros(len(self.edges),dtype=bool)
         self.ground_entrances = set()
         surface = data_dir/'walk-surface.json'
@@ -97,6 +163,8 @@ class Walking:
         topology = csr_matrix((self.weights,self.to_nodes,self.offsets),shape=(len(self.coords),len(self.coords)))
         _, self.components = connected_components(topology,directed=False)
         self._snap = lru_cache(maxsize=30000)(self._nearest)
+        self._alternates = lru_cache(maxsize=12000)(self._other_components)
+        self._clear_nearest = lru_cache(maxsize=12000)(self._clear_primary)
         self._cached_route = lru_cache(maxsize=1024)(self._route)
 
     def mapped_node(self, point, neighbour):
@@ -154,11 +222,11 @@ class Walking:
         # may coincide with the roadway. Intervening barriers block snapping.
         return bool(((t > .001) & (t < .999) & (u >= 0.) & (u <= 1.)).any())
 
-    def _nearest(self, coord):
+    def _projections(self, coord):
         point = project(coord)
         candidates = self.index.nearby(point, MAX_SNAP)
         if not len(candidates):
-            return None
+            return
         vectors = self.index.vectors[candidates]
         starts = self.index.starts[candidates]
         lengths = self.index.squared_lengths[candidates]
@@ -181,9 +249,62 @@ class Walking:
         for i in np.argsort(distances):
             if distances[i] > MAX_SNAP:
                 break
-            if not self._crosses_barrier(point,mapped[i],distances[i]):
-                return int(candidates[i]), float(fractions[i]), float(distances[i]), mapped[i]
+            yield int(candidates[i]), float(fractions[i]), float(distances[i]), mapped[i]
+
+    def _nearest(self, coord):
+        point = project(coord)
+        for match in self._projections(coord):
+            if not self._crosses_barrier(point, match[3], match[2]):
+                return match
         return None
+
+    def _clear_primary(self, coord):
+        match = self._snap(coord)
+        return not self._blocked_link(coord, match[3] / SCALE + ORIGIN)
+
+    def _blocked_link(self, start, end):
+        # A new approach or distance hint has no independent road-side evidence.
+        # Include tangencies and short intersections near either endpoint.
+        a, b = project([start, end])
+        candidates = self.obstacles.nearby((a + b) / 2, np.linalg.norm(b - a) / 2)
+        if len(candidates):
+            p = self.obstacles.starts[candidates]
+            q = p + self.obstacles.vectors[candidates]
+            if intersects(*osm_coordinates([start, end]), osm_coordinates(p / SCALE + ORIGIN),
+                          osm_coordinates(q / SCALE + ORIGIN)):
+                return True
+        return bool(self.access and self.access.blocked(start, end))
+
+    def _other_components(self, coord):
+        """Keep only the nearest eligible approach to each other street network."""
+        nearest = self._snap(coord)
+        home = self._component(nearest)
+        choices = {}
+        if self.directions[nearest[0]] != 3:
+            return choices
+        for match in self._projections(coord):
+            component = self._component(match)
+            if component == home or component in choices or not self.access.eligible[match[0]]:
+                continue
+            if self._blocked_link(coord, match[3] / SCALE + ORIGIN):
+                continue
+            choices[component] = match
+        return choices
+
+    def _attachments(self, start, end, a, b):
+        if self._component(a) == self._component(b):
+            yield a, b
+            return
+        if not self.access or not (self.access.eligible[a[0]] and self.access.eligible[b[0]]):
+            return
+        # Change at most one endpoint. These links cannot join streets in the
+        # middle of a walk, bypass a same-network detour or shorten an existing path.
+        other_start = self._alternates(start).get(self._component(b))
+        if other_start is not None and self._clear_nearest(end):
+            yield other_start, b
+        other_end = self._alternates(end).get(self._component(a))
+        if other_end is not None and self._clear_nearest(start):
+            yield a, other_end
 
     def route(self, origin, destination, max_distance_m=None):
         """Return route or None (outside coverage, disconnected or over caller's walking limit)."""
@@ -229,6 +350,40 @@ class Walking:
                     'warning':self.street_estimates['warning']}
         return None
 
+    def gap_estimate(self, origin, destination, max_distance_m=None):
+        """Distance-only planning hint. Never supply a line or bypass a mapped detour."""
+        start, end = tuple(map(float, origin)), tuple(map(float, destination))
+        if len(start) != 2 or len(end) != 2 or not all(map(math.isfinite, (*start, *end))):
+            return None
+        bounds = self.metadata.get('clip_bounds_swne')
+        if bounds and any(not (bounds[0] <= lat <= bounds[2] and bounds[1] <= lon <= bounds[3])
+                          for lat, lon in (start, end)):
+            return None
+        p, q = project([start, end])
+        direct = float(np.linalg.norm(q - p))
+        distance = direct * GAP_DETOUR_FACTOR
+        if not 1 <= direct <= MAX_GAP_RADIUS_M or (max_distance_m is not None and distance > max_distance_m):
+            return None
+        a, b = self._snap(start), self._snap(end)
+        if a is None and b is None:
+            return None
+        if self.access and any(s is not None and not self.access.eligible[s[0]] for s in (a, b)):
+            return None
+        if a is not None and b is not None and any(self._attachments(start, end, a, b)):
+            # A connected pair may require a long detour or be one-way on foot.
+            # A failed bounded search gives no reason to shorten that walk.
+            return None
+        if self._blocked_link(start, end):
+            return None
+        return {'distance_m': round(distance), 'seconds': round(distance / SPEED),
+                'geometry': [], 'source': 'Straight-line distance estimate', 'estimated': True,
+                'straight_line_m': round(direct), 'detour_factor': GAP_DETOUR_FACTOR,
+                'assumed_pace_m_s': SPEED,
+                'warning': 'No mapped walking route. Check the approach and crossings yourself before relying on this time.'}
+
+    def _component(self, match):
+        return int(self.components[self.edges[match[0], 0]])
+
     def _ends(self, match, arriving):
         edge, t, _, _ = match
         forward, backward = self.directions[edge] & 1, self.directions[edge] & 2
@@ -245,14 +400,24 @@ class Walking:
         a, b = self._snap(start), self._snap(end)
         if a is None or b is None:
             return None
-        if self.components[self.edges[a[0],0]] != self.components[self.edges[b[0],0]]:
-            return None
         if start == end:
             return {'seconds':0, 'distance_m':0, 'geometry':[list(start)],
                     'source':'OpenStreetMap pedestrian network',
                     'origin_snap_m':round(a[2],1), 'destination_snap_m':round(b[2],1),
                     'uses_steps':False, 'inferred_crossing_access_m':0,
                     'includes_arterial_without_mapped_sidewalk':False}
+        if self._component(a) == self._component(b):
+            return self._path(start, end, limit, a, b)
+        # Prefer the smaller inferred approach. Keep the original directed
+        # search and apply the distance limit to the entire reconstructed walk.
+        pairs = sorted(self._attachments(start, end, a, b), key=lambda pair: pair[0][2] + pair[1][2])
+        for first, last in pairs:
+            path = self._path(start, end, limit, first, last)
+            if path is not None:
+                return dict(path, alternate_snap=True)
+        return None
+
+    def _path(self, start, end, limit, a, b):
         best_cost = math.inf
         best_node = None
         if a[0] == b[0]:

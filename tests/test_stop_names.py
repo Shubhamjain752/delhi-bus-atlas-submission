@@ -153,5 +153,8 @@ class StopNamesTest(unittest.TestCase):
             key = f"S{i}"
             self.router.stops[key] = {"id": key, "name": key, "lat": 28.6001, "lon": 77.20}
         self.router._nearby = lambda point, radius: [(i, f"S{i}") for i in range(15)]
-        query.walk = lambda a, b: {"seconds": 25, "distance_m": 30} if b["id"] == "S14" else None
+        def walk(a, b, *, limit):
+            self.assertEqual(limit, query.max_walk)
+            return {"seconds": 25, "distance_m": 30} if b["id"] == "S14" else None
+        query.walk = walk
         self.assertIn("S14", query.endpoint(self.router.stops["A"], True))

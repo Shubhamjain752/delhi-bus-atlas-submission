@@ -13,6 +13,7 @@ import numpy as np
 
 from .preferences import EXTRA_WALK_SECONDS
 from .joint import Line, choose
+from .changes import total_walk, walks
 
 
 WINDOW = 90 * 60
@@ -283,14 +284,12 @@ class BoardingForecast:
     def collect_platform(self, access, transfer, prefix, ready, board, walk, routes, models, times):
         """Pool final buses only when the passenger reaches exactly the same platform.
 
-        For transfers the first instruction, first platforms and day-by-day
-        readiness must agree. The second bus can use a different final stop.
+        Every preceding ride, walk and day-by-day readiness must agree.
+        Only the final bus can use a different exit.
         """
-        feeder = ()
-        if prefix:
-            names, departures, choices, refs = prefix[0]
-            feeder = (tuple((rid, refs[rid][0].pid, *refs[rid][1:]) for rid in names),
-                      departures.tobytes(), choices.tobytes(), transfer["seconds"])
+        feeder = tuple((tuple((rid, refs[rid][0].pid, *refs[rid][1:]) for rid in names),
+                        departures.tobytes(), choices.tobytes(), link["seconds"])
+                       for (names, departures, choices, refs), link in zip(prefix, walks(transfer), strict=True))
         key = board, access["seconds"], feeder, ready.tobytes()
         pool = self.platforms.setdefault(key, {})
         for rid in routes:
@@ -358,7 +357,7 @@ class BoardingForecast:
                                     cautious_wait_seconds=pickups[k], arrival_spread_seconds=slow-finish)
                 self.details[id(item)] = evidence, details
                 if stop == main_stop:
-                    walking = access["seconds"] + walk["seconds"] + (transfer["seconds"] if transfer else 0)
+                    walking = access["seconds"] + walk["seconds"] + total_walk(transfer)
                     primary = ((finish, walking), item)
                 else:
                     alternatives.append(item)
@@ -389,7 +388,7 @@ class BoardingForecast:
         for n, (ride, i, j) in enumerate(rides):
             p = q.r.patterns[ride.pid]
             if n:
-                ready = ready + transfer["seconds"] + q.buffer
+                ready = ready + walks(transfer)[n-1]["seconds"] + q.buffer
             routes, windows, models = self.group(ride, i, j, other_lines=(n == 0 and other_first_lines))
             first = np.full(len(self.days),NO_BUS,dtype="i4")
             choice = np.zeros(len(self.days),dtype="i4")
@@ -420,8 +419,7 @@ class BoardingForecast:
             self.details[id(item)] = ({"source":"timetable_fallback", "status":"insufficient_history",
                                        "witnessed_days":count, "eligible_days":eligible}, [])
             return entry
-        # Select one complete historical scenario so that its walks, two
-        # boardings and arrival agree. Both legs use the same historical day.
+        # Use the same historical day for every boarding and the final arrival.
         ordered = valid[np.argsort(arrival[valid], kind="stable")]
         typical = int(ordered[(count - 1) // 2])
         cautious = int(arrival[ordered[ceil(.8*count)-1]]) if count >= ceil(.8*eligible) else None
@@ -473,8 +471,8 @@ class BoardingForecast:
         minimum = max(3, ceil(len(self.days) / 2))
         for index, (ride, i, j) in enumerate(rides):
             if index:
-                ready += transfer["seconds"] + self.q.buffer
-                if details[0]:
+                ready += walks(transfer)[index-1]["seconds"] + self.q.buffer
+                if any(details):
                     candidates = self.q.next_rides(ride.pid, i, ready)
                     ride = min((r for r in candidates if r.serves(j)), key=lambda r: r.arrivals[j], default=None)
                     if ride is None:
@@ -524,15 +522,17 @@ class BoardingForecast:
         ready = self.q.start + access["seconds"]
         bus_legs = [l for l in plan["legs"] if l["mode"] == "bus"]
         for index, (leg, (ride, i, j)) in enumerate(zip(bus_legs, rides)):
+            allowance = (walks(transfer)[index]["seconds"] + self.q.buffer
+                         if index + 1 < len(rides) else 0)
             model = models[index] if index < len(models) else None
             if model is None:
                 if len(self.days):
                     allowed = None
                     if index + 1 < len(rides):
                         onward, board, _ = rides[index+1]
-                        allowed = onward.departures[board] - transfer["seconds"] - self.q.buffer
+                        allowed = onward.departures[board] - allowance
                     self.add_other_lines(leg, ride, i, j, ready, allowed)
-                ready = ride.arrivals[j] + ((transfer["seconds"] + self.q.buffer) if transfer else 0)
+                ready = ride.arrivals[j] + allowance
                 continue
             leg.pop("origin_departure", None)
             leg.pop("boarding_position", None)
@@ -542,7 +542,7 @@ class BoardingForecast:
                                         "eligible_days":reliability["eligible_days"],
                                         "scheduled_reference_departure":model["scheduled_reference_departure"],
                                         "ride_time_basis":"specific_line_in_historical_scenario"}
-            ready = ride.arrivals[j] + ((transfer["seconds"] + self.q.buffer) if transfer else 0)
+            ready = ride.arrivals[j] + allowance
 
     def add_other_lines(self, leg, ride, i, j, ready, latest_arrival):
         """A forecast for one vehicle does not remove other usable lines at its platform."""
@@ -670,7 +670,7 @@ class BoardingForecast:
             return self.prefer_shorter_wait(selected, options, source[0])
         # A well-observed first pickup can still lead to a timetable-only
         # connection. Compare complete arrivals before accepting that change.
-        if (source and source[0]["source"] == MIXED and source[1][0] and not source[1][1]
+        if (source and source[0]["source"] == MIXED and source[1][0] and not all(source[1][1:])
                 and not any(self.protected(*leg) for leg in first[1])):
             for candidate in options:
                 (arrival, walk), item = candidate

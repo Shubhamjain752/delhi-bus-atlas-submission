@@ -83,6 +83,18 @@
             <button class="small-btn" id="now" type="button">Now</button>
           </div>
           <div class="replay-line"><button type="button" class="text-btn" id="replay"><svg class="ico"><use href="#ico-restore"/></svg>Use the October example</button><span id="replay-active" hidden>Selected</span></div>
+          <div class="change-settings">
+            <label for="max-transfers">Bus changes</label>
+            <select id="max-transfers">
+              <option value="0">Direct buses only</option>
+              <option value="1">Up to 1 change</option>
+              <option value="2">Up to 2 changes</option>
+              <option value="3" selected>Up to 3 changes</option>
+            </select>
+          </div>
+          <label class="estimate-setting"><input type="checkbox" id="estimated-walks">
+            <span>Include walks missing from the map<small>Atlas can estimate the time. You’ll need to check the path and crossings.</small></span>
+          </label>
           <button class="submit" type="submit"><svg class="ico"><use href="#ico-bus"/></svg><span>Find journeys</span><svg class="ico"><use href="#ico-next"/></svg></button>
         </form>
       </section>
@@ -102,6 +114,7 @@
         <div id="walking-option" hidden></div>
         <div id="alternatives"></div>
         <section id="nearby-alighting" class="details-card" aria-labelledby="nearby-alighting-title" hidden></section>
+        <section id="stop-service" class="details-card" aria-labelledby="stop-service-title" hidden></section>
         <details id="earlier-departures" hidden>
           <summary>Earlier buses if you can reach the stop sooner</summary>
           <div id="earlier-departure-list"></div>

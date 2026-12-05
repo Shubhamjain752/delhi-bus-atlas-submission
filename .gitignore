@@ -19,6 +19,8 @@ __pycache__/
 !/data/walk-crossings.json
 !/data/walk-estimates.json
 !/data/walk-surface.json
+!/data/walk-approaches.npz
+!/data/platform-walk-times.json.gz
 !/data/walk-station-access.json
 !/data/metro-entrances.json
 !/data/crossing-access-check.json

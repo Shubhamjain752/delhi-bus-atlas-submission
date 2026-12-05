@@ -13,6 +13,30 @@ def shorter_walk_choices(choices, eligible):
 
 def balanced_selection(choices, limit):
     """Input is sorted by arrival, then walking. Times are seconds from departure."""
+    selected, policy = _select(choices, limit)
+    if not selected or choices[selected[0]][2] < 2:
+        return selected, policy
+    # An extra connection can cost a full service interval. If a simpler
+    # journey needs no more walking and arrives almost as soon, lead with it.
+    # The earliest-arrival view remains ordered by the actual forecast.
+    first = selected[0]
+    duration, walk, changes = choices[first]
+    simpler = [i for i, (t, w, n) in enumerate(choices)
+               if n < changes and w <= walk and 10 * duration > 9 * t]
+    if simpler:
+        best = min(simpler, key=lambda i:(choices[i][2], sum(choices[i][:2]), i))
+        order = [best] + [i for i in selected if i != best]
+        for label in ("less_walking_index", "faster_index"):
+            if label in policy:
+                item = selected[policy.pop(label)]
+                if item in order[:limit]:
+                    policy[label] = order.index(item)
+        selected = order[:limit]
+        policy["primary_count"] = min(len(selected), 3)
+    return selected, policy
+
+
+def _select(choices, limit):
     if not choices:
         return [], {"primary_count": 0}
 

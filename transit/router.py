@@ -16,6 +16,8 @@ from pathlib import Path
 
 from .schedule import cache_schedule, rows
 from .preferences import balanced_selection
+from .changes import extend, total_walk, walks
+from . import transfer_index
 from .boarding import PlatformPath
 from .boarding_history import BoardingHistory, BoardingForecast
 
@@ -94,6 +96,7 @@ class Router:
         self.cache_path = cache_schedule(gtfs_path, data_dir)
         self.boarding_history = BoardingHistory.load(data_dir, self.cache_path)
         self.walking, self.eta = walking, eta
+        self.change_links = {}
         self.patterns, self.at = [], defaultdict(list)
         with closing(sqlite3.connect(self.cache_path)) as db:
             meta = {k: json.loads(v) for k,v in db.execute("SELECT * FROM metadata")}
@@ -128,6 +131,7 @@ class Router:
                 for alias in (row["name"], *row["aliases"]):
                     self.entrance_names[normalized(alias)] = entrance_id
         self.max_service = max((p.starts[-1]+p.departures[-1] for p in self.patterns),default=0)
+        self.transfer_index = transfer_index.load(self)
 
     @staticmethod
     def _cell(c):
@@ -252,6 +256,40 @@ class Router:
     def journeys(self, origin, destination, depart, **kwargs):
         return _Query(self, local(depart), kwargs).run(self._place(origin), self._place(destination))
 
+    def between_nearby_stops(self, origin, destination, depart, **options):
+        """A separate platform-to-platform example when either outside walk is unknown.
+
+        The rider supplies their own access. Fifteen minutes is an explicit
+        what-if clock. It is never added as a walking estimate or scored as a trip.
+        """
+        radius = min(800, options.get("max_walk_m", 1100))
+        if radius <= 0:
+            return None
+        ready = local(depart) + timedelta(minutes=15)
+        opts = dict(options, limit=1, preference="earliest", allow_estimated_walks=False)
+        opts.setdefault("asof", depart)
+        opts["horizon_seconds"] = max(0, opts.get("horizon_seconds", 14400)-900)
+        query = _Query(self, ready, opts)
+        # Each platform is a possible start/end in its own right. Only
+        # the intervening bus rides, waits and mapped transfers are returned.
+        def platforms(place):
+            return {s:dict(seconds=0, distance_m=0, geometry=[], source="platform_boundary")
+                    for _,s in self._nearby(coords(place), radius)}
+        starts, ends = platforms(origin), platforms(destination)
+        if not starts or not ends or starts.keys() & ends.keys():
+            return None
+        plans = query.run(origin, destination, platforms=(starts, ends))["journeys"]
+        if not plans:
+            return None
+        legs = plans[0]["legs"]
+        bus = [i for i, leg in enumerate(legs) if leg["mode"] == "bus"]
+        if not bus:
+            return None
+        steps = legs[bus[0]:bus[-1]+1]
+        return dict(ready_at=ready.isoformat(), legs=steps,
+                    origin_gap_m=round(approximate_m(coords(origin), coords(steps[0]["from"]))),
+                    destination_gap_m=round(approximate_m(coords(destination), coords(steps[-1]["to"]))))
+
 
 def alternative_exit(plan, journey, routes):
     """Latest boarding time that matches the first plan's predicted finish, per extra line."""
@@ -274,10 +312,11 @@ class _Query:
         self.horizon = self.start + int(options.get("horizon_seconds", 14400))
         self.limit = max(1, min(8,int(options.get("limit",3))))
         self.preference = options.get("preference","earliest")
-        self.transfers = max(0,min(1,int(options.get("max_transfers",1))))
+        self.transfers = max(0,min(3,int(options.get("max_transfers",3))))
+        self.allow_estimates = bool(options.get("allow_estimated_walks", False))
         self.buffer = max(0,int(options.get("transfer_buffer_seconds",90)))
         self.max_walk = max(0,int(options.get("max_walk_m",1100)))
-        self.transfer_walk = max(0,int(options.get("transfer_walk_m",220)))
+        self.transfer_walk = max(0,int(options.get("transfer_walk_m",transfer_index.RADIUS)))
         self.walk_cache, self.timelines, self.itineraries = {}, {}, {}
         self.platform_services = {}
         self.earlier_boardings = {}
@@ -312,7 +351,7 @@ class _Query:
         self.boarding_forecast = (BoardingForecast(self, history)
                                   if history and options.get("use_boarding_history", True) else None)
 
-    def walk(self, a, b):
+    def walk(self, a, b, limit=None):
         ca, cb = coords(a), coords(b)
         if (a["id"] is None) != (b["id"] is None) and approximate_m(ca, cb) <= PLATFORM_PIN_RADIUS_M:
             pin, platform = (a, b) if a["id"] is None else (b, a)
@@ -333,10 +372,16 @@ class _Query:
                 # Different boarding platforms with only a shared coordinate have no verified crossing.
                 return None
             return {"seconds":0,"distance_m":0,"geometry":[list(ca)],"source":"same_stop"}
-        if (ca,cb) not in self.walk_cache:
-            options = {"max_distance_m": max(self.max_walk,self.transfer_walk)} if self.bounded_walk else {}
-            self.walk_cache[ca,cb] = self.r.walking.route(ca,cb,**options) if self.r.walking else None
-        return self.walk_cache[ca,cb]
+        if limit is None:
+            limit = max(self.max_walk,self.transfer_walk)
+        key = ca, cb, limit
+        if key not in self.walk_cache:
+            options = {"max_distance_m": limit} if self.bounded_walk else {}
+            walk = self.r.walking.route(ca,cb,**options) if self.r.walking else None
+            if not walk and self.allow_estimates and hasattr(self.r.walking, "gap_estimate"):
+                walk = self.r.walking.gap_estimate(ca, cb, max_distance_m=limit)
+            self.walk_cache[key] = walk
+        return self.walk_cache[key]
 
     def endpoint(self, place, outgoing):
         # An explicit platform can always be used, even if it has no mapped footpath.
@@ -348,7 +393,8 @@ class _Query:
         result = {}
         for _,s in nearby:
             stop = self.r.stops[s]
-            w = self.walk(place,stop) if outgoing else self.walk(stop,place)
+            w = (self.walk(place, stop, limit=self.max_walk) if outgoing
+                 else self.walk(stop, place, limit=self.max_walk))
             if w and w["distance_m"] <= self.max_walk:
                 result[s] = w
         return result
@@ -532,7 +578,7 @@ class _Query:
             signature += tuple((self.r.patterns[r.pid].stops[i], self.r.patterns[r.pid].stops[j])
                                for r,i,j in rides)
         previous = self.itineraries.get(signature)
-        walking = access["seconds"]+egress["seconds"]+(transfer["seconds"] if transfer else 0)
+        walking = access["seconds"]+egress["seconds"]+total_walk(transfer)
         cost = arrival,walking
         if previous is None or cost < previous[0]:
             self.itineraries[signature] = cost,(access,rides,transfer,egress)
@@ -728,7 +774,7 @@ class _Query:
                 distinct.append((cost, item))
         return distinct
 
-    def run(self, origin, destination):
+    def run(self, origin, destination, *, platforms=None):
         self.origin, self.destination = origin,destination
         self.endpoint_stops_considered = 0
         self.max_transfer_candidates = TRANSFER_CANDIDATES_PER_PASS
@@ -740,7 +786,7 @@ class _Query:
             return self.result([{"departure":dt,"arrival":dt,"duration_seconds":0,"transfers":0,
                                  "walk_seconds":0,"access_walk_seconds":0,"transfer_walk_seconds":0,
                                  "egress_walk_seconds":0,"wait_seconds":0,"ride_seconds":0,"legs":[same]}],[])
-        access, egress = self.endpoint(origin,True), self.endpoint(destination,False)
+        access, egress = platforms or (self.endpoint(origin,True), self.endpoint(destination,False))
         self.endpoint_stops_considered = max(len(access),len(egress))
         destinations = defaultdict(list)
         for s in egress:
@@ -753,7 +799,8 @@ class _Query:
                 p = self.r.patterns[pid]
                 if p.pickups[i] or i == len(p.stops)-1 or (not self.transfers and pid not in destinations):
                     continue
-                self.collect_earlier_boardings(pid, i, w, [(j,walk) for j,walk in destinations.get(pid,()) if j>i])
+                if platforms is None:
+                    self.collect_earlier_boardings(pid, i, w, [(j,walk) for j,walk in destinations.get(pid,()) if j>i])
                 for ride in self.next_rides(pid,i,self.start+w["seconds"]):
                     for j,walk in destinations.get(pid,()):
                         if j>i and ride.serves(j):
@@ -781,7 +828,8 @@ class _Query:
             if self.boarding_forecast and len(self.boarding_forecast.days):
                 self.max_transfer_candidates += TRANSFER_CANDIDATES_PER_PASS
                 self.connect(first, destinations, checked, pickup_history=True)
-        unverified = self.remaining_direct_links(access, egress)
+            extend(self, first, destinations)
+        unverified = self.remaining_direct_links(access, egress) if platforms is None else []
         ranked = sorted(self.itineraries.values(),key=lambda v:v[0])
         alert_choices = ranked
         if self.boarding_forecast:
@@ -823,12 +871,16 @@ class _Query:
                 if direct:
                     selected[-1] = direct
         plans = [self.render_feasible(item) for _,item in selected]
+        if platforms is not None:
+            return {"journeys": plans}
         if self.boarding_forecast:
             for plan, (_, item) in zip(plans, selected):
                 branches = self.boarding_forecast.branches.get(id(item))
                 if branches:
                     plan["boarding_options"] = [self.render_feasible(branch) for branch in branches]
         warnings = []
+        if any(leg.get("estimated") for p in plans for leg in p["legs"]):
+            warnings.append("Some walks have no mapped path. Check access and crossings before relying on these times.")
         if not plans and (not access or not egress):
             warnings.append("No mapped walking connection to a serviced stop within the endpoint walking limit.")
         elif not plans:
@@ -1108,7 +1160,7 @@ class _Query:
             pair = rt,self.r.patterns[pid].route
             if counts[pair] >= 5:
                 continue
-            transfer = self.walk(self.r.stops[s],self.r.stops[t])
+            transfer = self.walk(self.r.stops[s],self.r.stops[t],limit=self.transfer_walk)
             if not transfer or transfer["distance_m"]>self.transfer_walk:
                 continue
             counts[pair]+=1
@@ -1183,13 +1235,14 @@ class _Query:
         def walk_leg(a,b,walk):
             detail={k:walk[k] for k in ("distance_m","includes_arterial_without_mapped_sidewalk",
                                          "origin_snap_m","destination_snap_m","uses_steps",
-                                         "inferred_crossing_access_m") if k in walk}
+                                         "inferred_crossing_access_m","estimated","warning","straight_line_m",
+                                         "detour_factor","assumed_pace_m_s","alternate_snap") if k in walk}
             leg("walk",a,b,cursor+walk["seconds"],walk["geometry"],walk["source"],**detail)
 
         for n,(ride,i,j) in enumerate(rides):
             p = self.r.patterns[ride.pid]
             a, b = self.r.stops[p.stops[i]], self.r.stops[p.stops[j]]
-            walk = transfer if n else access
+            walk = walks(transfer)[n-1] if n else access
             previous = legs[-1]["to"] if n else self.origin
             if walk["seconds"] or previous["id"]!=a["id"]:
                 walk_leg(previous,a,walk)
@@ -1221,6 +1274,6 @@ class _Query:
         return {"departure":self.stamp(self.start),"arrival":self.stamp(cursor),
                 "duration_seconds":int(cursor-self.start),"transfers":len(rides)-1,
                 "walk_seconds":totals["walk"],"wait_seconds":totals["wait"],
-                "access_walk_seconds":access["seconds"],"transfer_walk_seconds":transfer["seconds"] if transfer else 0,
+                "access_walk_seconds":access["seconds"],"transfer_walk_seconds":total_walk(transfer),
                 "egress_walk_seconds":egress["seconds"],
                 "ride_seconds":totals["bus"],"legs":legs}

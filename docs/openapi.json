@@ -189,11 +189,25 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 1,
+              "maximum": 3,
               "minimum": 0,
-              "default": 1,
+              "description": "Maximum bus changes. Zero means direct buses only. Each change needs a walk or the same platform, plus a boarding allowance.",
+              "default": 3,
               "title": "Max Transfers"
-            }
+            },
+            "description": "Maximum bus changes. Zero means direct buses only. Each change needs a walk or the same platform, plus a boarding allowance."
+          },
+          {
+            "name": "allow_estimated_walks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include unverified walking times where the map is incomplete. These legs carry a warning and have no directions.",
+              "default": false,
+              "title": "Allow Estimated Walks"
+            },
+            "description": "Include unverified walking times where the map is incomplete. These legs carry a warning and have no directions."
           },
           {
             "name": "max_walk_m",
@@ -1614,6 +1628,17 @@
       },
       "JourneyResult": {
         "properties": {
+          "nearby_stop_service": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NearbyStopService"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Illustrative service between nearby platforms. Both outside walks are excluded. No destination arrival is claimed."
+          },
           "origin": {
             "$ref": "#/components/schemas/Place"
           },
@@ -1992,6 +2017,61 @@
           "egress_walk_seconds"
         ],
         "title": "NearbyDirectDeparture"
+      },
+      "NearbyStopService": {
+        "properties": {
+          "ready_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ready At",
+            "description": "Assume the rider reaches the boarding platform 15 minutes after the search departure. Access is unverified."
+          },
+          "origin_gap_m": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Origin Gap M",
+            "description": "Straight-line distance to boarding. No walking route implied."
+          },
+          "destination_gap_m": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Destination Gap M",
+            "description": "Straight-line distance from last stop to destination."
+          },
+          "legs": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Walk"
+                },
+                {
+                  "$ref": "#/components/schemas/Wait"
+                },
+                {
+                  "$ref": "#/components/schemas/Bus"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "mode",
+                "mapping": {
+                  "bus": "#/components/schemas/Bus",
+                  "wait": "#/components/schemas/Wait",
+                  "walk": "#/components/schemas/Walk"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Legs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ready_at",
+          "origin_gap_m",
+          "destination_gap_m",
+          "legs"
+        ],
+        "title": "NearbyStopService"
       },
       "ObservedServiceGap": {
         "properties": {
@@ -2899,6 +2979,74 @@
             "type": "integer",
             "title": "Distance M"
           },
+          "estimated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated",
+            "description": "Distance estimate only. No mapped path or directions."
+          },
+          "alternate_snap": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternate Snap",
+            "description": "A second nearby street joined this point to the walking network."
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          },
+          "straight_line_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Straight Line M"
+          },
+          "detour_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detour Factor"
+          },
+          "assumed_pace_m_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assumed Pace M S"
+          },
           "origin_snap_m": {
             "anyOf": [
               {
@@ -3025,6 +3173,67 @@
             "type": "integer",
             "title": "Distance M"
           },
+          "estimated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated",
+            "description": "Distance estimate only. No mapped path or directions."
+          },
+          "alternate_snap": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternate Snap",
+            "description": "A second nearby street joined this point to the walking network."
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          },
+          "straight_line_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Straight Line M"
+          },
+          "detour_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detour Factor"
+          },
+          "assumed_pace_m_s": {
+            "type": "number",
+            "title": "Assumed Pace M S"
+          },
           "origin_snap_m": {
             "anyOf": [
               {
@@ -3082,10 +3291,6 @@
             ],
             "title": "Inferred Crossing Access M",
             "description": "Metres of estimated street-level access to a mapped pedestrian crossing. These links have not been checked on foot."
-          },
-          "assumed_pace_m_s": {
-            "type": "number",
-            "title": "Assumed Pace M S"
           },
           "time_saved_seconds": {
             "anyOf": [

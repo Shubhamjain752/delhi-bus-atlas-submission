@@ -16,9 +16,10 @@
       <label>From<input name="from" required value="28.71815,77.06380"></label>
       <label>To<input name="to" required value="28.70700,77.17890"></label>
       <label>Leave at · Delhi time<input name="depart" type="datetime-local" required value="2026-10-15T08:45"></label>
+      <label>Maximum bus changes<input name="max_transfers" type="number" min="0" max="3" value="3" required></label>
       <button>Run request</button>
     </form>
-    <p class="hint">Enter latitude,longitude or a GTFS stop ID. The starting pins are near Rohini Sector 22 and Azadpur. This example uses October GPS replay.</p>
+    <p class="hint">Enter coordinates, stop names or stop IDs. The example runs from Rohini Sector 22 to Azadpur. Set changes to zero to compare direct buses.</p>
     <div class="request"><code id="path"></code><a id="raw" href="/journeys?from=28.71815,77.06380&amp;to=28.70700,77.17890&amp;depart=2026-10-15T08:45&amp;limit=3">Open JSON ↗</a></div>
     <p id="response-status" role="status"></p>
     <div id="output" hidden>
@@ -30,7 +31,9 @@
   <section><h2>Read a route</h2>
     <dl>
       <dt>Locations and departure</dt><dd><code>from</code> and <code>to</code> also accept stop names. Use <a href="/stops?q=Kashmere&amp;limit=8">/stops</a> to resolve names with multiple platforms. Omit <code>depart</code> for current service or specify an ISO 8601 timestamp. Times without an offset use India Standard Time.</dd>
-      <dt>Alternatives</dt><dd>Each <code>journeys[]</code> entry gives destination arrival and total seconds. Walk, wait and ride add up to that total. <code>max_transfers=0</code> restricts the search to direct services. The default permits one change. Use <code>compare_hour=13</code> to check 13:00 on the same date.</dd>
+      <dt>Alternatives</dt><dd>Each journey gives the arrival time and total seconds spent walking, waiting and riding. Set <code>max_transfers</code> to 0 for direct buses, or to 1, 2 or 3 to allow changes. The default is 3. Use <code>compare_hour=13</code> to check 13:00 on the same date.</dd>
+      <dt>Walking gaps</dt><dd>By default Atlas needs a mapped path between different points. With <code>allow_estimated_walks=true</code> it can also show a rough time for some missing links. These walks have <code>estimated=true</code>, a warning and no directions. Check that you can actually get through.</dd>
+      <dt>Partial journeys</dt><dd>If neither outside walk can be confirmed, <code>nearby_stop_service</code> may show a service between nearby platforms. It assumes you can reach the first stop in 15 minutes. Check both ends. There is no predicted arrival at your destination.</dd>
       <dt>Walk and wait</dt><dd>Access, transfer and egress walks each have a seconds field, including zero at the platform. Wait runs from reaching the platform until the predicted boarding departure. A transfer wait includes the 90-second minimum change allowance once. To check a route for someone already at the platform, try <a href="/arrivals?stop=1525&amp;route=1407&amp;at=2026-10-15T08:05">a GPS-based arrival at Jag Jivan Ram Hospital</a>. Its prediction can use a bus seen upstream whose ultimate destination is unconfirmed.</dd>
       <dt>When the bus may still be boarding</dt><dd>When a live departure falls up to one minute before the rider reaches the platform, check <code>boarding_alerts[]</code> for a <code>conditional_itinerary</code> and a <code>fallback_itinerary</code>. Display both arrival times. The rider should choose the possible bus only if they can see it taking passengers. For a 31–60 second gap, keep the ordinary journey selected. The full judge package includes the dated 502UP replay.</dd>
       <dt>Walking the whole way</dt><dd>A separate <code>walking_alternative</code> can appear when a mapped pedestrian path within 2 km beats the bus or the search finds no bus. It carries the walking geometry, estimated time and any warning about an unconfirmed sidewalk.</dd>

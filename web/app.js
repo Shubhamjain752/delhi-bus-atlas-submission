@@ -70,6 +70,8 @@ function distanceText(metres) {
 }
 function pedestrianAccessNote(walk) {
   const notes=[];
+  if (walk.estimated) notes.push(walk.warning || "No mapped path. Check the walk and crossings before travelling.");
+  if (walk.alternate_snap) notes.push("The nearest street did not connect. Check the short approach to the alternative street on the map.");
   if (walk.uses_steps) notes.push("This walk uses stairs.");
   if (walk.inferred_crossing_access_m>0) {
     notes.push("About "+distanceText(walk.inferred_crossing_access_m)+" of the approach to the crossing is estimated. Check the entrance on arrival.");
@@ -725,11 +727,16 @@ function choices() {
     }
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
+    if (journey.legs.some(leg=>leg.estimated)) {
+      const warning="Check the walk. Part of this journey has no mapped path.";
+      choice.append(element("div","unmapped-walk",warning));
+      choice.setAttribute("aria-label",(choice.getAttribute("aria-label") || "")+". "+warning);
+    }
     if (journey.boarding_options?.length) {
       const count=[journey,...journey.boarding_options].reduce((n,trip)=>
         n+trip.legs.filter(l=>l.mode==="bus").at(-1).boarding_routes.length,0);
       choice.append(element("div","choice-boarding",count+" possible lines "+
-        (journey.transfers?"after the change":"from this stop")+". Open directions to see where to get off each bus."));
+        (journey.transfers?"after the final change":"from this stop")+". Open directions to see where to get off each bus."));
     }
     if (journey.recommendation_reason==="shorter_historical_wait") {
       const first=options[0];
@@ -778,7 +785,59 @@ function choices() {
     box.append(more);
   }
 }
+// Only send the two endpoints to the external map if the passenger asks.
+function checkWalk(label, from, to) {
+  return button(label,"text-btn check-walk",()=>{
+    const params=new URLSearchParams({
+      api:"1",travelmode:"walking",origin:from.lat+","+from.lon,destination:to.lat+","+to.lon
+    });
+    window.open("https://www.google.com/maps/dir/?"+params,"_blank","noopener,noreferrer");
+  });
+}
+function walkChecks(...checks) {
+  const box=element("div","walk-checks");
+  box.append(element("p","boarding-context","Check the walk in Google Maps. Opening a link shares the two points with Google."),...checks);
+  return box;
+}
+function nearbyStopService() {
+  const box=$("stop-service"), example=ui.data?.nearby_stop_service;
+  box.replaceChildren();
+  box.hidden=!example;
+  if (!example) return;
+  const first=example.legs[0], last=example.legs.at(-1);
+  const heading=element("h3",null,"A bus option between nearby stops");
+  heading.id="stop-service-title";
+  const clock=t=>arrivalText(ui.data.departure,t);
+  box.append(heading,element("p","boarding-context","If you can get to "+first.from.name+
+    " (stop "+first.from.id+") by "+clock(example.ready_at)+", this service may help. Check both ends yourself. "+
+    "The first stop is "+distanceText(example.origin_gap_m)+" from your start. The last is "+
+    distanceText(example.destination_gap_m)+" from your destination. Both distances are in a straight line."));
+  const list=element("ol","platform-services");
+  for (const leg of example.legs) {
+    if (leg.mode==="bus") list.append(element("li",null,leg.route+" from "+leg.from.name+" around "+
+      clock(leg.departure)+" to "+leg.to.name+" around "+clock(leg.arrival)+"."));
+    if (leg.mode==="walk") list.append(element("li",null,"Walk "+duration(leg.seconds)+" to "+leg.to.name+
+      ". "+pedestrianAccessNote(leg)));
+    if (leg.mode==="wait") list.append(element("li",null,"Allow "+waitDuration(leg.seconds)+" to change buses."));
+  }
+  box.append(list,element("p","boarding-context","Times are estimates at bus stops. We could not plan the full trip to your destination."));
+  const checks=[];
+  if (example.origin_gap_m) checks.push(checkWalk("Walk to "+first.from.name,ui.data.origin,first.from));
+  if (example.destination_gap_m) checks.push(checkWalk("Walk from "+last.to.name,last.to,ui.data.destination));
+  if (checks.length) box.append(walkChecks(...checks));
+  box.append(button("Use these stops in a new search","text-btn",()=>{
+    setPoint("origin",first.from);
+    setPoint("destination",last.to);
+    $("depart").value=example.ready_at.slice(0,16);
+    markReplay();
+    $("depart").focus();
+    $("depart").scrollIntoView({block:"center",behavior:reducedMotion?"instant":"smooth"});
+    showMessage("Set the time you expect to reach "+first.from.name+", then choose Find journeys.");
+  }));
+}
+
 function nearbyAlightingChoice() {
+  nearbyStopService();
   const box=$("nearby-alighting"), option=ui.data?.nearby_alighting_option;
   box.replaceChildren();
   box.hidden=!option;
@@ -818,6 +877,7 @@ function nearbyAlightingChoice() {
   } else {
     box.append(element("p","boarding-context",separation+" Atlas could not map the last walk within your walking limit."));
   }
+  box.append(walkChecks(checkWalk("Walk from "+stopLabel+" to "+destinationLabel,stop,destination)));
 }
 function walkingChoice() {
   const box=$("walking-option"), walk=ui.data?.walking_alternative;
@@ -1148,7 +1208,7 @@ function details(journey) {
     stages.append(entry);
   }
   walkStage("To first stop",journey.access_walk_seconds,"At stop");
-  if (journey.transfers) walkStage("Between buses",journey.transfer_walk_seconds,"Same stop");
+  if (journey.transfers) walkStage(journey.transfers>1?"All changes":"Between buses",journey.transfer_walk_seconds,journey.transfers>1?"No extra walk":"Same stop");
   walkStage("From last stop",journey.egress_walk_seconds,"At destination");
   if (stages.children.length) panel.append(stages);
   const list=element("ol","legs");
@@ -1197,6 +1257,7 @@ function details(journey) {
     if (leg.mode==="walk") {
       const accessNote=pedestrianAccessNote(leg);
       if (accessNote) body.append(element("p","leg-source",accessNote));
+      if (leg.estimated) body.append(walkChecks(checkWalk("Check this walk",leg.from,leg.to)));
     }
     if (leg===firstBus && leg.from?.id && leg.route_id && !leg.boarding_estimate) body.append(platformArrival(leg));
     if (leg===firstBus && !conditional && !leg.boarding_estimate && journey.access_walk_seconds>0) {
@@ -1465,6 +1526,8 @@ async function searchJourney(submittedByRider=false) {
     return;
   }
   const params={from,to,depart:depart+(depart.length===16?":00":"")+"+05:30",preference:$("route-order").value,limit:"5"};
+  params.max_transfers=$("max-transfers").value;
+  if ($("estimated-walks").checked) params.allow_estimated_walks="true";
   if (opens502Replay && depart>="2026-11-21T01:17" && depart<="2026-11-21T01:30") params.replay="nov21";
   return requestJourneys(params,submittedByRider);
 }
@@ -1497,6 +1560,8 @@ async function requestJourneys(params,submittedByRider=false) {
       showMessage(data.nearby_alighting_option.estimated_walk?
         "This bus gets you close. Check the estimated final walk below.":
         "This bus gets you part of the way. The final walk is unverified.");
+    } else if (!data.journeys?.length && !ui.boarding && data.nearby_stop_service) {
+      showMessage("Check the nearby bus option below. You’ll need to arrange how to reach the first stop and leave the last one.");
     } else if (!data.journeys?.length && !ui.boarding && data.direct_from_nearby_platforms?.length) {
       showMessage("The planner could not map a complete bus journey from your start. Nearby departures are listed below.");
     } else if (!data.journeys?.length && !ui.boarding && data.earlier_boarding_options?.length) {

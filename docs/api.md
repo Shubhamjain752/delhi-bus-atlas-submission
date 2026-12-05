@@ -2,6 +2,18 @@
 
 Use the [hosted API guide](https://iitboys-delhi-bus-atlas.vercel.app/api-guide) or [run the planner locally](../README.md#run). The competition recording shows an earlier version.
 
+## Choosing how many times to change buses
+
+Set `max_transfers=0` for direct services or choose 1, 2 or 3. The default is 3, so a journey can use up to four buses. Atlas checks each transfer in order. The walk between platforms must be at most 400 m. Even at the same stop, Atlas allows 90 seconds to change. That allowance is already in the wait. `transfer_walk_seconds` is the sum of all transfer walks. Read `legs` for the individual times.
+
+Recommended can put a simpler journey ahead of one with two or three changes when the simpler option involves no more walking and the extra changes save less than 10% of the total time. Earliest arrival keeps the fastest forecast first. The [search description](bus-changes.md) explains what the planner can miss. In `limits`, `max_transfer_candidates` describes the original one-change passes only.
+
+## What happens if the walking map has a gap?
+
+* By default, every walk in a complete journey needs a mapped connection. A walk with `alternate_snap=true` uses another nearby street because the closest one did not connect. Check the short approach on the ground.
+* With `allow_estimated_walks=true`, some journeys may include a distance estimate where the map is incomplete. These legs carry `estimated=true`, a warning and empty geometry. Do not draw directions for them. The time assumes 1.3 times the straight-line distance at 4.5 km/h. Known barriers, existing detours and one-way restrictions can rule out this estimate.
+* If a complete journey is unavailable, the API can offer a ride to a nearby exit. When even that fails, `nearby_stop_service` can give a stop-to-stop example. It assumes you can be at a nearby platform 15 minutes after your requested departure. Both outside distances are straight lines of at most 800 m, subject to a smaller requested limit. Neither is a walking instruction. All changes still require mapped access. Only the times from boarding to the last stop are shown. This example stays outside `journeys` and outside our full-trip score.
+
 ## When different buses need different exits
 
 Start with the first journey. If it includes `boarding_options`, the passenger can take the first suitable bus across the main directions and those alternatives. For each set of directions, read the **last bus leg**. Its `boarding_routes` lists the lines to use, its `to` gives the stop to get off at and the walk that follows leads to the destination. Show these choices together at that platform. If the journey involves a change, the choice applies after the change.

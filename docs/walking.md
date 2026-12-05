@@ -10,10 +10,11 @@ Python 3.12 was used to build the extract. Install the build dependency into the
 
 ```powershell
 python -m pip install numpy scipy osmium==4.3.2
-python tools/build_walk.py --output data
+python tools/build_walk.py --pbf northern-zone-261101.osm.pbf --output data
+python tools/build_walk_access.py --pbf northern-zone-261101.osm.pbf --output data
 ```
 
-Use `--pbf "path/to/northern-zone-261101.osm.pbf"` to reuse the download. For a newer extract, supply its new `--source-url` and matching `--md5`. The generated NPZ contains numeric arrays and loads without pickle.
+Download the [pinned extract](https://download.geofabrik.de/asia/india/northern-zone/northern-zone-261101.osm.pbf) once and pass the same file to both commands. For a newer extract, supply its new `--source-url` and matching `--md5` to the first command. The second builder checks the extract checksum and the endpoints of every edge in order. Both NPZ files load without pickle. The additional `walk-approaches.npz` database carries the same OpenStreetMap attribution and ODbL terms as the graph.
 
 ## Estimating a walk
 
@@ -25,11 +26,50 @@ Time uses 1.25 m/s on ordinary segments, a 1.5× time multiplier on steps and a 
 
 The first and last short line are inferred connections. A shelter coordinate on a carriageway, an unmapped median, an indoor concourse, a locked gate or a missing bridge entrance can change the actual walk. Check pedestrian entrances, carriageway side and accessible routes on the ground before using a path as public navigation guidance. The model includes stairs and offers a general walking estimate.
 
-No path is returned for a missing connection or an endpoint outside the snap limit. A `None` result reports what the available map can establish. Multiple bus stop records with the same name may refer to different boarding locations.
+No mapped path is returned for a missing connection or an endpoint outside the snap limit. A `None` result reports what the available map can establish. Multiple bus stop records with the same name may refer to different boarding locations.
+
+## When the nearest street ends
+
+A pin can lie on a short lane that ends before the rest of the mapped streets. Atlas first tries the nearest eligible attachment at each end. When those streets belong to disconnected networks, it can try moving **one attachment** to the nearest eligible street in the other network, within the same 65 m limit. If both ends offer a way in, it tries the smaller combined approach distance first. It keeps the original route whenever the nearest streets already belong to the same network, even if this requires a long detour.
+
+These extra approaches require the matching `walk-approaches.npz` file. It identifies ordinary surface streets and records additional mapped obstacles, including building outlines, water and restricted areas. The router checks both approaches, follows the directed street graph between them and counts the entire distance against the walking limit. It never joins two streets in the middle of a route this way. A returned `alternate_snap` flag marks the changed attachment. The two snap distances give the lengths of the inferred approaches.
+
+OpenStreetMap can omit a fence, crossing restriction, floor level or private entrance. An outline in a relation can be split across several ways. The checks catch intersections with those boundaries and test interiors for individually closed outlines. They cannot certify an approach on the ground.
+
+### A distance estimate when the map runs out
+
+`Walking.gap_estimate` is a separate, optional planning aid. It requires distinct nearby points and at least one street attachment. With the additional map file, each attached end must qualify as a surface street. Atlas rejects a known intervening barrier and refuses to replace a pair that shares a street network with a shorter estimate. Within an 800 m radius it multiplies straight-line distance by 1.3, applies the requested limit to that adjusted length and divides by 1.25 m/s. The multiplier is an assumption. There is no allowance for an unknown detour or crossing delay. The estimate supplies a warning and an empty route line. A passenger needs to establish access independently.
 
 The delivered graph contains 1,155,725 nodes and 1,276,782 mapped segments. In the supplied GTFS v32 feed, 5,813 of 6,862 stops (84.7%) attach to at least one segment within the connector rules. Of these, 3,465 attach to the largest connected group when direction is ignored. An individual stop can attach successfully and still lack a route to another stop. For example, the graph estimates 237 m between Kashmere Gate Metro Gate 3 and Kashmere Gate Terminal (stop IDs 4232 and 4109) and 1,019 m from Nehru Place to Paras Cinema (2559 and 6054). It cannot connect stops 6026 and 4232 at Kashmere Gate. These are network estimates, with no on-site timing measurements.
 
-Run the walking regression checks with `python -m unittest discover -s tests -p test_walking.py -v`. They cover divided-road crossings, barriers, directed foot access, partial-edge routing and published stops near Kashmere Gate and Nehru Place.
+Run the walking regression checks with `python -m unittest discover -s tests -p "test_walking*.py" -v`. They cover divided-road crossings, barriers, directed foot access, partial-edge routing and published stops near Kashmere Gate and Nehru Place.
+
+## Why the planners disagreed on 15 journeys
+
+In the [recorded comparison](joint-comparison.csv), Raftaar returned a bus plan on 21 test requests where the original Atlas returned none. Six involved two changes. The other **15 journeys** involved 30 walks at the ends and 10 changes. Counting the individual legs matters because either end of one journey can fail.
+
+Raftaar considers boarding and exit platforms within [800 m of a pin](https://github.com/gyanps/raftaar/blob/46acff687c4e3da8068da7354db809bb56bdaf30/raftaar/planner/journeys.py). It allows transfers within a [400 m straight-line radius](https://github.com/gyanps/raftaar/blob/46acff687c4e3da8068da7354db809bb56bdaf30/raftaar/planner/build.py), multiplies distance by 1.3, assumes 1.2 m/s and adds a minute for changing buses. This gives a walking allowance even where the existence and location of a crossing remain unknown.
+
+The original Atlas could map eight of the 30 endpoint walks. Six changes stayed on the same platform. Three changes required mapped detours of 374 m, 1,231 m and 18,752 m, all beyond the original 220 m limit. The longest detour appeared as unavailable in a bounded search. Across the **23 legs with no mapped route**, five lacked an eligible attachment within 65 m at one end. On 18 legs the nearest streets belonged to disconnected networks.
+
+Of those 18 disconnected legs, ten had no common network even when we tried every nearby attachment at both ends under the original rules. Eight had a possible connection. The additional street-level and obstacle checks ruled out six. Trying both ends together under the stricter checks yielded the same two usable paths as changing one end.
+
+| Original request | What the revised map can support |
+| --- | --- |
+| 28 October, case 38 | A 113 m final walk from Shivaji Stadium Terminal, with a 21.2 m inferred approach to the pin |
+| 31 October, case 42 | A 994 m first walk to Central School Lodhi Colony, with a 24.4 m inferred approach from the pin |
+| 30 October, case 45 | A 132 m distance estimate to ESI Hospital, without directions |
+| 3 December, case 48 | A 224 m distance estimate from Khyber Pass, without directions |
+
+That leaves 19 of the 23 legs without either kind of link. Both newly mapped walks belong to journeys with a change longer than 400 m. **None of the 15 original platform choices has every walk mapped within limits.** Allowing the two distance estimates gives two choices with a walking allowance for every leg. Raising the transfer limit to 400 m admits the 374 m walk but leaves its final walk unresolved.
+
+Reproduce these counts and inspect the revised paths with the commands below. The audit keeps Raftaar's original boarding, change and exit platforms fixed. A different Atlas itinerary may serve the same request. These cases informed the repair and cannot establish performance on new dates.
+
+```powershell
+python tools/check_joint_walks.py --nearest-only
+python tools/check_joint_walks.py
+python tools/check_joint_walks.py --transfer-walk-m 400
+```
 
 ## Street estimate at Nehru Place
 

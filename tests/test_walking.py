@@ -134,6 +134,35 @@ class DelhiGraphTest(unittest.TestCase):
             raise unittest.SkipTest('Build the offline Delhi graph to run real-location checks')
         cls.walk = Walking(data_dir,use_crossing_access=True)
 
+    def test_surface_approaches_recover_two_walks_and_keep_a_blocked_link_out(self):
+        if self.walk.access is None:
+            self.skipTest('Build the additional street approach checks')
+        cases = [
+            ((28.63306382210996, 77.21545547241479), (28.633326, 77.214546),
+             113, 'destination_snap_m', 21.2),
+            ((28.589004, 77.233803), (28.5848, 77.22815),
+             994, 'origin_snap_m', 24.4),
+        ]
+        for a, b, metres, key, approach in cases:
+            with self.subTest(start=a):
+                walk = self.walk.route(a, b, max_distance_m=1600)
+                self.assertTrue(walk['alternate_snap'])
+                self.assertEqual((walk['distance_m'], walk[key]), (metres, approach))
+                self.assertIsNone(self.walk.gap_estimate(a, b))
+        # A second attachment near Dhaula Kuan intersects a mapped obstruction.
+        a, b = (28.593852, 77.163793), (28.592987, 77.162867)
+        self.assertIsNone(self.walk.route(a, b))
+        self.assertIsNone(self.walk.gap_estimate(a, b))
+
+    def test_esi_has_only_a_distance_hint_and_masjid_moth_keeps_its_detour(self):
+        a, b = (28.65846, 77.128082), (28.65915, 77.128767)
+        self.assertIsNone(self.walk.route(a, b))
+        hint = self.walk.gap_estimate(a, b, max_distance_m=1600)
+        self.assertEqual((hint['distance_m'], hint['geometry']), (132, []))
+        a, b = (28.540504, 77.235786), (28.53925, 77.231984)
+        self.assertIsNone(self.walk.route(a, b, max_distance_m=400))
+        self.assertIsNone(self.walk.gap_estimate(a, b, max_distance_m=800))
+
     def test_aiims_uses_stairs_and_accounts_for_same_side_approaches(self):
         if len(self.walk.edges)==self.walk.mapped_edge_count:
             self.skipTest('Install the walking crossing evidence to run the crossing check')
