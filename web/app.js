@@ -1628,6 +1628,10 @@ function initialize() {
     setPoint("origin",{name:"Near Akshardham",lat:28.611527,lon:77.280685});
     setPoint("destination",{name:"Near National Stadium",lat:28.609146,lon:77.240731});
     $("depart").value="2026-10-31T13:02";
+  } else if (example==="ghitorni") {
+    setPoint("origin",{name:"Near Vigyan Bhawan",lat:28.610014,lon:77.224892});
+    setPoint("destination",{name:"Near Ghitorni",lat:28.493571,lon:77.145714});
+    $("depart").value="2026-10-25T09:22";
   } else if (example==="rohini-evening") {
     setPoint("origin",{name:"Rohini Sector 22",lat:28.71815,lon:77.06380});
     setPoint("destination",{name:"Near Azadpur Terminal",lat:28.70700,lon:77.17890});

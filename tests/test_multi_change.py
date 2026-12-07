@@ -174,6 +174,32 @@ class MultiChange(unittest.TestCase):
         order, _ = balanced_selection([(900,100,3),(1000,100,1)], 3)
         self.assertEqual(order[0],0)
 
+    def test_useful_alternative_precedes_extra_changes_and_labels_follow_the_move(self):
+        from transit.preferences import show_alternatives
+        def trip(lines, time, walk):
+            return dict(duration_seconds=time,walk_seconds=walk,transfers=len(lines)-1,
+                        legs=[dict(mode="bus",route=r) for r in lines])
+        a=trip("abc",2648,336)
+        b=trip("abcd",2694,336)
+        c=trip("abcd",2704,336)
+        d=trip("ac",2722,369)
+        e=trip("x",5200,50)
+        plans=[a,b,c,d,e]
+        policy=dict(primary_count=3,faster_index=1,less_walking_index=3)
+        show_alternatives(plans,policy)
+        self.assertEqual(plans,[a,d,b,c,e])
+        self.assertEqual(policy,dict(primary_count=3,faster_index=2,less_walking_index=1))
+        # Keep a genuinely faster alternative and a shorter walk. Keep first
+        # even when one of the other choices beats it on every measure.
+        f=trip("pq",2500,320)
+        g=trip("ab",2700,100)
+        plans=[a,b,c,f,g]
+        show_alternatives(plans,{})
+        self.assertEqual(plans,[a,f,g,b,c])
+        plans=[a,b,c,d,e]
+        show_alternatives(plans,None)
+        self.assertEqual(plans,[a,b,c,d,e])
+
     def test_platform_only_example_never_claims_a_walk_or_full_arrival(self):
         r = self.make()
         when = datetime(2026,10,15,7,44,tzinfo=IST)

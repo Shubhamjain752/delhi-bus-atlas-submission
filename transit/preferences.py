@@ -11,6 +11,33 @@ def shorter_walk_choices(choices, eligible):
     return [i for i in eligible if choices[i][1] < cutoff], cutoff
 
 
+def show_alternatives(plans, policy):
+    """Keep the recommendation. Use the other two visible cards for useful trade-offs."""
+    if policy is None or len(plans) < 3 or not any(p["transfers"] >= 2 for p in plans):
+        return
+    # A distant backup should not jump forward just because it uses fewer buses.
+    pool = [i for i,p in enumerate(plans)
+            if i < 3 or 10*p["duration_seconds"] <= 11*plans[0]["duration_seconds"]]
+    costs = [(p["duration_seconds"], p["walk_seconds"], p["transfers"],
+              any(leg.get("estimated") for leg in p["legs"])) for p in plans]
+    lines = [tuple(leg["route"] for leg in p["legs"] if leg["mode"] == "bus") for p in plans]
+    # A journey loses priority if another is at least as good on every
+    # measure and strictly better on one. Still keep it among the alternatives.
+    dominated = {i for i in pool if any(
+        costs[j] != costs[i] and all(a <= b for a,b in zip(costs[j],costs[i]))
+        for j in pool)}
+    order = [0]
+    while len(order) < 3:
+        seen = {lines[i] for i in order}
+        order.append(min((i for i in pool if i not in order),
+                         key=lambda i:(i in dominated, lines[i] in seen, i)))
+    order += [i for i in range(len(plans)) if i not in order]
+    plans[:] = [plans[i] for i in order]
+    for key in ("faster_index", "less_walking_index"):
+        if policy.get(key) is not None:
+            policy[key] = order.index(policy[key])
+
+
 def balanced_selection(choices, limit):
     """Input is sorted by arrival, then walking. Times are seconds from departure."""
     selected, policy = _select(choices, limit)

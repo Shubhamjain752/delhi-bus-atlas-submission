@@ -15,7 +15,7 @@ from inspect import signature
 from pathlib import Path
 
 from .schedule import cache_schedule, rows
-from .preferences import balanced_selection
+from .preferences import balanced_selection, show_alternatives
 from .changes import extend, total_walk, walks
 from . import transfer_index
 from .boarding import PlatformPath
@@ -907,6 +907,7 @@ class _Query:
             if nearby:
                 result["nearby_alighting_option"] = nearby
         if policy is not None:
+            show_alternatives(result["journeys"], policy)
             result["balanced_choices"] = policy
         return result
 
