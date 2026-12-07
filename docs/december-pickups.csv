@@ -1,0 +1,87 @@
+id,group,atlas_stop,atlas_lines,atlas_pickup_prediction_s,atlas_pickup_lo_s,atlas_pickup_hi_s,atlas_error_s,raftaar_stop,raftaar_lines,raftaar_pickup_prediction_s,raftaar_pickup_lo_s,raftaar_pickup_hi_s,raftaar_error_s,atlas_first_ride_source,raftaar_walk_s,atlas_walk_to_raftaar_m,atlas_walk_to_raftaar_s,at_raftaar_stop
+fresh-2026-10-25-02,different stops,Taj Palace Hotel,2,2670,1425,1436,1239.5,Taj Palace Hotel,1,3882,5766,5777,-1889.5,timetable,90,,,unmapped within 1600 m
+fresh-2026-10-25-06,same stop,Vijaya Laxmi Apartment,1,990,748,770,231.0,Vijaya Laxmi Apartment,2,534,611,622,-82.5,gps_historical,114,140,112,by lower bound
+fresh-2026-10-25-07,same passage,Maharani Bagh,10,750,57,79,682.0,Maharani Bagh,9,120,57,79,52.0,timetable,0,0,0,by lower bound
+fresh-2026-10-25-09,same passage,Kangan Heri  II,1,870,5109,5120,-4244.5,Kangan Heri  II,1,6864,5109,5120,1749.5,timetable,546,585,468,by lower bound
+fresh-2026-10-25-10,same passage,Red Fort,1,390,1157,1209,-793.0,Red Fort,1,432,1157,1209,-751.0,gps_historical,0,20,16,by lower bound
+fresh-2026-10-25-13,same stop,Metal Forging,2,390,178,200,201.0,Metal Forging,1,612,1183,1194,-576.5,timetable,0,0,0,by lower bound
+fresh-2026-10-25-15,different stops,Kakrola More,1,3104,5721,5732,-2622.5,Kakrola Bridge,12,486,592,603,-111.5,timetable,240,,,unmapped within 1600 m
+fresh-2026-10-25-16,different stops,Trilok Puri 22 Block MCD School,1,130,12528,12539,-12403.5,Trilok Puri 13 Block,8,744,1092,1103,-353.5,timetable,552,,,unmapped within 1600 m
+fresh-2026-10-25-19,same passage,Radisson Blu Paschim Vihar /Paschim Vihar Power Houe,2,450,369,391,70.0,Radisson Blu Paschim Vihar /Paschim Vihar Power Houe,3,318,369,391,-62.0,gps_historical,0,0,0,by lower bound
+fresh-2026-10-25-20,different stops,Satyam/Doctors Apartments,2,330,714,725,-389.5,Dharamshila Hospital,1,2532,2940,2951,-413.5,timetable,426,514,411,by lower bound
+fresh-2026-10-25-21,same passage,Kalkaji Depot,1,690,509,520,175.5,Kalkaji Depot,1,1218,509,520,703.5,timetable,162,160,128,by lower bound
+fresh-2026-10-25-22,same passage,INA Metro Station( Dilli Haat),10,450,254,265,190.5,INA Metro Station( Dilli Haat),11,330,254,265,70.5,gps_historical,0,16,13,by lower bound
+fresh-2026-10-25-23,different stops,NHW 8 CROSSING,2,570,3757,3768,-3192.5,Kendriya Vidhyalaya APS Colony,11,684,736,747,-57.5,timetable,552,748,599,by lower bound
+fresh-2026-10-25-24,different stops,Khera Village 2 / Khera School,4,1110,894,916,205.0,Khera Village 1,5,672,566,577,100.5,timetable,120,,,unmapped within 1600 m
+fresh-2026-10-26-05,different stops,Punjabi Bagh Extension,2,1710,1073,1084,631.5,Punjabi Bagh Extension,2,1308,734,745,568.5,timetable,360,638,511,by lower bound
+fresh-2026-10-26-06,same passage,Brahm Shakti Hospital,18,270,131,142,133.5,Brahm Shakti Hospital,13,228,131,142,91.5,timetable,0,0,0,by lower bound
+fresh-2026-10-26-07,different stops,Faiz Road,1,990,695,706,289.5,Guru Govind Singh Crossing,6,1074,1244,1255,-175.5,timetable,744,1176,949,by lower bound
+fresh-2026-10-26-09,same stop,Daya Basti Flyover,5,330,87,109,232.0,Daya Basti Flyover,23,90,28,50,51.0,gps_historical,0,0,0,by lower bound
+fresh-2026-10-26-10,same passage,Keshav Kunj Apartments,1,1650,2972,2983,-1327.5,Keshav Kunj Apartments,1,1416,2972,2983,-1561.5,timetable,306,336,269,by lower bound
+fresh-2026-10-26-11,different stops,Pusta xing,1,990,623,634,361.5,Pusta xing,2,510,1715,1726,-1210.5,timetable,204,,,unmapped within 1600 m
+fresh-2026-10-26-12,same passage,Radio Colony,5,210,431,452,-231.5,Radio Colony,5,240,431,452,-201.5,gps_historical,0,0,0,by lower bound
+fresh-2026-10-26-18,same passage,Najafgarh Delhi Gate,15,210,442,453,-237.5,Najafgarh Delhi Gate,14,234,442,453,-213.5,timetable,0,86,68,by lower bound
+fresh-2026-10-26-19,different stops,ISBT Kashmere Gate (Lothian Road),13,870,782,804,77.0,Yamuna Bazaar,7,510,813,824,-308.5,timetable,192,,,unmapped within 1600 m
+fresh-2026-10-26-21,different stops,Uttam Nagar (Najafgarh Road),2,360,9002,9013,-8647.5,A1 Janakpuri,10,456,240,251,210.5,timetable,180,,,unmapped within 1600 m
+fresh-2026-10-26-22,different stops,S.S. Kanya Vidhyalaya ( Jharoda School ),3,1230,1325,1336,-100.5,PTS Jharoda,5,846,604,615,236.5,timetable,276,,,unmapped within 1600 m
+fresh-2026-10-27-04,same passage,PASCHIM VIHAR GH 13/14,1,1437,588,599,843.5,PASCHIM VIHAR GH 13/14,1,6600,588,599,6006.5,timetable,138,181,145,by lower bound
+fresh-2026-10-27-07,different stops,Supreme Court,1,834,1294,1305,-465.5,ITPO Gate No. 3,6,516,406,417,104.5,gps_historical,270,,,unmapped within 1600 m
+fresh-2026-10-27-08,same passage,Delhi Gate / Ambedkar Stadium Terminal,7,210,1118,1130,-914.0,Delhi Gate / Ambedkar Stadium Terminal,8,186,1118,1130,-938.0,timetable,0,0,0,by lower bound
+fresh-2026-10-27-09,different stops,VIVAKANAND HOSPITAL / Acharya Vikramadity Hospital,1,870,624,635,240.5,East Guru Angad Nagar,4,612,1160,1171,-553.5,timetable,354,,,unmapped within 1600 m
+fresh-2026-10-27-10,same stop,Rohini Sec 16 (Maharaja Aggarsen Dharam Sthal),1,810,1112,1123,-307.5,Rohini Sec 16 (Maharaja Aggarsen Dharam Sthal),5,564,301,312,257.5,timetable,228,225,180,by lower bound
+fresh-2026-10-27-11,same passage,Mahipal Pur Extension,11,390,1093,1104,-708.5,Mahipal Pur Extension,11,474,1093,1104,-624.5,timetable,0,,,unmapped within 1600 m
+fresh-2026-10-27-16,different stops,MCD Dispensary,1,1737,728,750,998.0,KARAWAL NAGAR,2,1440,3505,3516,-2070.5,timetable,834,1332,1066,by lower bound
+fresh-2026-10-27-17,same stop,C2 Janak Puri,31,90,97,119,-18.0,C2 Janak Puri,19,246,5722,5733,-5481.5,timetable,0,,,unmapped within 1600 m
+fresh-2026-10-27-20,same passage,Aurobindo College,2,450,2341,2352,-1896.5,Aurobindo College,2,576,2341,2352,-1770.5,gps_historical,0,0,0,by lower bound
+fresh-2026-10-27-21,same passage,Rajapuri,16,870,642,664,217.0,Rajapuri,15,414,642,664,-239.0,gps_historical,96,482,385,by lower bound
+fresh-2026-10-28-05,different stops,Udyog Bhawan,8,810,885,896,-80.5,Udyog Bhawan,6,558,1409,1431,-862.0,timetable,192,248,198,by lower bound
+fresh-2026-10-28-10,different stops,Hanuman Mandir,1,750,1002,1013,-257.5,Kali Mata Mandir,12,120,1573,1595,-1464.0,gps_historical,0,30,24,by lower bound
+fresh-2026-10-28-13,same passage,Ashok Park  (Rohtak Road),30,90,2676,2687,-2591.5,Ashok Park  (Rohtak Road),28,114,2676,2687,-2567.5,timetable,0,24,19,by lower bound
+fresh-2026-10-28-16,same passage,Government Press,11,90,207,218,-122.5,Government Press,11,270,207,218,57.5,gps_historical,0,0,0,by lower bound
+fresh-2026-10-28-17,different stops,Ambika Vihar,1,1824,12602,12613,-10783.5,Nihal Vihar Xing,2,1128,1868,1879,-745.5,timetable,186,1262,1010,by lower bound
+fresh-2026-10-28-18,same passage,ISAR,2,630,778,800,-159.0,ISAR,1,774,778,800,-15.0,gps_historical,96,132,106,by lower bound
+fresh-2026-10-28-19,same passage,Balti Factory / Kamal Vihar,4,1110,794,805,310.5,Balti Factory / Kamal Vihar,4,540,794,805,-259.5,timetable,0,0,0,by lower bound
+fresh-2026-10-28-21,different stops,CRPF Jharoda,5,750,707,718,37.5,CRPF Jharoda,2,774,699,710,69.5,timetable,108,103,83,by lower bound
+fresh-2026-10-28-22,same passage,Model Town III,13,210,367,400,-173.5,Model Town III,21,174,367,400,-209.5,gps_historical,0,12,10,by lower bound
+fresh-2026-10-28-23,different stops,Karkardooma DDA Flats,1,1659,1884,1906,-236.0,Jagriti Enclave,2,888,1748,1759,-865.5,timetable,282,1322,1057,by lower bound
+fresh-2026-10-28-24,different stops,RK Puram Sec 1,6,930,467,478,457.5,Mohan Singh Market / R K  Puram Sec-6,3,1482,819,841,652.0,timetable,702,787,630,by lower bound
+fresh-2026-10-29-09,same passage,Govt Model School,1,390,0,11,384.5,Govt Model School,3,426,0,11,420.5,gps_historical,0,12,10,inside interval
+fresh-2026-10-29-11,different stops,Laxmi Nagar Metro Station / Laxmi Nagar,36,150,167,189,-28.0,Laxmi Nagar X-ing / Laxmi Nagar,7,336,316,327,14.5,gps_historical,210,,,unmapped within 1600 m
+fresh-2026-10-29-12,same passage,Banarsi Daas Estate Timarpur,2,330,653,664,-328.5,Banarsi Daas Estate Timarpur,2,390,653,664,-268.5,timetable,0,3,2,by lower bound
+fresh-2026-10-29-15,same passage,Nawada,8,510,135,146,369.5,Nawada,11,204,135,146,63.5,timetable,0,57,46,by lower bound
+fresh-2026-10-29-19,same stop,Batla House,2,1890,441,463,1438.0,Batla House,4,882,625,636,251.5,timetable,228,230,184,by lower bound
+fresh-2026-10-29-20,different stops,Guru Hari Kishan Nagar/GH-14 PASHIM VIHAR,1,685,1000,1011,-320.5,Radisson Blu Paschim Vihar /Paschim Vihar Power Houe,3,1098,4739,4750,-3646.5,gps_historical,594,733,586,by lower bound
+fresh-2026-10-29-21,same stop,Jounti / Jonti Village,4,930,2156,2167,-1231.5,Jounti / Jonti Village,6,678,1632,1643,-959.5,timetable,0,0,0,by lower bound
+fresh-2026-10-29-22,different stops,Press Enclave,1,1890,5846,5857,-3961.5,Said ul zeb,7,1164,834,844,325.0,timetable,780,,,unmapped within 1600 m
+fresh-2026-10-30-02,same passage,Mother Dairy,6,450,472,483,-27.5,Mother Dairy,9,1458,472,483,980.5,timetable,0,0,0,by lower bound
+fresh-2026-10-30-07,different stops,Gulmohar Park Gate No 7,1,1590,2909,2920,-1324.5,Kamla Nehru College,1,1308,1789,1800,-486.5,timetable,414,,,unmapped within 1600 m
+fresh-2026-10-30-11,same passage,Swatantra Bharat Mills / DLF,2,390,761,772,-376.5,Swatantra Bharat Mills / DLF,2,504,761,772,-262.5,gps_historical,0,,,unmapped within 1600 m
+fresh-2026-10-30-13,same stop,Shyam Chowk,1,1170,4958,4980,-3799.0,Shyam Chowk,1,1560,336,347,1218.5,timetable,330,475,380,after upper bound
+fresh-2026-10-30-18,same stop,"Rohini Sec 7 and sec 8,9",1,413,704,726,-302.0,"Rohini Sec 7 and sec 8,9",7,462,447,458,9.5,timetable,240,298,238,by lower bound
+fresh-2026-10-30-19,same stop,Thana DB Gupta Road,1,2347,6409,6420,-4067.5,Thana DB Gupta Road,8,564,655,666,-96.5,timetable,84,189,151,by lower bound
+fresh-2026-10-30-20,same passage,Asian Market,6,270,23,34,241.5,Asian Market,9,228,23,34,199.5,gps_historical,0,63,50,after upper bound
+fresh-2026-10-30-21,different stops,Britannia,3,1110,2486,2497,-1381.5,Shakurpur Village / Shiv Mandir,4,1026,1063,1074,-42.5,gps_historical,492,667,534,by lower bound
+fresh-2026-10-30-22,different stops,Samachar Appartments,1,1170,1687,1709,-528.0,Samachar Appartments,3,1026,767,778,253.5,timetable,48,,,unmapped within 1600 m
+fresh-2026-10-30-24,same passage,Pink Appartement Gate No.2,1,510,640,651,-135.5,Pink Appartement Gate No.2,1,702,640,651,56.5,timetable,168,230,184,by lower bound
+fresh-2026-10-31-01,different stops,ITO AGCR /  ITO,2,990,2588,2599,-1603.5,Delhi Secretariat,2,2898,975,986,1917.5,timetable,642,,,unmapped within 1600 m
+fresh-2026-10-31-04,different stops,Gupta Market,4,1170,1255,1276,-95.5,MOOL CHAND HOSPITAL,1,3852,13551,13573,-9710.0,timetable,690,1180,956,by lower bound
+fresh-2026-10-31-05,same stop,Alipur Garhi,6,750,1550,1561,-805.5,Alipur Garhi,7,606,230,241,370.5,timetable,222,432,346,after upper bound
+fresh-2026-10-31-06,different stops,Mohammad Pur Gaon,1,750,425,436,319.5,Bakhtawar Pur Village,6,1128,2513,2524,-1390.5,timetable,828,850,680,by lower bound
+fresh-2026-10-31-09,different stops,Kaithwara / Zero Pusta,1,571,1151,1173,-591.0,New Usman Pur Pusta No-1,6,420,178,200,231.0,timetable,120,421,337,after upper bound
+fresh-2026-10-31-13,same passage,Shankat Hara Ganpati Mandir,1,330,4692,4703,-4367.5,Shankat Hara Ganpati Mandir,1,606,4692,4703,-4091.5,timetable,0,0,0,by lower bound
+fresh-2026-10-31-14,different stops,Baroda House,3,1230,1916,1949,-702.5,National Gallery Of Modern Art,4,528,811,822,-288.5,timetable,72,,,unmapped within 1600 m
+fresh-2026-10-31-16,same passage,Rajouri Garden Market,1,239,268,290,-40.0,Rajouri Garden Market,2,768,268,290,489.0,gps_historical,0,0,0,by lower bound
+fresh-2026-10-31-23,same passage,Rohini Sec21,4,870,2715,2726,-1850.5,Rohini Sec21,4,1230,2715,2726,-1490.5,timetable,570,713,570,by lower bound
+fresh-2026-12-03-01,different stops,Pitam Pura KD Block,6,570,458,479,101.5,Kapil Vihar,1,1182,768,812,392.0,gps_historical,546,,,unmapped within 1600 m
+fresh-2026-12-03-03,same passage,Rainy Well,2,330,1349,1393,-1041.0,Rainy Well,1,780,1349,1393,-591.0,gps_historical,0,0,0,by lower bound
+fresh-2026-12-03-09,same passage,Kali Mata Mandir,9,690,52,72,628.0,Kali Mata Mandir,6,288,52,72,226.0,gps_historical,0,30,24,by lower bound
+fresh-2026-12-03-11,same stop,Mandir Marg / Balmiki Mandir,1,258,1714,1736,-1467.0,Mandir Marg / Balmiki Mandir,2,738,1074,1107,-352.5,gps_historical,156,202,162,by lower bound
+fresh-2026-12-03-12,same passage,Dwarka Metro Station,1,480,1343,1376,-879.5,Dwarka Metro Station,1,840,1343,1376,-519.5,gps_historical,0,0,0,by lower bound
+fresh-2026-12-03-13,different stops,Roop Nagar / Shakti Nagar (GT Road),3,1050,2717,2761,-1689.0,Roop Nagar (GT Road),7,594,5065,5098,-4487.5,gps_historical,78,732,586,by lower bound
+fresh-2026-12-03-15,different stops,Jaitpur Crossing,4,870,118,151,735.5,Badarpur M B Road / Rajiv Gandhi Stadium,7,600,646,716,-81.0,gps_historical,390,,,unmapped within 1600 m
+fresh-2026-12-03-16,same stop,Aero City Metro Station,1,2070,1808,1863,234.5,Aero City Metro Station,3,1680,1228,1294,419.0,gps_historical,528,534,427,by lower bound
+fresh-2026-12-03-18,same passage,Hamdard Nagar / Sangam Vihar,24,30,903,937,-890.0,Hamdard Nagar / Sangam Vihar,10,162,903,937,-758.0,gps_historical,0,27,22,by lower bound
+fresh-2026-12-03-19,different stops,Panchsheel Enclave,3,630,1317,1350,-703.5,Panchsheel Enclave,1,948,2435,2457,-1498.0,gps_historical,180,,,unmapped within 1600 m
+fresh-2026-12-03-20,same passage,Rashid Market,4,1350,808,830,531.0,Rashid Market,2,1536,808,830,717.0,gps_historical,90,181,145,by lower bound
+fresh-2026-12-03-21,same passage,Shakur Pur Crossing,9,150,532,565,-398.5,Shakur Pur Crossing,5,174,532,565,-374.5,gps_historical,0,0,0,by lower bound
+fresh-2026-12-03-23,different stops,Subroto Park (Arjun Path) / Singhnal Enclave,15,870,389,411,470.0,Subroto Park (Arjun Path) /  Singhnal Enclave,2,726,3716,3748,-3006.0,gps_historical,210,,,unmapped within 1600 m

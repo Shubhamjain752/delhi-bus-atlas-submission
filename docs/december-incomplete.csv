@@ -1,0 +1,32 @@
+id,depart,result,first_stop,last_stop,routes,assumed_ready_at,first_gap_m,last_gap_m
+fresh-2026-10-25-03,2026-10-25T00:38:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-25-11,2026-10-25T09:22:00+05:30,arrange_both_ends,Dwarka Sec 9 Metro Station / BSF Camp / Bagdola Village,Manohar Nagar,718DOWN | BYPASS EXPRESS DOWN,2026-10-25T09:37:00+05:30,212,732
+fresh-2026-10-26-01,2026-10-26T00:52:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-26-02,2026-10-26T00:51:00+05:30,arrange_both_ends,Telephone Exchange ((GRAND TRUNK ROAD)),Pushpa Bhawan,0236(NS)UP | 419UP,2026-10-26T01:11:00+05:30,1076,991
+fresh-2026-10-26-04,2026-10-26T00:50:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-26-08,2026-10-26T07:33:00+05:30,check_last_walk,ROHINI SECTOR 11,Dwarka Sec-19 Pkt. -3,975DOWN | DW-3DOWN | 724EXTDOWN,,,248
+fresh-2026-10-26-14,2026-10-26T13:09:00+05:30,arrange_both_ends,Trilok Puri 13 Block,Shastri Nagar Shiv Mandir,359DOWN | 354DOWN,2026-10-26T13:24:00+05:30,384,666
+fresh-2026-10-27-01,2026-10-27T00:30:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-27-06,2026-10-27T07:46:00+05:30,arrange_both_ends,Vasant Kunj DPS,Survya Priya Vihar,D-1104UP | 764UP,2026-10-27T08:01:00+05:30,499,748
+fresh-2026-10-27-13,2026-10-27T13:29:00+05:30,check_last_walk,Vidhan Sabha Metro Station,Nehru Place Apartment,U-SPL-16DOWN | 445DOWN,,,248
+fresh-2026-10-27-19,2026-10-27T17:37:00+05:30,arrange_both_ends,Dhaula Kuan (Ring Road),Nirmal Hospital,974DOWN | 962UP,2026-10-27T17:52:00+05:30,509,515
+fresh-2026-10-27-24,2026-10-27T19:33:00+05:30,check_last_walk,Mohammadpur Village,Zoo,D-010DOWN | D-006DOWN,,,112
+fresh-2026-10-28-06,2026-10-28T07:42:00+05:30,check_last_walk,RK Puram Sec 1,Rohini Sec.-17,448DOWN | 984ADOWN | 879UP | 106DOWN,,,179
+fresh-2026-10-28-09,2026-10-28T09:23:00+05:30,check_last_walk,Rohini Sec11 (Aggarwal Sabha),Akshardham Metro Station,106DOWN | 118EXTUP | D-5401UP,,,254
+fresh-2026-10-28-11,2026-10-28T09:04:00+05:30,check_last_walk,Rohini Sec 27 and 30 Crossing,Bawana Depot,119UP | D-3304DOWN,,,192
+fresh-2026-10-28-15,2026-10-28T13:21:00+05:30,arrange_both_ends,Jahangirpuri Metro Station GT Road,Prem Piyau,106UP | D-3303UP,2026-10-28T13:36:00+05:30,214,261
+fresh-2026-10-29-01,2026-10-29T00:38:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-29-04,2026-10-29T00:31:00+05:30,arrange_both_ends,Madanpur Dabas,Kunwar Singh Nagar / Ranhola Extension,915DOWN | 978DOWN | 0236(NS)UP | 978STLDOWN,2026-10-29T00:51:00+05:30,151,804
+fresh-2026-10-29-08,2026-10-29T07:51:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-29-13,2026-10-29T13:28:00+05:30,check_last_walk,Govindpuri Gail No 3,Mayur Vihar Ph 1 Terminal / Mayur Vihar Ph-1 X-ing /,469DOWN | 611ADOWN,,,142
+fresh-2026-10-30-01,2026-10-30T00:31:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-30-04,2026-10-30T00:47:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-30-06,2026-10-30T07:56:00+05:30,check_last_walk,Mukharji Nagar Xing,Shalimar Bagh Village /  Shalimar Bagh Village Govt School,153UP | D-3202UP,,,221
+fresh-2026-10-30-10,2026-10-30T09:27:00+05:30,check_last_walk,Shakarpur / Bank Enclave Kishan Kunj / Kishan Kunj,Bakhtawar Pur School,YMSPLUS | 162UP | D-125STLUP,,,223
+fresh-2026-10-31-02,2026-10-31T00:52:00+05:30,no_stop_suggestion,,,,,,
+fresh-2026-10-31-03,2026-10-31T00:45:00+05:30,arrange_both_ends,Tilak Nagar Terminal,Mother Dairy,546UP | 0740(NS)DOWN,2026-10-31T01:00:00+05:30,299,549
+fresh-2026-10-31-12,2026-10-31T09:24:00+05:30,arrange_both_ends,Kirbi Place,Bhalaswa Crossing / Bhalaswa Golf Course,AIRPORT-06UP | MC715UP,2026-10-31T09:39:00+05:30,526,781
+fresh-2026-10-31-18,2026-10-31T17:49:00+05:30,arrange_both_ends,Indra Vihar,Mayur Vihar Phase III A1 Block,185DOWN | 348UP,2026-10-31T18:09:00+05:30,103,1010
+fresh-2026-12-03-02,2026-12-03T06:05:00+05:30,arrange_both_ends,New Police Lines,Vasant Kunj DPS,TMS(-)DOWN | 578UP | D-004UP | D-1104DOWN,2026-12-03T06:20:00+05:30,701,696
+fresh-2026-12-03-05,2026-12-03T06:05:00+05:30,arrange_both_ends,Mahipal Pur (NH8) / MAHIPAL PUR CROSSING,Sector-22 Noida H-Blk.,578DOWN | 392STLUP,2026-12-03T06:25:00+05:30,333,1089
+fresh-2026-12-03-08,2026-12-03T06:10:00+05:30,check_last_walk,Moti Nagar Market,Kalindi Kunj,410UP | 429UP | D-022UP | D-8802DOWN,,,254

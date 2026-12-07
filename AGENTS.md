@@ -2,7 +2,11 @@
 
 ## Where to begin
 
-For the December planner, start with [how Atlas compares stops](docs/technical-note.md#choosing-a-platform-and-an-exit-together) and [the latest comparison](docs/joint-comparison.md). The video and the original November field forecasts describe the competition build.
+For the December planner, start with [the transfer search](docs/bus-changes.md), [how Atlas compares stops](docs/technical-note.md#choosing-a-platform-and-an-exit-together) and [the latest comparison](docs/december-comparison.md). The video and original field forecasts describe the November competition build.
+
+When changing the number of buses or the walking map, check `transit/changes.py`, `transit/transfer_index.py` and `tests/test_multi_change.py`. Run `python tools/build_transfer_index.py` after a walking change. Keep each directed transfer walk, the 90-second allowance and the service date through every round. Never score a nearby stop example as a full journey. Keep distance estimates separate from mapped walks and GPS inference separate from sightings. The [Promon audit](docs/promon-verification-audit.md) shows why these choices matter.
+
+For a release, run `python tools/verify_december_panel.py` against the published tables. With Playwright and Chromium installed, run `python tools/check_changes_browser.py http://127.0.0.1:8765` from the repository root. Repeat against the public URL. The check covers the API guide, two and three changes, walking gaps, the 502UP replay, phone and desktop widths and all three PDFs. It intercepts the Google Maps buttons so no location is sent to Google. The [earlier misses](docs/known-walks.md) are regression examples. Select different trips before measuring the effect of another change.
 
 When changing boarding advice, check `transit/joint.py`, `transit/boarding_history.py` and `tests/test_joint.py`. A line may have its own exit and final walk. Preserve that choice in the map, API, frozen predictions and replay. Run `python tools/compare_joint.py` for the published figures. Keep 26 October separate because we inspected those errors while choosing the rule.
 

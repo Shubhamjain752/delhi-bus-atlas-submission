@@ -1,5 +1,7 @@
 # Does choosing the bus and the exit together save time?
 
+This report describes the earlier December planner at `fa1ae07`. The [new comparison](december-comparison.md) tests the revised walking map and journeys with up to three changes.
+
 Atlas improved its pickup estimates slightly. We found no evidence of a faster trip overall. Raftaar returned more routes and predicted more pickups accurately. Atlas had a small advantage on average arrival error, but Raftaar was closer on more individual journeys.
 
 ### The same 216 new searches
@@ -34,7 +36,7 @@ The new search changed the first set of instructions on 22 trips. It changed the
 
 Raftaar combines service frequencies during its search. Atlas relies on observed waits at specific platforms and checks the walk on a street map. On the 24 comparable pickups where they chose different platforms, Atlas was closer on average (11.22 versus 17.68 minutes). On 98 with the same platform, Raftaar was closer (13.74 versus 15.59). The next question is which lines passengers should accept at the same stop and how long they usually wait for that group.
 
-Raftaar offered a bus on 21 requests where Atlas had none. Six of those itineraries used two changes, beyond Atlas’s current limit. We checked the other 15 against the Atlas walking map. Every one had a first or final walk Atlas could not route to the platform Raftaar chose. This explains why Atlas could not copy those journeys. It does not tell us whether a pedestrian could make those walks in person. Atlas alone found a bus on four requests. [Repeat the walking check](../tools/check_joint_walks.py)
+Raftaar offered a bus on 21 requests where Atlas had none. Six of those itineraries used two changes, beyond the one-change limit in that release. We checked the other 15 against the Atlas walking map. Every one had a first or final walk Atlas could not route to the platform Raftaar chose. This explains why Atlas could not copy those journeys. It does not tell us whether a pedestrian could make those walks in person. Atlas alone found a bus on four requests. [What we found in the 15 walks](walking.md#why-the-planners-disagreed-on-15-journeys) · [Repeat the walking check](../tools/check_joint_walks.py)
 
 **After midnight**, Atlas returned 14 of 18 plans and Raftaar returned 17. Only four finishes could be compared. On 3 December, the date outside both planners’ October history, Atlas was slightly closer on average for 30 matched pickups (17.30 vs 17.48 minutes). Only six finishes could be compared. These samples are too small for a general claim.
 

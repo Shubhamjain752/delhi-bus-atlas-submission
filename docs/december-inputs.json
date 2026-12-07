@@ -1,0 +1,285 @@
+{
+  "cases_sha256": "75909a4b2ff086ec77ff0009e45f37a84e79e898e5c6e065fa9c1df0809fdc33",
+  "forecasts": {
+    "current": {
+      "inputs": {
+        "arm": "current",
+        "assets": {
+          "boarding-history.npz": "24cf8bb9d4ef97295ab04593cf1ad9c7b47bc6381872644482ff67adf3284dec",
+          "eta_model.json.gz": "10966c5d60d1fa409249800029b68c0957dd4990c87c20947f23c465d76975e6",
+          "from-2026-11/eta_model.json.gz": "58d4128fcef195ba3c93449a6481c25012f927720aafee381a104f6774673c2e",
+          "from-2026-11/weekend/eta_model.json.gz": "54c2bd2ea484cef48ba23c59751f3851b99300f721cdaefea81cc99daf174c98",
+          "metro-entrances.json": "a18a76364b5b1ea25a413644a127074bebd617ba60d4018439ae8c529a76671f",
+          "platform-walk-times.json.gz": "5a01b582782cb2f370f13bfec3de38f8aa7df99e32d615d69df1f109a5b342cc",
+          "walk-approaches.npz": "7ddbf96743844917a2927ad5e0fef4f30727c1ee86bb1cd4cb9ad2ea25a1be80",
+          "walk-crossings.json": "3dfe2e6b77244d1ff683fdd1819f9e28cdfc9885d0a9273e6cd43b3fa575b0e2",
+          "walk-estimates.json": "fa863a70cd3563d1a46dda9c2632498472beedf28b82b3f4a3f6e8ef3868cbad",
+          "walk-meta.json": "949ed648271ccfe2805c4feea440bc99365a5a0f16116b8325326d202581e782",
+          "walk-station-access.json": "8fcb26e7e9691fd6c7663889c745c181b98ac1d39eebd591dc45527d6dbed965",
+          "walk-surface.json": "9f639e1a0c97a6d73ac642299b1726b418f9cb3be50a8356239be39408485b17",
+          "walk.npz": "6d385312b9be4ccad97ebbfd8386082c2c673d06e2752ddce3bb1b70e2026404",
+          "weekend/eta_model.json.gz": "d0933f0ddebf2b86a2927b8c27ba890bebc6b0edf0b3bf0ed25bb45a7e5ed02b"
+        },
+        "gtfs": "8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05",
+        "live": false,
+        "requests": "d5174ed9d30c6e949563e4feaf6b47098eb67ab462bf0c73b1f2c17f36e53b6a",
+        "settings": {
+          "limit": 5,
+          "max_transfers": 3,
+          "preference": "balanced",
+          "transfer_buffer_seconds": 90,
+          "transfer_walk_m": 400
+        },
+        "source": {
+          "transit/__init__.py": "71c92cbb0967c8a0eba5a749cd99533986c9ed846722523a659fbf1fb079429a",
+          "transit/api.py": "ec0aa574b27188e02ea59e9b2b6c9688cc6d7f4e2abbee9d74a26d9e90193c13",
+          "transit/arrivals.py": "e04154d64fb32c599b4f923d81353c14635eb84cc02bd32230aa5bfd4420771d",
+          "transit/boarding.py": "cd9d88ba64ad4e63e0e3fb456fe6e83e5f4fa939c3727e3f160f03c1c7f20caa",
+          "transit/boarding_history.py": "e68c0b678f2c0071d8477ddad410f537b4a4539578362280aa8bfc987c1dc014",
+          "transit/changes.py": "a8bbf4ed6179310de557be36c31659ae56d91b2669e2d81d5261c6fc9d0a5052",
+          "transit/contract.py": "bb5a6abdbae6573c728e4113fffd281c8cb129269d6d5d31a79f790cefd1531c",
+          "transit/endpoints.py": "381c5c619529fd11cf12e57a811de7e29158a6b8e8364738363f8a2f659d36d7",
+          "transit/eta.py": "33ca8bc1f115d86fff7c0ee3e683bb1ce8c8b5a14b0fb8cc6dd2633e6fd2a449",
+          "transit/field_trials.py": "2db435a8b8253757d17223d1ff14de2cf422d3caecf1bfe32511f1c897e5e83e",
+          "transit/joint.py": "f409c374131134f68478d23b5f4a4d5e9083c983548432512eae77ac85e0dcbe",
+          "transit/live.py": "d44275dfd436a147ea1953ce1b86094852a78d1bdf921fcc4992663c176c0bcb",
+          "transit/preferences.py": "65a892947cfd5e1d78ad092559f49cf4405268ff1ca9892a7bca469da8c4d1ba",
+          "transit/replay.py": "5047b7e05904011c93268f47794cb659facdaaf1441daa419f361bf4f21788ca",
+          "transit/route_observation.py": "47acdd2cf22d1b7e4f79392d997727492306f6ae48c05996b8e4522130e65b7b",
+          "transit/router.py": "2b87634f26d0a1e5f27ad4573cab029503c0d9a0e4ab7bfab906ac8e252a84d6",
+          "transit/schedule.py": "910e4005934e157c842d07dd8a889fd537f91df63cbbb7ab74e8fe49c7ceb3ea",
+          "transit/transfer_index.py": "64a7817bc18aba841948360840de065375076ff3ff0de9a2d9b1df7aa448dcf8",
+          "transit/walking.py": "78842df1c6f39a8fbb094013ef8b735b359ec2e6b52c671576252e830bed6a81",
+          "transit/walking_option.py": "c91990a7aa3faaf56223df9795ba90aa9ae7b4530adb4b197ba226a3b8993b13"
+        }
+      },
+      "sha256": "5abab2d2dae334e27bae44096a23b2c2c3e524bdf52e02af1aaff7b2daa199a3"
+    },
+    "opt_in": {
+      "inputs": {
+        "arm": "opt_in",
+        "assets": {
+          "boarding-history.npz": "24cf8bb9d4ef97295ab04593cf1ad9c7b47bc6381872644482ff67adf3284dec",
+          "eta_model.json.gz": "10966c5d60d1fa409249800029b68c0957dd4990c87c20947f23c465d76975e6",
+          "from-2026-11/eta_model.json.gz": "58d4128fcef195ba3c93449a6481c25012f927720aafee381a104f6774673c2e",
+          "from-2026-11/weekend/eta_model.json.gz": "54c2bd2ea484cef48ba23c59751f3851b99300f721cdaefea81cc99daf174c98",
+          "metro-entrances.json": "a18a76364b5b1ea25a413644a127074bebd617ba60d4018439ae8c529a76671f",
+          "platform-walk-times.json.gz": "5a01b582782cb2f370f13bfec3de38f8aa7df99e32d615d69df1f109a5b342cc",
+          "walk-approaches.npz": "7ddbf96743844917a2927ad5e0fef4f30727c1ee86bb1cd4cb9ad2ea25a1be80",
+          "walk-crossings.json": "3dfe2e6b77244d1ff683fdd1819f9e28cdfc9885d0a9273e6cd43b3fa575b0e2",
+          "walk-estimates.json": "fa863a70cd3563d1a46dda9c2632498472beedf28b82b3f4a3f6e8ef3868cbad",
+          "walk-meta.json": "949ed648271ccfe2805c4feea440bc99365a5a0f16116b8325326d202581e782",
+          "walk-station-access.json": "8fcb26e7e9691fd6c7663889c745c181b98ac1d39eebd591dc45527d6dbed965",
+          "walk-surface.json": "9f639e1a0c97a6d73ac642299b1726b418f9cb3be50a8356239be39408485b17",
+          "walk.npz": "6d385312b9be4ccad97ebbfd8386082c2c673d06e2752ddce3bb1b70e2026404",
+          "weekend/eta_model.json.gz": "d0933f0ddebf2b86a2927b8c27ba890bebc6b0edf0b3bf0ed25bb45a7e5ed02b"
+        },
+        "gtfs": "8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05",
+        "live": false,
+        "requests": "d5174ed9d30c6e949563e4feaf6b47098eb67ab462bf0c73b1f2c17f36e53b6a",
+        "settings": {
+          "allow_estimated_walks": true,
+          "limit": 5,
+          "max_transfers": 3,
+          "preference": "balanced",
+          "transfer_buffer_seconds": 90,
+          "transfer_walk_m": 400
+        },
+        "source": {
+          "transit/__init__.py": "71c92cbb0967c8a0eba5a749cd99533986c9ed846722523a659fbf1fb079429a",
+          "transit/api.py": "ec0aa574b27188e02ea59e9b2b6c9688cc6d7f4e2abbee9d74a26d9e90193c13",
+          "transit/arrivals.py": "e04154d64fb32c599b4f923d81353c14635eb84cc02bd32230aa5bfd4420771d",
+          "transit/boarding.py": "cd9d88ba64ad4e63e0e3fb456fe6e83e5f4fa939c3727e3f160f03c1c7f20caa",
+          "transit/boarding_history.py": "e68c0b678f2c0071d8477ddad410f537b4a4539578362280aa8bfc987c1dc014",
+          "transit/changes.py": "a8bbf4ed6179310de557be36c31659ae56d91b2669e2d81d5261c6fc9d0a5052",
+          "transit/contract.py": "bb5a6abdbae6573c728e4113fffd281c8cb129269d6d5d31a79f790cefd1531c",
+          "transit/endpoints.py": "381c5c619529fd11cf12e57a811de7e29158a6b8e8364738363f8a2f659d36d7",
+          "transit/eta.py": "33ca8bc1f115d86fff7c0ee3e683bb1ce8c8b5a14b0fb8cc6dd2633e6fd2a449",
+          "transit/field_trials.py": "2db435a8b8253757d17223d1ff14de2cf422d3caecf1bfe32511f1c897e5e83e",
+          "transit/joint.py": "f409c374131134f68478d23b5f4a4d5e9083c983548432512eae77ac85e0dcbe",
+          "transit/live.py": "d44275dfd436a147ea1953ce1b86094852a78d1bdf921fcc4992663c176c0bcb",
+          "transit/preferences.py": "65a892947cfd5e1d78ad092559f49cf4405268ff1ca9892a7bca469da8c4d1ba",
+          "transit/replay.py": "5047b7e05904011c93268f47794cb659facdaaf1441daa419f361bf4f21788ca",
+          "transit/route_observation.py": "47acdd2cf22d1b7e4f79392d997727492306f6ae48c05996b8e4522130e65b7b",
+          "transit/router.py": "2b87634f26d0a1e5f27ad4573cab029503c0d9a0e4ab7bfab906ac8e252a84d6",
+          "transit/schedule.py": "910e4005934e157c842d07dd8a889fd537f91df63cbbb7ab74e8fe49c7ceb3ea",
+          "transit/transfer_index.py": "64a7817bc18aba841948360840de065375076ff3ff0de9a2d9b1df7aa448dcf8",
+          "transit/walking.py": "78842df1c6f39a8fbb094013ef8b735b359ec2e6b52c671576252e830bed6a81",
+          "transit/walking_option.py": "c91990a7aa3faaf56223df9795ba90aa9ae7b4530adb4b197ba226a3b8993b13"
+        }
+      },
+      "sha256": "b522ae907a864dd25a656d5de5962cf0f8a1677fe35a89551c16bfc53ab16bb1"
+    },
+    "previous": {
+      "inputs": {
+        "arm": "previous",
+        "assets": {
+          "boarding-history.npz": "24cf8bb9d4ef97295ab04593cf1ad9c7b47bc6381872644482ff67adf3284dec",
+          "eta_model.json.gz": "10966c5d60d1fa409249800029b68c0957dd4990c87c20947f23c465d76975e6",
+          "from-2026-11/eta_model.json.gz": "58d4128fcef195ba3c93449a6481c25012f927720aafee381a104f6774673c2e",
+          "from-2026-11/weekend/eta_model.json.gz": "54c2bd2ea484cef48ba23c59751f3851b99300f721cdaefea81cc99daf174c98",
+          "metro-entrances.json": "e69e43391d36301c28375ae77dab0e0591999d6b3a25f142f032dfce29b6822c",
+          "walk-crossings.json": "3dfe2e6b77244d1ff683fdd1819f9e28cdfc9885d0a9273e6cd43b3fa575b0e2",
+          "walk-estimates.json": "96a85a468aa32be6a44b6869a79a02ac95b01e1e3b218384e06dd4244934d9f2",
+          "walk-meta.json": "949ed648271ccfe2805c4feea440bc99365a5a0f16116b8325326d202581e782",
+          "walk-station-access.json": "d94d315e9caab148ad12461cb208ddc91c0a6639aaee65327caa8cd467fa5db4",
+          "walk-surface.json": "9f639e1a0c97a6d73ac642299b1726b418f9cb3be50a8356239be39408485b17",
+          "walk.npz": "6d385312b9be4ccad97ebbfd8386082c2c673d06e2752ddce3bb1b70e2026404",
+          "weekend/eta_model.json.gz": "d0933f0ddebf2b86a2927b8c27ba890bebc6b0edf0b3bf0ed25bb45a7e5ed02b"
+        },
+        "commit": "fa1ae07cfd966430c7a702f0fc1634eb0bbe9871",
+        "gtfs": "8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05",
+        "live": false,
+        "requests": "d5174ed9d30c6e949563e4feaf6b47098eb67ab462bf0c73b1f2c17f36e53b6a",
+        "settings": {
+          "limit": 5,
+          "max_transfers": 1,
+          "preference": "balanced",
+          "transfer_buffer_seconds": 90
+        },
+        "source": {
+          "transit/__init__.py": "93f3b4e8ea7d3d660899d0e99c4ae9e85b0b038a85ce82737d34ded4121b7590",
+          "transit/api.py": "0630c2d452f222f69fc090cb2d9a31164bfaddfc3965a8483d2e9199b40a2161",
+          "transit/arrivals.py": "e04154d64fb32c599b4f923d81353c14635eb84cc02bd32230aa5bfd4420771d",
+          "transit/boarding.py": "e9edc637315f685936366aafe5a3034f907f9ee4e5c54cc45b89daff2f8bcb0a",
+          "transit/boarding_history.py": "4d89e927332aadc584ff5e2682ebab4a84d8c9242347985f0f569d20dc479b0c",
+          "transit/contract.py": "0a79cc8611c2c6884632c40c6cbccaae522c9d22d15033ea475c1e66a91d23f4",
+          "transit/endpoints.py": "381c5c619529fd11cf12e57a811de7e29158a6b8e8364738363f8a2f659d36d7",
+          "transit/eta.py": "e060d63c27359c5f973344c42997e71555d56b9d6cbf42242b5836006536487d",
+          "transit/field_trials.py": "ef5d4e5672db908c8c3c05e435e8adb4ed886685bbd78c98a7ee0e97f240ff4c",
+          "transit/joint.py": "fb51574d0b194aac63534859596e4c906aece878f674af9c9f6cb781c406a4da",
+          "transit/live.py": "d44275dfd436a147ea1953ce1b86094852a78d1bdf921fcc4992663c176c0bcb",
+          "transit/preferences.py": "d1d055d862b9fb45f049279f6a5a893bdfd4718fe06d075caa4b57ecf0dbae0f",
+          "transit/replay.py": "75318eb564f2ff19cde55720d5f3ed5a455821f2a83f73eb8bc01b9ab2773b1a",
+          "transit/route_observation.py": "2cd2276599afb8fa86056d7d6cf9760da36e0fa6bb22097e5f5abc941ce75b94",
+          "transit/router.py": "a52475df0c28774c2c666247decdac7f56856223fbb89a4aaa8ec32f06d17bef",
+          "transit/schedule.py": "73e7530d90457cbca1fe907d015440d9c040b61cdb6ce19ad85b27bf3d25dd8a",
+          "transit/walking.py": "daaa0f71276cef15c215f127c16598b4b2b7590f79a42fe664d34a5b777d1e08",
+          "transit/walking_option.py": "50374e54ebc196f2c70def31c4fca179a5b2194e9abab03a52bca835ee98bc5f"
+        }
+      },
+      "sha256": "c29b808cdafb1de9de4fd42ddd9dc94245bfb4820de7ec7f6154a7dd1475f572"
+    },
+    "raftaar": {
+      "inputs": {
+        "arm": "raftaar",
+        "assets": {
+          "backtest.json": "c2f51f52a5b89ad7ada8f8cdf4f7895ac7b7ff769148ee85732712488587b94e",
+          "gtfs/pattern_stops.parquet": "4d6720b5672de4ff5df1c5618fff40c81e76eafebe4a91827a8d1a9d12ddb352",
+          "gtfs/patterns.parquet": "63cf9a35adaed42c2c78a4293c9bdd4c7aa02a5902c568a7d9469d25a97d5c05",
+          "gtfs/routes.parquet": "288ebed7c61e2d077d39363b75039e11cce52d6da9eee0e2adca322006bc7f4b",
+          "gtfs/segments.parquet": "58347d2c978189b1777b8705f99eb9c1fc00d62db62d3631b22f511e63d64845",
+          "gtfs/shapes.npz": "1f897639d435b7a9e42cf2eb0bed412fa411d54db9237b88ad9ce62a7992d0ef",
+          "gtfs/stops.parquet": "78521ad764ee067f6cb2262ad0494907e6dfb51060e31984fdeae31e7f3f5875",
+          "gtfs/summary.json": "c5ad23808b85918bc672d349ea47b611ceddfcc732be4cdbca864cf50f1108fe",
+          "gtfs/trips.parquet": "b5864aacb3f72b33175ff39ca2b10cfe061c97d0244e545a8918bb0594836cb2",
+          "match_stats.json": "d342507414be4b8e7e442c50f4418e476c9aff4b249162cc8edc288c8bb4a6c8",
+          "model/calibration.npy": "e64d9640f75328338a5397b69e852e15285e60d90e8f7fce55174dfb91ebefe5",
+          "model/dwells.npz": "5dc15f3c0a9c06813c786192d5da37ffb1863e305f73c56efcca9f1d59fb8453",
+          "model/live_centre.npy": "fb9555232a74d4ccd6da8016feeb9372aeb3acdd5784d116f2aa98e5087ce6b8",
+          "model/live_weights.npy": "79a1f78acd5db93fc9dc9ab9bab1c6a9107adf7cede6b89dcae673a31b12d207",
+          "model/runs.npz": "8afac074e9d455c71ae7d94725d23267954db5d49e62cf1f6c70bcd7660c4959",
+          "planner.npz": "fa84b983a70ba8013a76258f86e03a820268520df23bec1a7394b3a7d4517192",
+          "planner_summary.json": "64c4cea6018ec4b1e6405b62c934da9ee10932f43699b9aaf752bcc285f6a33b",
+          "reduce_stats.json": "5ce1ed41f69ff2756775125c0be50c6cdecace683a4aef259e112e9b2b6d90d9"
+        },
+        "commit": "46acff687c4e3da8068da7354db809bb56bdaf30",
+        "gtfs": "8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05",
+        "live": false,
+        "requests": "d5174ed9d30c6e949563e4feaf6b47098eb67ab462bf0c73b1f2c17f36e53b6a",
+        "source": {
+          "raftaar/__init__.py": "8c7c220f46a4894e5bf69d8b3999598ed4749a42e7348432f80e59bcefb4acd1",
+          "raftaar/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/api/main.py": "08cff203d085536059d197b847101fafa4bcec364eacb5113e38776c026ae7a6",
+          "raftaar/api/places.py": "3fd16c0007b07e2bb97b36bb16ef805494d8aa36d21bf99fdf3e9e579160b2f1",
+          "raftaar/calendar.py": "d5fb2858b6053e46153e36ed05b61fad03f2172b49fc7c3634318f9e4d2409ef",
+          "raftaar/config.py": "53f9e451905d7163490e3ee05f2a0371b34077765d99345d2ea282a5cc12a35b",
+          "raftaar/geo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/geo/index.py": "247a1e5b95eced785d65298ceec796b8100eddd760fe710ace8ee7867ccea730",
+          "raftaar/geo/planar.py": "097091b300dd773eb87fa1401ab96ac2af6634bc9dda35acf02e6018f32b21aa",
+          "raftaar/geo/polyline.py": "4165db63fd3e1dc7340d3bdd0596a4a4d2adf8c5067639e50b85af4a2d7d98f0",
+          "raftaar/live/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/live/feed.py": "b9c6881e25e6a2f5049cfa5935042d5ad2828379a2dd0444e955baad076f1f9f",
+          "raftaar/live/service.py": "47e48393717535872834c997279846d713cb68868528a6624bc49e9847e02f26",
+          "raftaar/live/state.py": "c56a73af7987a17255ad6db8c1063c1b0bb095001a77cb26d80676ccf627f753",
+          "raftaar/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/model/fit.py": "95dd4f5d84dff52f2665425e3274ffc9cb5d7a8ef117f4d003f40b4fc93c45ab",
+          "raftaar/model/live.py": "dcf72616107d0cc5b505e5372323b49cda009fe09c405d62c91380bb8838d34d",
+          "raftaar/model/observations.py": "fd056caba879d99a44cd97066ce2c7b848efd336e8cf916ebd9ca4b4045967e9",
+          "raftaar/model/profile.py": "573b22e25810564a3cf00dcfec58f3898fa4df03c943c569493eb0e58c798566",
+          "raftaar/model/traveltime.py": "e1838f3df104cfe4d337ba17e43e40d1b8014b746641aea9d81021b07f50c2f1",
+          "raftaar/pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/pipeline/gtfs.py": "2ff8b8f4a17e24755df875ea8fbcd0a046d4d201a32128224140ee7133444de7",
+          "raftaar/pipeline/match.py": "a814c997ae275cf60a5b7d296fd52f27f36c117f4ca9136460840f1f7b330af8",
+          "raftaar/pipeline/reduce.py": "a7d247ac144f0d8c72547223385cf36bee9d942a79bfa438437414400f131c33",
+          "raftaar/planner/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/planner/build.py": "ce8d78587fcbe65761cb7ac40ec24e936cc3da8161c2cbf29502a3854472f5d5",
+          "raftaar/planner/journeys.py": "a2b37a1d083e6c3aa30620f8ecbd616341cabfd191136ed2d30aa3fcf6611009",
+          "raftaar/planner/raptor.py": "79781b77ed00c93cfa474950233d92e3e2e10469b418fe015bc3b28984f62dce",
+          "raftaar/store.py": "cebcddf413f4ccb9940dbbee881b703ceac4a7ffe53ba9f2e81426c64a3f4797",
+          "raftaar/validation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "raftaar/validation/backtest.py": "3e7b44f8486bfa7ca8c0f08fe347403b721565c00a5394a065df5a03a3277e14",
+          "raftaar/validation/google.py": "1e12a1712f2476adc546ca553bc8a57e369f6487827735a7dd185d10dd1850c9",
+          "raftaar/validation/metrics.py": "ebe08c36eaaffe3ef3e16c2111f58b0198b21f27e36fbfad4596ebaecca3bc4a",
+          "raftaar/validation/od_pairs.py": "8a50793f0f6c3919699bea51440f35679d78ddc8cb4b9ebb1e90711f5c60c6f5",
+          "raftaar/validation/predict.py": "37f4794f4d178936a6cbf86f4043d0c1ddff9db341cb6b75094379435532bc25",
+          "raftaar/validation/report.py": "410693d011384d0883fd3ffceae092cd070d321d2b8c0ecf199e8f301702f51e"
+        }
+      },
+      "sha256": "932d131d97fd71feae34e93e6c348cf1981570fee0251416c63df7c32498b57a"
+    }
+  },
+  "gps_indices": {
+    "2026-10-25": {
+      "last_allowed_epoch": 1792952999,
+      "sha256": "5a7e4c03c1225234b62af5b8be5fe7e30219d6088f97f5d980cbaa36edc6340d"
+    },
+    "2026-10-26": {
+      "last_allowed_epoch": 1793039399,
+      "sha256": "74a18f712f6af21401645139eac1705c4138c43b44d9ace237aa2464a1e076c3"
+    },
+    "2026-10-27": {
+      "last_allowed_epoch": 1793125799,
+      "sha256": "64dc9a3f43c23329f3824215c5083ca2445147abd8c8e4deaba585560bc80604"
+    },
+    "2026-10-28": {
+      "last_allowed_epoch": 1793212199,
+      "sha256": "d4c6274b3219ee3d9a6ce3fcb794768472727f68a93c37fc91d39e03621d2e84"
+    },
+    "2026-10-29": {
+      "last_allowed_epoch": 1793298599,
+      "sha256": "79975d0f345d01ce3127b5e781eb2a39331421215482609ad2934b3c50cc2340"
+    },
+    "2026-10-30": {
+      "last_allowed_epoch": 1793384999,
+      "sha256": "9a33742231fb710e5b8c0ea7ab52b6e9f3fbf2009f38d98f7cbc77545473d19c"
+    },
+    "2026-10-31": {
+      "last_allowed_epoch": 1793471399,
+      "sha256": "35c1f0ca78f440da5f2b53230c26dd4ea891f62f42e7bdf50b61c16ababbe160"
+    },
+    "2026-12-03": {
+      "last_allowed_epoch": 1796263479,
+      "sha256": "5c450b2ab5aaf8fac8d0663bbeaf6ce7330a9f2285d7024837af092bd66061c1"
+    }
+  },
+  "published_revisions": {
+    "current_and_opt_in": "83d44fd0f742d673357b8415928b4bf2f126b8a0",
+    "previous": "fa1ae07cfd966430c7a702f0fc1634eb0bbe9871",
+    "raftaar": "46acff687c4e3da8068da7354db809bb56bdaf30"
+  },
+  "registration_date": "2026-12-05",
+  "registration_sha256": {
+    "december-exclusions.csv": "6075dce368f43d7bd1ef126a2623620a0f5d169c18a243ee890e8e33f258a035",
+    "december-protocol.md": "b2ec705c6f18a000d444bf8f9ea5faa9a22337d588342b2c577e858fb72953be",
+    "december-requests.csv": "d5174ed9d30c6e949563e4feaf6b47098eb67ab462bf0c73b1f2c17f36e53b6a",
+    "register_december_panel.py": "8fd4913d99ac59ecd007188db1de9329a3eadaaf277110af97ae04d1f7bf19d0"
+  },
+  "requests_sha256": "d5174ed9d30c6e949563e4feaf6b47098eb67ab462bf0c73b1f2c17f36e53b6a",
+  "scorer": {
+    "december_panel.py": "37dba10d26bc73679a291fd4468277becbcec5f8961d89109be3401ffdbacef9",
+    "freeze_december_panel.py": "f962d4ea31525982368a2bb29de4e832ca93d5f591c90cc2060c1c07575e3731",
+    "score_heldout_journeys.py": "a0e99255d2be236799b2ade845ef383752839c1f0760f15371b62d8b6fa1e7b6",
+    "score_simulated_rides.py": "0b3211292366c78e5be74cf19a62dffcc68df7a05ae2c88a2216e7312bf55cf8"
+  }
+}

@@ -59,6 +59,8 @@ If the first 15-minute window yields fewer than three shorter walks, Atlas looks
 
 The map displays the first three choices together and up to two under **More options**. `limit` can request fewer results. `balanced_choices.primary_count` gives the number to show immediately. When supplied, `faster_index` and `less_walking_index` identify the options used to explain a trade-off. `time_saved_seconds` and `extra_walk_seconds` give the size of that difference. Departures a passenger might miss appear in the separate boarding advice.
 
+When a recommended list includes a trip with two or more changes, Atlas keeps the first choice and checks whether the next two cards offer useful alternatives. A hidden option can move up if its total time is within 10% of the first choice or quicker. A trip loses priority if another is at least as good on time, walking, changes and mapped access, and better on at least one of them. Different bus sequences break ties. The map asks for five results so it can compare all five. This display rule leaves the first choice and the Earliest arrival list unchanged.
+
 For each bus leg, `calls[0]` gives the predicted boarding time and its source. The `same_platform_services` list shows other direct lines serving both of the selected stops. An estimate labelled `upstream_gps` in a journey uses a recent reading from this particular bus. Its `boarding_position` supplies the observed upstream stop, when the vehicle reported it, and when Atlas received the reading. Matched provider stop predictions are labelled `live`.
 
 ### When the passenger can take whichever bus comes first

@@ -20,6 +20,12 @@ flowchart TD
     api --> client["Other apps via GET /journeys"]
 ```
 
+## When the journey needs more than one change
+
+A passenger can now allow up to three changes or restrict the search to simpler journeys. The [search diagram and code guide](bus-changes.md) explain how Atlas extends each journey by one bus, checks the walk between the correct platforms and recalculates whether the next bus is still catchable. The [December test](december-comparison.md) counts complete routes separately from gaps in the map.
+
+On [15 earlier misses](known-walks.md), simply assuming every nearby stop could be reached on foot produced a bus combination every time. Some of those walks would require an unverified crossing. Atlas checks alternative street approaches, offers clearly labelled estimates on request and can show just the bus section if the passenger can arrange the rest.
+
 ## Choosing a platform and an exit together
 
 Suppose two buses leave the same stop. One drops you outside your destination. The other gets you close enough to walk the last five minutes. If the second bus comes ten minutes earlier and both rides take the same time, taking it saves five minutes. A planner that insists on one exit before comparing the buses misses that choice.
@@ -77,7 +83,7 @@ Recent reports can change a prediction. For example, if three buses have complet
 ## Passenger routing
 
 1. **Walk to a platform.** Atlas finds a path on OpenStreetMap streets, crossings and stairs. A* uses the straight-line distance remaining to guide the shortest-time search. A divided road may require walking to a crossing. For the same Shivaji Stadium stop, Atlas estimates five minutes to Rajiv Chowk Gate 7 and nine minutes to the pin inside Central Park. The gate walk includes an estimated 26 m between the kerb and the entrance. An offline audit flags similar gaps for review. [Walking assumptions](walking.md) · [Gate audit](gate-audit/README.md)
-2. **Check what can be boarded.** Atlas considers platforms within a mapped walk of 1.1 km of each end. A direct bus must serve the boarding and exit platforms in the right order. For one change, Atlas carries the first bus’s arrival forward, adds the transfer walk and a 90-second allowance, then checks the onward bus. If either end has more than 12 reachable platforms, it checks the nearest 12 at each end first, then all reachable platforms. Each pass tests up to 180 connections within the four-hour search window. That limit can miss a connection. [Search and fallback rules](api.md)
+2. **Check what can be boarded.** Atlas normally checks platforms within a 1.1 km walk at each end. The bus must serve the boarding and exit platforms in the right order. At each change, add the preceding ride’s arrival time, a mapped walk of up to 400 m and 90 seconds to board. The original search checks direct services and up to 180 connections per one-change pass. The new search scans routes in rounds, one per additional bus. It rechecks promising sequences with the normal timing model. The shortlist and four-hour limit can miss a connection. [Search limits and optional estimates](api.md)
 3. **Compare the whole trip.** For similar walks, a minute saved on foot can outweigh a smaller gain in arrival time. A substantially longer walk can rank first when it cuts the journey by at least 10%. The map shows three choices when available, with up to two more under *More options*. A passenger can switch to *Earliest arrival*. The API defaults to arrival order. [Ranking rules and Delhi examples](vivek-vihar-route-check.md)
 
 When the map cannot establish a walk, Atlas can list departures from up to two nearby platforms separately. Their clock starts at the platform. Opening a direct bus leg also shows other lines serving the same pair of platforms within the applicable window. [Platform access checks](journey-access-check.md)
