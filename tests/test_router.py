@@ -168,6 +168,23 @@ class RouterTest(unittest.TestCase):
         self.assertNotIn("walk_seconds", item)
         self.assertNotIn("duration_seconds", item)
 
+    def test_a_known_direct_bus_does_not_hide_an_unverified_nearby_boarding(self):
+        def extra(data):
+            data["stops"].append(["D","Across the road",28.604,77.2])
+            data["trips"].append(["r2","s","other",""])
+            data["stop_times"].extend([["other","D",0,"08:04:00","08:04:00"],
+                                       ["other","B",1,"08:09:00","08:09:00"]])
+        path = Path(self.temp.name)
+        feed(path/"extra.zip", extra)
+        router = Router(path/"extra.zip", path, None, None)
+        result = router.journeys("A", "B", self.query)
+        self.assertEqual(result["journeys"][0]["arrival"][11:16], "08:10")
+        other, = result["direct_from_nearby_platforms"]
+        self.assertEqual(other["boarding_stop"]["id"], "D")
+        self.assertEqual(other["destination_at"][11:16], "08:09")
+        self.assertNotIn("access_walk_seconds", other)
+        self.assertFalse(router.journeys("A","B",self.query,max_walk_m=400)["direct_from_nearby_platforms"])
+
     def test_departure_before_access_walk_is_a_separate_stop_option(self):
         class Walking:
             @staticmethod

@@ -27,6 +27,16 @@ def history(series):
 
 
 class BoardingHistoryTest(unittest.TestCase):
+    def test_pickup_context_counts_dates_once_and_does_not_infer_a_cancellation(self):
+        model = history({(1,11): {0:[480,482], 1:[479], 2:[511], 4:[485]},
+                         (2,11): {0:[481], 3:[510]}})
+        f = BoardingForecast.__new__(BoardingForecast)
+        f.history, f.days, f.cut = model, np.arange(4), 4
+        # At 08:00:30 the inclusive half-hour contains sightings on days 0 and 3.
+        self.assertEqual(f.pickup_context("11", ["1", "2"], 28830),
+                         dict(days=2, eligible_days=4, window_seconds=1800))
+        self.assertEqual(f.pickup_context("11", ["3"], 28830)["days"], 0)
+
     def test_alternative_boarding_times_include_the_final_walk_and_keep_the_date(self):
         from transit.router import alternative_exit
         plan = {"arrival": "2026-12-04T00:16:00+05:30"}
@@ -100,7 +110,8 @@ class BoardingHistoryTest(unittest.TestCase):
 
         self.assertIs(winner(), direct)
         self.assertIs(winner(arrival=1651), change)
-        self.assertIs(winner(walk=361), change)
+        # An extra second beyond the old five-minute cutoff is no veto.
+        self.assertIs(winner(walk=361), direct)
         history["witnessed_days"] = 7
         self.assertIs(winner(), change)
         history["witnessed_days"] = 10
@@ -128,7 +139,7 @@ class BoardingHistoryTest(unittest.TestCase):
         self.assertEqual(choose(((1800, 161), other[1]))[0], first)
         self.assertIsNone(forecast.shorter_wait)
         self.assertEqual(choose(((1620, 300), other[1]))[0], first)
-        self.assertIsNone(forecast.shorter_wait)
+        self.assertIs(forecast.shorter_wait, other[1])
         challenger["arrival_spread_seconds"] = 1200
         self.assertEqual(choose()[0], first)
         self.assertIsNone(forecast.shorter_wait)
@@ -163,7 +174,7 @@ class BoardingHistoryTest(unittest.TestCase):
             return forecast.prefer_evidence([short,candidate],[candidate,short])[0]
         with patch.object(forecast,"protected",return_value=False):
             self.assertIs(select(early),early)
-            self.assertIs(select(((2140,650),early[1])),short)
+            self.assertIs(select(((2140,650),early[1]))[1],early[1])
             self.assertIs(select(((2201,550),early[1])),short)
             evidence["witnessed_days"] = 7
             self.assertIs(select(early),short)

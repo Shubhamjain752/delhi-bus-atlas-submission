@@ -174,8 +174,15 @@ class JourneyEvidence(BaseModel):
     cautious_arrival: AwareDatetime | None = Field(default=None, description="80th percentile of traced historical scenarios, when at least 80% of comparable days qualify. Walks and rides remain estimated.")
 
 
+class PickupHistory(BaseModel):
+    days: int = Field(ge=0, description="Dates with a past GPS sighting of a listed line at this platform in the window. Missing sightings do not establish cancellations or whether a bus served the exit.")
+    eligible_days: int = Field(ge=1)
+    window_seconds: int = Field(ge=1, description="Window after the estimated time the passenger reaches the first stop.")
+
+
 class Bus(Leg):
     mode: Literal["bus"]
+    pickup_history: PickupHistory | None = None
     route_id: str
     route: str = Field(description="Route label shown to the rider.")
     agency: str
@@ -194,12 +201,19 @@ class Bus(Leg):
     same_platform_services: list[PlatformService] = Field(default_factory=list, description="Other direct lines serving the same boarding and alighting platforms. One eligible departure per line within 30 minutes of the passenger’s ready time.")
 
 
+class PlatformComparison(BaseModel):
+    days: int = Field(ge=3, description="Earlier dates with usable passages for at least half the nearby departure times.")
+    eligible_days: int = Field(ge=3)
+    median_seconds: int = Field(ge=0, description="Typical total duration across those dates, including walks, waits and changes. Used for ranking only.")
+
+
 class JourneySteps(BaseModel):
     departure: AwareDatetime = Field(description="Requested time to leave the origin.")
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
     transfers: int
-    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history", "shorter_historical_wait"] | None = None
+    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history", "shorter_historical_wait", "historical_journey_comparison", "more_frequent_sightings"] | None = None
+    platform_comparison: PlatformComparison | None = None
     reliability: JourneyEvidence | None = None
     walk_seconds: int
     access_walk_seconds: int = Field(description="Origin to first boarding platform. Zero when already there.")
@@ -260,6 +274,7 @@ class BoardingAlert(BoardingEvidence):
 
 
 class NearbyDirectDeparture(PlatformService):
+    destination_at: AwareDatetime = Field(description="Estimated arrival including the final mapped walk, only if you can reach the boarding platform in time.")
     boarding_stop: Place
     alighting_stop: Place
     departure_at: AwareDatetime = Field(description="Departure at the named platform, conditional on the passenger already being there.")

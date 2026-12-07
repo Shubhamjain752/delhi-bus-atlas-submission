@@ -1,0 +1,193 @@
+check,window,a,b,measurement,subset,n,a_mae_min,b_mae_min,a_median_min,b_median_min,a_closer,b_closer,tied,a_earlier_point,b_earlier_point,mean_a_minus_b_min,median_a_minus_b_min
+strict,all,revised_atlas,previous_atlas,pickup,paired,89,22.075,23.389,4.158,4.55,11,10,68,6,7,-1.01,0.0
+strict,all,revised_atlas,previous_atlas,pickup,all versions,60,22.512,22.779,5.133,5.133,4,9,47,3,4,-0.823,0.0
+strict,all,revised_atlas,previous_atlas,pickup,different boarding stops,8,4.97,22.797,3.212,11.879,7,1,0,4,4,-11.202,1.771
+strict,all,revised_atlas,previous_atlas,pickup,same boarding stop,81,23.765,23.447,4.158,4.158,4,9,68,2,3,-0.004,0.0
+strict,all,revised_atlas,previous_atlas,finish,paired,10,18.603,18.603,10.933,10.933,0,0,10,0,0,0.0,0.0
+strict,all,revised_atlas,previous_atlas,finish,all versions,5,28.083,28.083,33.792,33.792,0,0,5,0,0,0.0,0.0
+strict,all,revised_atlas,previous_atlas,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,all,revised_atlas,previous_atlas,finish,same boarding stop,10,18.603,18.603,10.933,10.933,0,0,10,0,0,0.0,0.0
+strict,all,revised_atlas,wider_search,pickup,paired,100,20.943,21.032,4.471,4.471,1,0,99,1,0,-0.028,0.0
+strict,all,revised_atlas,wider_search,pickup,all versions,60,22.512,22.512,5.133,5.133,0,0,60,0,0,0.0,0.0
+strict,all,revised_atlas,wider_search,pickup,different boarding stops,1,15.175,24.075,15.175,24.075,1,0,0,1,0,-2.75,-2.75
+strict,all,revised_atlas,wider_search,pickup,same boarding stop,99,21.002,21.002,4.417,4.417,0,0,99,0,0,0.0,0.0
+strict,all,revised_atlas,wider_search,finish,paired,13,18.392,18.392,11.183,11.183,0,0,13,0,0,0.0,0.0
+strict,all,revised_atlas,wider_search,finish,all versions,5,28.083,28.083,33.792,33.792,0,0,5,0,0,0.0,0.0
+strict,all,revised_atlas,wider_search,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,all,revised_atlas,wider_search,finish,same boarding stop,13,18.392,18.392,11.183,11.183,0,0,13,0,0,0.0,0.0
+strict,all,revised_atlas,raftaar,pickup,paired,87,21.76,16.184,4.858,4.4,38,48,1,20,31,4.473,0.0
+strict,all,revised_atlas,raftaar,pickup,all versions,60,22.512,12.555,5.133,4.612,25,34,1,12,20,10.049,0.0
+strict,all,revised_atlas,raftaar,pickup,different boarding stops,36,26.012,21.369,6.204,5.783,15,21,0,16,20,1.149,1.35
+strict,all,revised_atlas,raftaar,pickup,same boarding stop,51,18.758,12.524,3.942,4.292,23,27,1,4,11,6.819,0.0
+strict,all,revised_atlas,raftaar,finish,paired,9,18.22,17.772,9.075,11.125,6,3,0,0,1,6.802,0.0
+strict,all,revised_atlas,raftaar,finish,all versions,5,28.083,22.16,33.792,11.125,2,3,0,0,1,12.243,0.0
+strict,all,revised_atlas,raftaar,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,all,revised_atlas,raftaar,finish,same boarding stop,9,18.22,17.772,9.075,11.125,6,3,0,0,1,6.802,0.0
+strict,all,revised_atlas,local_promon_rebuild,pickup,paired,77,19.172,21.215,4.858,9.942,45,31,1,34,15,-9.728,0.0
+strict,all,revised_atlas,local_promon_rebuild,pickup,all versions,60,22.512,21.333,5.133,10.621,34,25,1,26,11,-7.407,0.0
+strict,all,revised_atlas,local_promon_rebuild,pickup,different boarding stops,26,16.216,17.835,2.871,6.6,17,9,0,16,10,-15.751,-11.175
+strict,all,revised_atlas,local_promon_rebuild,pickup,same boarding stop,51,20.679,22.938,5.742,10.583,28,22,1,18,5,-6.658,0.0
+strict,all,revised_atlas,local_promon_rebuild,finish,paired,11,23.356,26.094,20.442,19.442,7,4,0,2,2,-4.229,0.0
+strict,all,revised_atlas,local_promon_rebuild,finish,all versions,5,28.083,21.802,33.792,9.608,3,2,0,1,1,11.942,0.0
+strict,all,revised_atlas,local_promon_rebuild,finish,different boarding stops,4,17.348,34.696,19.925,34.846,4,0,0,1,1,-26.556,0.0
+strict,all,revised_atlas,local_promon_rebuild,finish,same boarding stop,7,26.789,21.179,33.792,9.608,3,4,0,1,1,8.53,0.0
+strict,after midnight,revised_atlas,previous_atlas,pickup,paired,4,42.552,42.552,43.504,43.504,0,0,4,0,0,0.0,0.0
+strict,after midnight,revised_atlas,previous_atlas,pickup,all versions,1,11.458,11.458,11.458,11.458,0,0,1,0,0,0.0,0.0
+strict,after midnight,revised_atlas,previous_atlas,pickup,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,previous_atlas,pickup,same boarding stop,4,42.552,42.552,43.504,43.504,0,0,4,0,0,0.0,0.0
+strict,after midnight,revised_atlas,previous_atlas,finish,paired,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,previous_atlas,finish,all versions,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,previous_atlas,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,previous_atlas,finish,same boarding stop,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,wider_search,pickup,paired,5,42.13,42.13,40.442,40.442,0,0,5,0,0,0.0,0.0
+strict,after midnight,revised_atlas,wider_search,pickup,all versions,1,11.458,11.458,11.458,11.458,0,0,1,0,0,0.0,0.0
+strict,after midnight,revised_atlas,wider_search,pickup,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,wider_search,pickup,same boarding stop,5,42.13,42.13,40.442,40.442,0,0,5,0,0,0.0,0.0
+strict,after midnight,revised_atlas,wider_search,finish,paired,1,35.925,35.925,35.925,35.925,0,0,1,0,0,0.0,0.0
+strict,after midnight,revised_atlas,wider_search,finish,all versions,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,wider_search,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,wider_search,finish,same boarding stop,1,35.925,35.925,35.925,35.925,0,0,1,0,0,0.0,0.0
+strict,after midnight,revised_atlas,raftaar,pickup,paired,4,18.502,48.6,15.408,15.371,2,2,0,1,2,-37.223,0.275
+strict,after midnight,revised_atlas,raftaar,pickup,all versions,1,11.458,8.992,11.458,8.992,0,1,0,0,1,0.55,0.55
+strict,after midnight,revised_atlas,raftaar,pickup,different boarding stops,3,23.753,57.55,19.358,8.992,1,2,0,1,2,-49.631,0.55
+strict,after midnight,revised_atlas,raftaar,pickup,same boarding stop,1,2.75,21.75,2.75,21.75,1,0,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,raftaar,finish,paired,1,9.075,21.092,9.075,21.092,1,0,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,raftaar,finish,all versions,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,raftaar,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,raftaar,finish,same boarding stop,1,9.075,21.092,9.075,21.092,1,0,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,local_promon_rebuild,pickup,paired,3,18.217,15.469,11.458,6.108,1,2,0,0,1,0.153,0.0
+strict,after midnight,revised_atlas,local_promon_rebuild,pickup,all versions,1,11.458,3.658,11.458,3.658,0,1,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,local_promon_rebuild,pickup,different boarding stops,1,2.75,6.108,2.75,6.108,1,0,0,0,1,0.458,0.458
+strict,after midnight,revised_atlas,local_promon_rebuild,pickup,same boarding stop,2,25.95,20.15,25.95,20.15,0,2,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,local_promon_rebuild,finish,paired,2,22.5,22.092,22.5,22.092,1,1,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,local_promon_rebuild,finish,all versions,0,,,,,0,0,0,0,0,,
+strict,after midnight,revised_atlas,local_promon_rebuild,finish,different boarding stops,1,9.075,10.892,9.075,10.892,1,0,0,0,0,0.0,0.0
+strict,after midnight,revised_atlas,local_promon_rebuild,finish,same boarding stop,1,35.925,33.292,35.925,33.292,0,1,0,0,0,0.0,0.0
+strict,day/evening,revised_atlas,previous_atlas,pickup,paired,85,21.112,22.487,4.1,4.158,11,10,64,6,7,-1.058,0.0
+strict,day/evening,revised_atlas,previous_atlas,pickup,all versions,59,22.699,22.97,4.858,4.858,4,9,46,3,4,-0.837,0.0
+strict,day/evening,revised_atlas,previous_atlas,pickup,different boarding stops,8,4.97,22.797,3.212,11.879,7,1,0,4,4,-11.202,1.771
+strict,day/evening,revised_atlas,previous_atlas,pickup,same boarding stop,77,22.789,22.455,4.1,4.1,4,9,64,2,3,-0.004,0.0
+strict,day/evening,revised_atlas,previous_atlas,finish,paired,10,18.603,18.603,10.933,10.933,0,0,10,0,0,0.0,0.0
+strict,day/evening,revised_atlas,previous_atlas,finish,all versions,5,28.083,28.083,33.792,33.792,0,0,5,0,0,0.0,0.0
+strict,day/evening,revised_atlas,previous_atlas,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,day/evening,revised_atlas,previous_atlas,finish,same boarding stop,10,18.603,18.603,10.933,10.933,0,0,10,0,0,0.0,0.0
+strict,day/evening,revised_atlas,wider_search,pickup,paired,95,19.828,19.922,4.117,4.117,1,0,94,1,0,-0.029,0.0
+strict,day/evening,revised_atlas,wider_search,pickup,all versions,59,22.699,22.699,4.858,4.858,0,0,59,0,0,0.0,0.0
+strict,day/evening,revised_atlas,wider_search,pickup,different boarding stops,1,15.175,24.075,15.175,24.075,1,0,0,1,0,-2.75,-2.75
+strict,day/evening,revised_atlas,wider_search,pickup,same boarding stop,94,19.878,19.878,4.108,4.108,0,0,94,0,0,0.0,0.0
+strict,day/evening,revised_atlas,wider_search,finish,paired,12,16.931,16.931,8.571,8.571,0,0,12,0,0,0.0,0.0
+strict,day/evening,revised_atlas,wider_search,finish,all versions,5,28.083,28.083,33.792,33.792,0,0,5,0,0,0.0,0.0
+strict,day/evening,revised_atlas,wider_search,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,day/evening,revised_atlas,wider_search,finish,same boarding stop,12,16.931,16.931,8.571,8.571,0,0,12,0,0,0.0,0.0
+strict,day/evening,revised_atlas,raftaar,pickup,paired,83,21.917,14.622,4.525,4.292,36,46,1,19,29,6.483,0.0
+strict,day/evening,revised_atlas,raftaar,pickup,all versions,59,22.699,12.616,4.858,4.4,25,33,1,12,19,10.21,0.0
+strict,day/evening,revised_atlas,raftaar,pickup,different boarding stops,33,26.218,18.08,4.858,5.775,14,19,0,15,18,5.766,2.15
+strict,day/evening,revised_atlas,raftaar,pickup,same boarding stop,50,19.078,12.34,4.021,3.938,22,27,1,4,11,6.956,0.0
+strict,day/evening,revised_atlas,raftaar,finish,paired,8,19.364,17.357,6.671,9.958,5,3,0,0,1,7.652,0.0
+strict,day/evening,revised_atlas,raftaar,finish,all versions,5,28.083,22.16,33.792,11.125,2,3,0,0,1,12.243,0.0
+strict,day/evening,revised_atlas,raftaar,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+strict,day/evening,revised_atlas,raftaar,finish,same boarding stop,8,19.364,17.357,6.671,9.958,5,3,0,0,1,7.652,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,pickup,paired,74,19.211,21.448,4.692,9.95,44,29,1,34,14,-10.129,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,pickup,all versions,59,22.699,21.632,4.858,10.658,34,24,1,26,11,-7.532,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,pickup,different boarding stops,25,16.754,18.304,2.992,7.042,16,9,0,16,9,-16.399,-11.35
+strict,day/evening,revised_atlas,local_promon_rebuild,pickup,same boarding stop,49,20.464,23.051,5.408,10.583,28,20,1,18,5,-6.929,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,finish,paired,9,23.546,26.983,20.442,19.442,6,3,0,2,2,-5.169,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,finish,all versions,5,28.083,21.802,33.792,9.608,3,2,0,1,1,11.942,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,finish,different boarding stops,3,20.106,42.631,20.442,50.25,3,0,0,1,1,-35.408,0.0
+strict,day/evening,revised_atlas,local_promon_rebuild,finish,same boarding stop,6,25.267,19.16,22.488,8.717,3,3,0,1,1,9.951,0.0
+reconstruction,all,revised_atlas,previous_atlas,pickup,paired,112,17.845,19.004,4.294,4.497,14,14,84,12,7,-1.33,0.0
+reconstruction,all,revised_atlas,previous_atlas,pickup,all versions,99,13.925,14.998,4.174,4.273,13,12,74,11,6,-1.313,0.0
+reconstruction,all,revised_atlas,previous_atlas,pickup,different boarding stops,12,4.711,16.547,3.96,10.143,9,3,0,7,5,-5.502,-2.115
+reconstruction,all,revised_atlas,previous_atlas,pickup,same boarding stop,100,19.421,19.299,4.396,4.276,5,11,84,5,2,-0.83,0.0
+reconstruction,all,revised_atlas,previous_atlas,finish,paired,74,18.296,18.753,6.331,9.378,9,9,56,4,9,0.89,0.0
+reconstruction,all,revised_atlas,previous_atlas,finish,all versions,57,10.301,11.249,3.829,4.332,7,5,45,3,4,-0.003,0.0
+reconstruction,all,revised_atlas,previous_atlas,finish,different boarding stops,8,17.177,14.95,5.543,9.724,4,3,1,1,4,5.998,0.648
+reconstruction,all,revised_atlas,previous_atlas,finish,same boarding stop,66,18.432,19.213,6.331,8.787,5,6,55,3,5,0.271,0.0
+reconstruction,all,revised_atlas,wider_search,pickup,paired,120,18.649,18.834,4.589,4.728,2,1,117,2,1,-0.045,0.0
+reconstruction,all,revised_atlas,wider_search,pickup,all versions,99,13.925,14.153,4.174,4.179,2,0,97,2,0,-0.061,0.0
+reconstruction,all,revised_atlas,wider_search,pickup,different boarding stops,3,7.671,15.083,3.978,15.447,2,1,0,2,1,-1.796,-1.088
+reconstruction,all,revised_atlas,wider_search,pickup,same boarding stop,117,18.93,18.93,4.667,4.667,0,0,117,0,0,0.0,0.0
+reconstruction,all,revised_atlas,wider_search,finish,paired,86,18.056,17.826,5.862,6.341,1,1,84,0,2,0.535,0.0
+reconstruction,all,revised_atlas,wider_search,finish,all versions,57,10.301,10.596,3.829,3.904,1,0,56,0,1,0.023,0.0
+reconstruction,all,revised_atlas,wider_search,finish,different boarding stops,3,38.279,31.676,41.193,34.961,1,1,1,0,2,15.35,1.297
+reconstruction,all,revised_atlas,wider_search,finish,same boarding stop,83,17.325,17.325,5.852,5.852,0,0,83,0,0,0.0,0.0
+reconstruction,all,revised_atlas,raftaar,pickup,paired,116,17.177,11.47,4.294,3.907,50,65,1,31,45,4.918,0.0
+reconstruction,all,revised_atlas,raftaar,pickup,all versions,99,13.925,6.617,4.174,3.528,44,54,1,23,38,8.165,0.0
+reconstruction,all,revised_atlas,raftaar,pickup,different boarding stops,51,21.049,15.506,6.145,5.167,19,32,0,24,27,4.081,0.518
+reconstruction,all,revised_atlas,raftaar,pickup,same boarding stop,65,14.139,8.303,3.574,3.329,31,33,1,7,18,5.575,0.0
+reconstruction,all,revised_atlas,raftaar,finish,paired,77,13.705,9.185,4.332,6.536,35,42,0,15,32,7.225,0.0
+reconstruction,all,revised_atlas,raftaar,finish,all versions,57,10.301,8.171,3.829,6.128,27,30,0,10,19,5.332,0.0
+reconstruction,all,revised_atlas,raftaar,finish,different boarding stops,27,17.804,12.448,4.447,8.184,13,14,0,6,17,13.189,8.183
+reconstruction,all,revised_atlas,raftaar,finish,same boarding stop,50,11.491,7.423,4.081,5.82,22,28,0,9,15,4.004,0.0
+reconstruction,all,revised_atlas,local_promon_rebuild,pickup,paired,109,15.429,18.639,4.279,7.704,62,46,1,52,27,-9.138,0.0
+reconstruction,all,revised_atlas,local_promon_rebuild,pickup,all versions,99,13.925,18.073,4.174,7.751,58,40,1,50,22,-10.825,-0.596
+reconstruction,all,revised_atlas,local_promon_rebuild,pickup,different boarding stops,43,18.898,19.476,4.279,8.184,27,16,0,24,19,-7.791,-5.558
+reconstruction,all,revised_atlas,local_promon_rebuild,pickup,same boarding stop,66,13.169,18.093,4.291,6.136,35,30,1,28,8,-10.016,0.0
+reconstruction,all,revised_atlas,local_promon_rebuild,finish,paired,70,12.819,20.952,4.327,10.796,45,25,0,29,23,-6.584,0.0
+reconstruction,all,revised_atlas,local_promon_rebuild,finish,all versions,57,10.301,16.846,3.829,9.7,38,19,0,27,15,-6.46,0.0
+reconstruction,all,revised_atlas,local_promon_rebuild,finish,different boarding stops,22,16.233,21.605,4.622,13.58,15,7,0,10,10,-6.725,0.0
+reconstruction,all,revised_atlas,local_promon_rebuild,finish,same boarding stop,48,11.254,20.653,4.114,9.366,30,18,0,19,13,-6.519,0.0
+reconstruction,after midnight,revised_atlas,previous_atlas,pickup,paired,5,36.154,36.154,20.633,20.633,0,0,5,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,previous_atlas,pickup,all versions,2,16.094,16.094,16.094,16.094,0,0,2,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,previous_atlas,pickup,different boarding stops,0,,,,,0,0,0,0,0,,
+reconstruction,after midnight,revised_atlas,previous_atlas,pickup,same boarding stop,5,36.154,36.154,20.633,20.633,0,0,5,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,previous_atlas,finish,paired,3,26.566,26.566,18.609,18.609,0,0,3,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,previous_atlas,finish,all versions,2,12.921,12.921,12.921,12.921,0,0,2,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,previous_atlas,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+reconstruction,after midnight,revised_atlas,previous_atlas,finish,same boarding stop,3,26.566,26.566,18.609,18.609,0,0,3,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,wider_search,pickup,paired,6,31.334,31.334,20.138,20.138,0,0,6,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,wider_search,pickup,all versions,2,16.094,16.094,16.094,16.094,0,0,2,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,wider_search,pickup,different boarding stops,0,,,,,0,0,0,0,0,,
+reconstruction,after midnight,revised_atlas,wider_search,pickup,same boarding stop,6,31.334,31.334,20.138,20.138,0,0,6,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,wider_search,finish,paired,4,20.901,20.901,12.921,12.921,0,0,4,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,wider_search,finish,all versions,2,12.921,12.921,12.921,12.921,0,0,2,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,wider_search,finish,different boarding stops,0,,,,,0,0,0,0,0,,
+reconstruction,after midnight,revised_atlas,wider_search,finish,same boarding stop,4,20.901,20.901,12.921,12.921,0,0,4,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,raftaar,pickup,paired,5,12.321,40.809,11.555,10.033,2,3,0,2,1,-36.44,0.0
+reconstruction,after midnight,revised_atlas,raftaar,pickup,all versions,2,16.094,9.448,16.094,9.448,0,2,0,0,1,0.259,0.259
+reconstruction,after midnight,revised_atlas,raftaar,pickup,different boarding stops,3,12.809,57.489,11.555,8.863,1,2,0,2,1,-60.733,-4.312
+reconstruction,after midnight,revised_atlas,raftaar,pickup,same boarding stop,2,11.588,15.788,11.588,15.788,1,1,0,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,raftaar,finish,paired,4,9.669,21.037,8.08,15.927,3,1,0,1,0,-8.029,0.0
+reconstruction,after midnight,revised_atlas,raftaar,finish,all versions,2,12.921,9.547,12.921,9.547,1,1,0,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,raftaar,finish,different boarding stops,2,5.569,26.148,5.569,26.148,2,0,0,1,0,-16.058,-16.058
+reconstruction,after midnight,revised_atlas,raftaar,finish,same boarding stop,2,13.768,15.927,13.768,15.927,1,1,0,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,pickup,paired,4,10.491,26.485,9.393,4.854,2,2,0,1,1,-17.989,0.0
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,pickup,all versions,2,16.094,48.277,16.094,48.277,1,1,0,1,0,-36.233,-36.233
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,pickup,different boarding stops,1,2.543,5.953,2.543,5.953,1,0,0,0,1,0.51,0.51
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,pickup,same boarding stop,3,13.14,33.329,11.555,3.755,1,2,0,1,0,-24.156,0.0
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,finish,paired,4,9.669,25.269,8.08,6.009,2,2,0,1,0,-17.991,0.0
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,finish,all versions,2,12.921,44.529,12.921,44.529,1,1,0,1,0,-35.982,-35.982
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,finish,different boarding stops,1,8.927,10.744,8.927,10.744,1,0,0,0,0,0.0,0.0
+reconstruction,after midnight,revised_atlas,local_promon_rebuild,finish,same boarding stop,3,9.916,30.111,7.232,1.273,1,2,0,1,0,-23.988,0.0
+reconstruction,day/evening,revised_atlas,previous_atlas,pickup,paired,107,16.99,18.203,4.179,4.273,14,14,79,12,7,-1.393,0.0
+reconstruction,day/evening,revised_atlas,previous_atlas,pickup,all versions,97,13.88,14.975,4.028,4.174,13,12,72,11,6,-1.34,0.0
+reconstruction,day/evening,revised_atlas,previous_atlas,pickup,different boarding stops,12,4.711,16.547,3.96,10.143,9,3,0,7,5,-5.502,-2.115
+reconstruction,day/evening,revised_atlas,previous_atlas,pickup,same boarding stop,95,18.541,18.412,4.273,4.028,5,11,79,5,2,-0.874,0.0
+reconstruction,day/evening,revised_atlas,previous_atlas,finish,paired,71,17.947,18.422,4.447,8.778,9,9,53,4,9,0.928,0.0
+reconstruction,day/evening,revised_atlas,previous_atlas,finish,all versions,55,10.205,11.188,3.751,3.904,7,5,43,3,4,-0.003,0.0
+reconstruction,day/evening,revised_atlas,previous_atlas,finish,different boarding stops,8,17.177,14.95,5.543,9.724,4,3,1,1,4,5.998,0.648
+reconstruction,day/evening,revised_atlas,previous_atlas,finish,same boarding stop,63,18.044,18.863,4.447,7.597,5,6,52,3,5,0.284,0.0
+reconstruction,day/evening,revised_atlas,wider_search,pickup,paired,114,17.981,18.176,4.294,4.396,2,1,111,2,1,-0.047,0.0
+reconstruction,day/evening,revised_atlas,wider_search,pickup,all versions,97,13.88,14.113,4.028,4.174,2,0,95,2,0,-0.062,0.0
+reconstruction,day/evening,revised_atlas,wider_search,pickup,different boarding stops,3,7.671,15.083,3.978,15.447,2,1,0,2,1,-1.796,-1.088
+reconstruction,day/evening,revised_atlas,wider_search,pickup,same boarding stop,111,18.26,18.26,4.309,4.309,0,0,111,0,0,0.0,0.0
+reconstruction,day/evening,revised_atlas,wider_search,finish,paired,82,17.918,17.676,5.325,5.862,1,1,80,0,2,0.562,0.0
+reconstruction,day/evening,revised_atlas,wider_search,finish,all versions,55,10.205,10.511,3.751,3.829,1,0,54,0,1,0.024,0.0
+reconstruction,day/evening,revised_atlas,wider_search,finish,different boarding stops,3,38.279,31.676,41.193,34.961,1,1,1,0,2,15.35,1.297
+reconstruction,day/evening,revised_atlas,wider_search,finish,same boarding stop,79,17.144,17.144,4.797,4.797,0,0,79,0,0,0.0,0.0
+reconstruction,day/evening,revised_atlas,raftaar,pickup,paired,111,17.396,10.148,4.273,3.729,48,62,1,29,44,6.781,0.0
+reconstruction,day/evening,revised_atlas,raftaar,pickup,all versions,97,13.88,6.559,4.028,3.519,44,52,1,23,37,8.328,0.0
+reconstruction,day/evening,revised_atlas,raftaar,pickup,different boarding stops,48,21.564,12.882,5.422,4.783,18,30,0,22,26,8.132,1.116
+reconstruction,day/evening,revised_atlas,raftaar,pickup,same boarding stop,63,14.22,8.066,3.574,3.21,30,32,1,7,18,5.752,0.0
+reconstruction,day/evening,revised_atlas,raftaar,finish,paired,73,13.926,8.536,4.322,6.224,32,41,0,14,32,8.061,0.0
+reconstruction,day/evening,revised_atlas,raftaar,finish,all versions,55,10.205,8.121,3.751,5.868,26,29,0,10,19,5.526,0.0
+reconstruction,day/evening,revised_atlas,raftaar,finish,different boarding stops,25,18.783,11.352,4.447,7.609,11,14,0,5,17,15.529,12.414
+reconstruction,day/evening,revised_atlas,raftaar,finish,same boarding stop,48,11.396,7.069,3.79,5.69,21,27,0,9,15,4.171,0.0
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,pickup,paired,105,15.617,18.34,4.273,7.751,60,44,1,51,26,-8.801,0.0
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,pickup,all versions,97,13.88,17.45,4.028,7.751,57,39,1,49,22,-10.301,-0.596
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,pickup,different boarding stops,42,19.287,19.798,4.534,8.297,26,16,0,24,18,-7.989,-6.011
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,pickup,same boarding stop,63,13.171,17.368,4.179,6.28,34,28,1,27,8,-9.343,0.0
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,finish,paired,66,13.01,20.69,4.163,10.874,43,23,0,28,23,-5.892,0.0
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,finish,all versions,55,10.205,15.839,3.751,9.7,37,18,0,26,15,-5.386,0.0
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,finish,different boarding stops,21,16.581,22.122,4.447,14.681,14,7,0,10,10,-7.045,0.0
+reconstruction,day/evening,revised_atlas,local_promon_rebuild,finish,same boarding stop,45,11.343,20.022,3.829,9.677,29,16,0,18,13,-5.354,0.0

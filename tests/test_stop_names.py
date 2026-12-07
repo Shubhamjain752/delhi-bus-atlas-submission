@@ -120,6 +120,28 @@ class StopNamesTest(unittest.TestCase):
         self.assertFalse(plan_with_stop_names(self.router, "A", "28.6,77.24", self.at)["journeys"])
         self.assertTrue(plan_with_stop_names(self.router, "A", "C", self.at)["journeys"])
 
+    def test_farther_platform_is_compared_even_when_a_nearer_bus_runs(self):
+        def extra(data):
+            data["stops"].append(["D", "Express stop", 28.6, 77.212])
+            data["trips"].append(["r2", "s", "express", ""])
+            data["stop_times"].extend([["express","D",0,"08:18:00","08:18:00"],
+                                       ["express","C",1,"08:20:00","08:20:00"]])
+
+        class Paths:
+            def route(self, start, end, *, max_distance_m=None):
+                if start == (28.6,77.2) and end == (28.6,77.212) and max_distance_m >= 1200:
+                    return dict(seconds=960, distance_m=1200, geometry=[start,end], source="walking_graph")
+
+        feed(self.folder/"express.zip", extra)
+        router = Router(self.folder/"express.zip", self.folder, Paths(), None)
+        at = self.at.replace(hour=7, minute=59, second=0)
+        for preference in ("balanced", "earliest"):
+            def search(**options):
+                return plan_with_stop_names(router, "A", "C", at, preference=preference, **options)["journeys"]
+            self.assertEqual(search(max_walk_m=1100)[0]["arrival"][11:16], "08:23")
+            self.assertEqual(search()[0]["arrival"][11:16], "08:20")
+            self.assertEqual(search(limit=1)[0]["access_walk_seconds"], 960)
+
     def test_longer_approach_uses_a_mapped_walk_and_respects_the_explicit_limit(self):
         origin = (28.6, 77.186)
         class MappedApproach:
@@ -135,9 +157,7 @@ class StopNamesTest(unittest.TestCase):
         self.assertEqual(recovered["journeys"][0]["access_walk_seconds"], 1120)
         self.assertEqual(recovered["limits"]["max_walk_m"], 1600)
         self.assertIn("longer walk", recovered["warnings"][0])
-        for field in ("boarding_alerts", "earlier_boarding_options", "direct_from_nearby_platforms"):
-            self.assertEqual(recovered[field], explicit[field])
-        self.assertFalse(plan_with_stop_names(self.router, origin, "B", depart, preference="earliest")["journeys"])
+        self.assertTrue(plan_with_stop_names(self.router, origin, "B", depart, preference="earliest")["journeys"])
         with patch.object(self.router, "journeys", wraps=self.router.journeys) as searches:
             normal = plan_with_stop_names(self.router, "A", "B", depart, preference="balanced")
         self.assertTrue(normal["journeys"])
@@ -145,7 +165,7 @@ class StopNamesTest(unittest.TestCase):
         self.router.walking = None
         blocked = plan_with_stop_names(self.router, origin, "B", depart, preference="balanced")
         self.assertFalse(blocked["journeys"])
-        self.assertEqual(blocked["limits"]["max_walk_m"], 1100)
+        self.assertEqual(blocked["limits"]["max_walk_m"], 1600)
 
     def test_inaccessible_stops_do_not_use_up_transfer_search_places(self):
         query = _Query(self.router, self.at, {})

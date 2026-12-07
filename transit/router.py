@@ -11,6 +11,7 @@ from contextlib import closing
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from functools import cached_property, lru_cache
+from heapq import merge
 from inspect import signature
 from pathlib import Path
 
@@ -29,9 +30,8 @@ BOARDING_UNCERTAINTY_SECONDS = 60
 MINIMUM_ALERT_GAIN_SECONDS = 300
 NEAREST_TRANSFER_PLATFORMS = 12
 TRANSFER_CANDIDATES_PER_PASS = 180
-NEARBY_PLATFORM_SCREEN_M = 250
+NEARBY_PLATFORM_SCREEN_M = 800
 NEARBY_ALIGHTING_RADIUS_M = 400
-NEARBY_PLATFORM_COUNT = 2
 DEPARTURE_BOARD_SECONDS = 30 * 60
 POSITION_BOARD_STOPS = 8
 POSITION_BOARD_SECONDS = 20 * 60
@@ -254,7 +254,13 @@ class Router:
                     if row.get("direction_id") in ("0","1")}
 
     def journeys(self, origin, destination, depart, **kwargs):
-        return _Query(self, local(depart), kwargs).run(self._place(origin), self._place(destination))
+        query = _Query(self, local(depart), kwargs)
+        try:
+            return query.run(self._place(origin), self._place(destination))
+        finally:
+            # The forecast refers back to its query. Release the per-request
+            # walking and timetable caches immediately, even on a failed search.
+            query.boarding_forecast = None
 
     def between_nearby_stops(self, origin, destination, depart, **options):
         """A separate platform-to-platform example when either outside walk is unknown.
@@ -321,7 +327,8 @@ class _Query:
         self.transfers = max(0,min(3,int(options.get("max_transfers",3))))
         self.allow_estimates = bool(options.get("allow_estimated_walks", False))
         self.buffer = max(0,int(options.get("transfer_buffer_seconds",90)))
-        self.max_walk = max(0,int(options.get("max_walk_m",1100)))
+        # Search both ends before applying the passenger's walking preference.
+        self.max_walk = max(0,int(options.get("max_walk_m",1600)))
         self.transfer_walk = max(0,int(options.get("transfer_walk_m",transfer_index.RADIUS)))
         self.walk_cache, self.timelines, self.itineraries = {}, {}, {}
         self.platform_services = {}
@@ -609,12 +616,12 @@ class _Query:
                     continue
                 approach = self.walk(self.origin, self.r.stops[stop])
                 verified = approach is not None and approach["distance_m"] <= self.max_walk
-                if not verified and (distance > NEARBY_PLATFORM_SCREEN_M or self.origin["id"] is not None):
+                if not verified and distance > NEARBY_PLATFORM_SCREEN_M:
                     continue
                 exits = []
                 for j, end in missing:
                     walk = self.walk(self.r.stops[end], self.destination)
-                    if walk is not None and walk["distance_m"] <= self.max_walk:
+                    if walk is not None and walk["distance_m"] <= self.max_walk and (verified or not walk.get("estimated")):
                         exits.append((j, walk))
                 if not exits:
                     continue
@@ -661,12 +668,8 @@ class _Query:
     def nearby_platform_options(self, unverified):
         """Display a stop departure separately when the approach on foot is unknown."""
         boards = defaultdict(dict)
-        distances = {}
-        direct = {key[0] for key, (_, item) in self.itineraries.items() if len(item[1]) == 1}
         for distance, pid, i, exits in unverified:
             pattern = self.r.patterns[pid]
-            if pattern.route in direct:
-                continue
             # Geometric distance only screens out departures that are already too soon
             # at the usual walking pace. It supplies no passenger path or arrival time.
             earliest = self.start + max(1, math.ceil(distance / 1.25))
@@ -680,10 +683,9 @@ class _Query:
                     if finish > self.horizon:
                         continue
                     platform = pattern.stops[i]
-                    distances[platform] = distance
                     board = boards[platform]
                     label = self.r.routes[pattern.route][0]
-                    rank = (ride.departures[i], finish, pattern.route)
+                    rank = (finish, ride.departures[i], distance, pattern.route)
                     if label in board and board[label][0] <= rank:
                         continue
                     board[label] = rank, {
@@ -691,12 +693,10 @@ class _Query:
                         "alighting_stop":self.r.stops[pattern.stops[j]],
                         "straight_line_to_board_m":round(distance),
                         "egress_walk_seconds":walk["seconds"],
+                        "destination_at":self.stamp(finish),
                     }
-        best = {}
-        for platform in sorted(boards, key=distances.get)[:NEARBY_PLATFORM_COUNT]:
-            for label, candidate in boards[platform].items():
-                best.setdefault(label, candidate)
-        return [option for _,option in sorted(best.values(), key=lambda item:item[0])]
+        services = (service for board in boards.values() for service in board.values())
+        return [option for _, option in sorted(services, key=lambda item:item[0])]
 
     def service_times(self, ride, i, j):
         route = self.r.patterns[ride.pid].route
@@ -862,6 +862,8 @@ class _Query:
             selected = [distinct[i] for i in indexes]
             if self.boarding_forecast:
                 revised = self.boarding_forecast.prefer_evidence(selected,distinct)
+                revised = self.boarding_forecast.compare_platforms(revised,distinct)
+                revised = self.boarding_forecast.prefer_regular(revised,distinct,self.render_feasible)
                 for label in ("less_walking_index","faster_index"):
                     if label in policy:
                         item = selected[policy.pop(label)][1]
@@ -885,6 +887,9 @@ class _Query:
                 if branches:
                     plan["boarding_options"] = [self.render_feasible(branch) for branch in branches]
         warnings = []
+        if plans and any(leg["mode"] == "walk" and leg.get("distance_m", 0) > 1100
+                         for leg in (plans[0]["legs"][:1] + plans[0]["legs"][-1:])):
+            warnings.append("The first option includes a longer walk of over 1.1 km. Check both walks below.")
         if any(leg.get("estimated") for p in plans for leg in p["legs"]):
             warnings.append("Some walks have no mapped path. Check access and crossings before relying on these times.")
         if not plans and (not access or not egress):
@@ -894,7 +899,7 @@ class _Query:
         if any(re.search(r"SPL|SPECIAL",leg.get("route",""),re.I) for p in plans for leg in p["legs"]):
             warnings.append("Special service appears in these results. Confirm eligibility with the operator.")
         alerts = self.boarding_alerts(access, destinations, alert_choices)
-        platform_options = self.nearby_platform_options(unverified) if not plans or plans[0]["transfers"] else []
+        platform_options = self.nearby_platform_options(unverified)
         result = self.result(plans,warnings,alerts,platform_options)
         if plans:
             if self.boarding_forecast and self.preference == "balanced" and not plans[0].get("boarding_options"):
@@ -1094,6 +1099,26 @@ class _Query:
                 "max_transfer_candidates":self.max_transfer_candidates},
                 "source":"GTFS fixed-route schedule, walking graph and available ETA estimates"}
 
+    def feeder_order(self, arrivals, s, t, distance, pid, i, tail, pickup_history):
+        """One directed interchange. Later readiness cannot catch an earlier bus."""
+        p = self.r.patterns[pid]
+        allowance = int(distance/1.25) + self.buffer
+        for rt, arrival in arrivals.items():
+            if rt == p.route:
+                continue
+            # Geometry only screens interchanges. Check the path before using it.
+            ready = arrival + allowance
+            onward = ready
+            if pickup_history:
+                onward = self.horizon
+                for offset, _, active in self.days:
+                    if p.service in active:
+                        base = offset + p.departures[i]
+                        k = bisect_left(p.starts, ready - base)
+                        if k < len(p.starts):
+                            onward = min(onward, base + p.starts[k])
+            yield onward + tail, rt, s, t, pid, i
+
     def connect(self, first, destinations, checked, *, pickup_history=False):
         downstream = defaultdict(list)
         for pid, ends in destinations.items():
@@ -1103,10 +1128,14 @@ class _Query:
             for i,s in enumerate(p.stops):
                 if p.pickups[i]:
                     continue
-                for j,egress in ends:
-                    if i < j:
-                        downstream[s].append((pid,i,j,egress))
-        candidates = {}
+                # The screening key has no exit index. Its minimum is the
+                # same for every feeder. Compute it once, then price every
+                # actual exit on the catchable run after checking the transfer.
+                tail = min((p.arrivals[j]-p.departures[i]+w["seconds"]
+                            for j,w in ends if i < j), default=None)
+                if tail is not None:
+                    downstream[s].append((pid,i,tail))
+        streams = []
         for s,labels in first.items():
             if not labels:
                 continue
@@ -1119,49 +1148,25 @@ class _Query:
                 arrivals = sorted(supported, key=lambda row:row[0])
             else:
                 arrivals = sorted(((label[0], label) for label in labels), key=lambda row:row[0])
-            # In the history pass, give each origin platform a chance to
-            # supply a feeder. A busy nearer stop can otherwise take both slots.
+            # The earliest arrival of each line screens interchanges. At each
+            # selected interchange we price all of that line's boarding stops.
             unique = {}
-            counts_by_stop = Counter()
             for arrival, label in arrivals:
                 pattern = self.r.patterns[label[1]]
-                stop = pattern.stops[label[4]]
-                if pattern.route in unique or counts_by_stop[stop] >= 2:
-                    continue
-                unique[pattern.route] = arrival
-                counts_by_stop[stop] += 1
-                if not pickup_history and len(unique)==2:
-                    break
+                unique.setdefault(pattern.route, arrival)
+            if not unique:
+                continue
             near = [(0,s)]
             if self.transfer_walk:
                 near += [(d,t) for d,t in self.r._nearby(coords(self.r.stops[s]),self.transfer_walk)
-                         if t!=s and t in downstream][:4]
+                         if t!=s and t in downstream]
             for d,t in near:
-                for pid,i,j,endwalk in downstream.get(t,()):
-                    p = self.r.patterns[pid]
-                    for rt,arrival in unique.items():
-                        if rt == p.route:
-                            continue
-                        # Geometric distance ranks candidates only; the walking graph verifies each transfer.
-                        ready = arrival + int(d/1.25) + self.buffer
-                        onward = ready
-                        if pickup_history:
-                            # Include the connection wait in this shortlist.
-                            # The ordinary pass still covers delayed live runs.
-                            onward = self.horizon
-                            for offset, _, active in self.days:
-                                if p.service in active:
-                                    base = offset + p.departures[i]
-                                    k = bisect_left(p.starts, ready - base)
-                                    if k < len(p.starts):
-                                        onward = min(onward, base + p.starts[k])
-                        rank = onward+p.arrivals[j]-p.departures[i]+endwalk["seconds"]
-                        item = (rank,rt,s,t,pid,i)
-                        key = rt,pid,i,t
-                        if key not in candidates or rank<candidates[key][0]:
-                            candidates[key]=item
+                for pid,i,tail in downstream.get(t,()):
+                    streams.append(self.feeder_order(unique,s,t,d,pid,i,tail,pickup_history))
         counts, evaluated = Counter(), 0
-        for _,rt,s,t,pid,i in sorted(candidates.values(),key=lambda c:c[0]):
+        # Merge in stable order. Each alighting platform gets its own stream,
+        # so a blocked crossing cannot suppress a second, walkable transfer.
+        for _,rt,s,t,pid,i in merge(*streams,key=lambda c:c[0]):
             if evaluated >= TRANSFER_CANDIDATES_PER_PASS:
                 break
             pair = rt,self.r.patterns[pid].route

@@ -1,0 +1,31 @@
+check,window,arm,requests,plans,pickups,finishes,pickup_mae_min,finish_mae_min,median_walk_min
+strict,all,previous_atlas,168,139,90,13,23.17,21.522,7.067
+strict,all,wider_search,168,139,101,14,20.861,19.56,7.483
+strict,all,revised_atlas,168,139,103,15,20.63,17.909,7.65
+strict,all,raftaar,168,165,119,20,19.819,17.111,10.5
+strict,all,local_promon_rebuild,168,164,101,21,21.476,22.682,8.25
+strict,after midnight,previous_atlas,28,15,4,0,42.552,,0.85
+strict,after midnight,wider_search,28,15,5,1,42.13,35.925,0.0
+strict,after midnight,revised_atlas,28,15,6,2,35.567,22.5,0.85
+strict,after midnight,raftaar,28,26,8,2,77.531,56.842,13.85
+strict,after midnight,local_promon_rebuild,28,28,4,3,12.29,16.247,8.5
+strict,day/evening,previous_atlas,140,124,86,13,22.269,21.522,7.567
+strict,day/evening,wider_search,140,124,96,13,19.753,18.301,7.683
+strict,day/evening,revised_atlas,140,124,97,13,19.706,17.203,8.4
+strict,day/evening,raftaar,140,139,111,18,15.659,12.697,10.2
+strict,day/evening,local_promon_rebuild,140,136,97,18,21.855,23.755,8.2
+reconstruction,all,previous_atlas,168,139,112,74,19.004,18.753,7.067
+reconstruction,all,wider_search,168,139,120,86,18.834,17.826,7.483
+reconstruction,all,revised_atlas,168,139,123,89,18.353,17.834,7.65
+reconstruction,all,raftaar,168,165,141,104,11.627,12.346,10.5
+reconstruction,all,local_promon_rebuild,168,164,131,90,18.515,21.729,8.25
+reconstruction,after midnight,previous_atlas,28,15,5,3,36.154,26.566,0.85
+reconstruction,after midnight,wider_search,28,15,6,4,31.334,20.901,0.0
+reconstruction,after midnight,revised_atlas,28,15,7,5,27.221,18.506,0.85
+reconstruction,after midnight,raftaar,28,26,8,5,34.607,35.3,13.85
+reconstruction,after midnight,local_promon_rebuild,28,28,5,5,21.725,21.099,8.5
+reconstruction,day/evening,previous_atlas,140,124,107,71,18.203,18.422,7.567
+reconstruction,day/evening,wider_search,140,124,114,82,18.176,17.676,7.683
+reconstruction,day/evening,revised_atlas,140,124,116,84,17.818,17.794,8.4
+reconstruction,day/evening,raftaar,140,139,133,99,10.244,11.186,10.2
+reconstruction,day/evening,local_promon_rebuild,140,136,126,85,18.387,21.767,8.2

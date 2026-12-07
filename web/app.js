@@ -738,7 +738,18 @@ function choices() {
       choice.append(element("div","choice-boarding",count+" possible lines "+
         (journey.transfers?"after the final change":"from this stop")+". Open directions to see where to get off each bus."));
     }
-    if (journey.recommendation_reason==="shorter_historical_wait") {
+    const record=journey.legs.find(leg=>leg.mode==="bus")?.pickup_history;
+    if (record && 2*record.days<record.eligible_days) {
+      choice.append(element("div","choice-boarding","The first wait is uncertain. In the half hour after you’d reach this stop, GPS recorded a listed bus on "+
+        record.days+" of "+record.eligible_days+" similar days. The records can miss buses."));
+    }
+    if (journey.recommendation_reason==="more_frequent_sightings" && record) {
+      choice.append(element("div","choice-boarding","A shorter wait on another route looks uncertain. Here, GPS recorded a listed bus within half an hour on "+
+        record.days+" of "+record.eligible_days+" similar days."));
+    } else if (journey.recommendation_reason==="historical_journey_comparison") {
+      const h=journey.platform_comparison;
+      choice.append(element("div","choice-boarding","We compared nearby stops using past bus times. Around this hour, this trip typically took an estimated "+duration(h.median_seconds)+" across "+h.days+" of "+h.eligible_days+" similar days, including walks and waits."));
+    } else if (journey.recommendation_reason==="shorter_historical_wait") {
       const first=options[0];
       const pickup=trip=>trip.legs.find(leg=>leg.mode==="bus");
       const waitAtStop=trip=>(Date.parse(pickup(trip).departure)-Date.parse(trip.departure))/1000-trip.access_walk_seconds;
@@ -750,7 +761,7 @@ function choices() {
       const history=journey.reliability;
       choice.append(element("div","choice-boarding","Earlier arrival. We could estimate every pickup from bus records on "+history.witnessed_days+" of "+history.eligible_days+" similar days."));
     }
-    if (buses.length && ui.data?.limits?.max_walk_m > 1100) {
+    if (buses.length && [journey.legs[0], journey.legs.at(-1)].some(leg=>leg.mode==="walk" && leg.distance_m>1100)) {
       const approach = "Longer walk · " + duration(journey.access_walk_seconds) + " to the bus · " +
         duration(journey.egress_walk_seconds) + " after getting off";
       choice.append(element("div","choice-tradeoff",approach));
@@ -1297,6 +1308,10 @@ function serviceRows(services,reference) {
       element("span",null," → "+(service.alighting_stop?service.alighting_stop.name+" ":"")+arrivalText(reference,service.alight_at)),
       element("small","leg-source",[boardingBasis(service.departure_source),
         boardingObservation(service.boarding_position)].filter(Boolean).join(". ")));
+    if (service.destination_at) {
+      row.append(element("small","leg-source","If you catch it, arrive at your destination around "+
+        arrivalText(reference,service.destination_at)+" including "+duration(service.egress_walk_seconds)+" on foot at the end."));
+    }
     list.append(row);
   }
   return list;
@@ -1350,8 +1365,11 @@ function nearbyDirectChoices() {
   panel.hidden=options.length===0;
   if (!options.length) return;
 
-  panel.append(element("h3",null,"Direct buses from nearby stops"),
-    element("p","boarding-context","We could not verify a walk to these boarding platforms within the search limit. Check which side of the road you can reach. The times below start at the bus stop."));
+  const details=element("details","service-list");
+  const n=new Set(options.map(service=>service.boarding_stop.id)).size;
+  details.append(element("summary",null,"Other direct buses if you can reach "+(n===1?"this stop":("one of "+n+" stops"))),
+    element("p","boarding-context","Atlas could not find a mapped walk to these stops within your limit. The distance is measured in a straight line. Check the route and crossings yourself. Use the bus time to decide whether you can get there."));
+  panel.append(details);
   const groups=new Map();
   for (const service of options) {
     const id=service.boarding_stop.id;
@@ -1371,7 +1389,7 @@ function nearbyDirectChoices() {
       group.append(more);
     }
     group.append(planFromStopButton(stop));
-    panel.append(group);
+    details.append(group);
   }
 }
 function selectJourney(index) {
@@ -1527,6 +1545,7 @@ async function searchJourney(submittedByRider=false) {
   }
   const params={from,to,depart:depart+(depart.length===16?":00":"")+"+05:30",preference:$("route-order").value,limit:"5"};
   params.max_transfers=$("max-transfers").value;
+  params.max_walk_m=$("walk-limit").value;
   if ($("estimated-walks").checked) params.allow_estimated_walks="true";
   if (opens502Replay && depart>="2026-11-21T01:17" && depart<="2026-11-21T01:30") params.replay="nov21";
   return requestJourneys(params,submittedByRider);

@@ -2,19 +2,27 @@
 
 Delhi Bus Atlas plans trips on Delhi’s existing bus routes, including the time you spend walking and waiting. Give it two places and a departure time. Atlas uses the city’s timetable, bus GPS and a street map to show which bus you can reach, whether a change is worth making and when you could arrive.
 
-**[Plan a journey](https://iitboys-delhi-bus-atlas.vercel.app/) · [Raftaar comparison](docs/december-comparison.md) · [Promon comparison](docs/promon-verification-audit.md) · [Run locally](#run) · [API guide](docs/api.md)**
+**[Plan a journey](https://iitboys-delhi-bus-atlas.vercel.app/) · [Latest comparison with Raftaar and Promon](docs/boarding-stop-comparison.md) · [Run locally](#run) · [API guide](docs/api.md)**
 
 Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2026. [Proposal](submission/01-proposal.pdf) · [Illustrated technical note](submission/02-technical-note.pdf) · [Validation report](submission/05-validation.pdf)
 
-The [69-second video](submission/03-demo-recut.mp4) shows the November competition entry. The planner has since changed how it chooses a bus. Each PDF opens with the December update and preserves the original submission.
+The [69-second video](submission/03-demo-recut.mp4) and the PDFs document the competition entry and earlier tests. The [latest boarding-stop study](docs/boarding-stop-comparison.md) covers the newer planner. Reopening an older example can give a different recommendation.
+
+## What changed in the latest version
+
+At Uttam Nagar, the timetable suggested the 740 would come in a few minutes. GPS rarely showed it there at that hour. Other buses from the same stop appeared much more regularly. Atlas now recommends a group of those buses for this trip. You can still see the 740 and why the wait is uncertain.
+
+The planner also looks farther along the street. Use **Walk at each end** to choose your limit. Atlas checks both ends before it ranks the journeys. Choose **Earliest arrival** to see the quickest forecast first.
+
+On 168 new searches, GPS could check 103 first pickups, up from 90. On the 89 we could compare directly, average pickup error fell from 23.4 to 22.1 minutes. Raftaar still did better on the shared searches with that planner. [See where the changes helped and where they failed](docs/boarding-stop-comparison.md).
 
 ## Try a trip that the original planner missed
 
-[Open the map near Akshardham](https://iitboys-delhi-bus-atlas.vercel.app/?example=akshardham). The passenger leaves at 1:02 p.m. on 31 October and wants to get near National Stadium. The original planner came back empty. Atlas can now suggest three buses, changing at Shakar Pur School Block and Rainy Well. It estimates arrival at 1:46 p.m. including the last walk. The example fills in the places and time. The planner calculates the route when you open it.
+[Open the map near Akshardham](https://iitboys-delhi-bus-atlas.vercel.app/?example=akshardham). The passenger leaves at 1:02 p.m. on 31 October and wants to get near National Stadium. The original planner came back empty. The link fills in the places and time so you can compare the routes Atlas finds today.
 
-The second option needs just one change and arrives about a minute later. You can set a limit of zero, one, two or three changes and search again. [How Atlas checks each connection](docs/bus-changes.md)
+Try limiting the search to one bus change. Then allow two or three and see whether the extra change saves enough time to be worthwhile. [How Atlas checks each connection](docs/bus-changes.md)
 
-For a longer example, [travel from near Vigyan Bhawan to Ghitorni](https://iitboys-delhi-bus-atlas.vercel.app/?example=ghitorni). The first suggestion uses four buses. Both examples show predictions. The recorded GPS could not establish that a passenger could complete either itinerary.
+For a longer example, [travel from near Vigyan Bhawan to Ghitorni](https://iitboys-delhi-bus-atlas.vercel.app/?example=ghitorni). Both examples show forecasts. The GPS records could not establish a passenger’s arrival time.
 
 If the map has a gap, try **Include walks missing from the map**. Atlas can estimate some walks and labels them so you can check the way. Where it cannot give a complete journey, it can sometimes show buses between nearby stops. Check how to reach the first stop before relying on that option. [What happened on the 15 missing trips](docs/known-walks.md)
 
@@ -26,9 +34,9 @@ For example, from Vishwa Vidyalaya Metro Station towards Shakti Nagar, you can t
 
 ### What led us to change the search
 
-At 6 a.m. near Karol Bagh, two stops were almost the same walk away. The earlier planner favoured the terminal because it predicted arrival at Super Bazar 20 seconds sooner. At Jhandewalan, a passenger could expect to board four minutes earlier. Atlas keeps the terminal first and shows Jhandewalan alongside it. GPS later tracked a 355 from Jhandewalan to Super Bazar about 42 minutes before the first suitable bus we could trace from the terminal.
+At 6 a.m. near Karol Bagh, two stops were almost the same walk away. The earlier planner favoured the terminal because it predicted arrival at Super Bazar 20 seconds sooner. At Jhandewalan, a passenger could expect to board four minutes earlier. That version kept the terminal first and showed Jhandewalan alongside it. GPS later tracked a 355 from Jhandewalan to Super Bazar about 42 minutes before the first suitable bus we could trace from the terminal.
 
-We tried putting the shorter predicted wait first. Across 204 other searches, that change made five pickup estimates worse and one better. We kept the original recommendation. Passengers can now compare the waits and see other buses from the same stop. For each extra line, Atlas shows where to get off and how soon to board to match the original arrival time. [Results, including losses and missing GPS](docs/wait-comparison.md) · [How the ranking works](docs/technical-note.md#choosing-between-close-arrivals) · [Earlier Sheikh Sarai test](docs/nearby-stop-replay.md)
+We tried putting the shorter predicted wait first. Across 204 other searches, that change made five pickup estimates worse and one better. In that experiment we kept the original recommendation. Passengers can now compare the waits and see other buses from the same stop. For each extra line, Atlas shows where to get off and how soon to board to match the original arrival time. [Results, including losses and missing GPS](docs/wait-comparison.md) · [How the ranking works](docs/technical-note.md#choosing-between-close-arrivals) · [Earlier Sheikh Sarai test](docs/nearby-stop-replay.md)
 
 Earlier tests tracked which buses reached the pickup stop and how accurately each planner predicted the wait. [The original trips](docs/pickup-case-traces.md) · [How the search changed](docs/pickup-method.md) · [November results](docs/november-pickup-revision.md) · [Tests on separate dates](docs/holdout-fresh-results.md) · [Atlas times on Promon’s requests](docs/wait-comparison.md#atlas-on-promons-published-journeys)
 

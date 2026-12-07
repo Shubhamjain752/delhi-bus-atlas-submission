@@ -53,7 +53,7 @@ Atlas looks at journeys arriving within 15 minutes of the earliest one. It group
 
 Atlas can offer up to two routes that ask for a longer walk. Each must save at least two minutes or 10% of the full trip compared with the earliest shorter-walk choice. Only a saving of at least 10% can put a longer walk first. A second longer-walk option must reduce walking by at least five minutes or require fewer changes than the first. These comparisons use seconds before rounding. The separate `compare_hour` result gives the fastest journey at that hour.
 
-If the preferred trip uses historical waits for the first bus and the timetable for the change, Atlas checks for an earlier option with stronger evidence. It must add less than five minutes of walking, require no extra changes and have usable pickup history for the whole journey on at least four out of five comparable days. Atlas leaves a live vehicle match in place. The response explains this choice with `recommendation_reason=earlier_with_history`. The day count measures available observations. It cannot tell us whether a passenger made the connection.
+If the preferred trip uses historical waits for the first bus and the timetable for the change, Atlas checks for an earlier option with stronger evidence. It must require no extra changes and have usable pickup history for the whole journey on at least four out of five comparable days. Atlas leaves a live vehicle match in place. The response explains this choice with `recommendation_reason=earlier_with_history`. The day count measures available observations. It cannot tell us whether a passenger made the connection.
 
 If the first 15-minute window yields fewer than three shorter walks, Atlas looks for later services with similar or less walking. It allows up to half the fastest journey’s duration in extra travel time, with a minimum allowance of 30 minutes and a maximum of 45. To fill a remaining place among the first three, it can include a different service with at most 15 minutes of total walking inside that time allowance. Its card shows the later arrival and total walking time.
 
@@ -83,11 +83,26 @@ With that same coverage, the `reliability` object also reports three values in s
 | `cautious_wait_seconds` | On at least four out of five complete days, a suitable first bus appeared within this time of reaching the stop. |
 | `arrival_spread_seconds` | Difference between the cautious and typical finish times. |
 
-When `recommendation_reason` is `shorter_historical_wait`, Atlas has highlighted a second option alongside the recommendation. Its displayed and cautious first waits add up to less than the original choice’s. An individual wait can still be longer. The alternative must cover at least as many days, add at most two minutes on foot, require no extra change and add less than 10% to the original duration. The [technical note](technical-note.md#choosing-between-close-arrivals) gives the calculation. The rule only affects Recommended. Earliest arrival sorts by the predicted finish.
+When `recommendation_reason` is `shorter_historical_wait`, Atlas has highlighted a second option alongside the recommendation. Its displayed and cautious first waits add up to less than the original choice’s. An individual wait can still be longer. The alternative must cover at least as many days, require no extra change and add less than 10% to the original duration. The [technical note](technical-note.md#choosing-between-close-arrivals) gives the calculation. The rule only affects Recommended. Earliest arrival sorts by the predicted finish.
 
-With `preference=balanced`, the planner can recommend a better-supported first pickup when the journey takes at most 10% longer, adds at most two minutes on foot and requires no extra change. For two choices with identical walks and platforms, it also considers half the gap to the next suitable scheduled run, capped at 15 minutes. If the first route number also serves short trips and a different group was witnessed on at least four of five comparable days, the planner allows up to 15 minutes for that group. The response can explain this preference through `recommendation_reason=better_supported_pickup`.
+When the first pickup relies on the timetable, Atlas also looks for a better supported option. It normally allows a tenth of the trip time for the difference in arrival and extra walking. A frequently observed direct bus can replace a change without the extra walking penalty. At the same platforms, the gap to the next through bus can justify waiting longer. The response marks this initial preference with `better_supported_pickup`.
 
-If a balanced search finds no journey within the usual 1.1 km walking distance at either end, it can try up to 1.6 km at each end. The route card shows the longer walk. A search with an explicit walking ceiling keeps that ceiling.
+### Comparing boarding stops
+
+`max_walk_m` applies separately to the first and last walks. The default is 1,600 metres in both modes. Set a smaller distance, including zero, or increase it to 2,500 metres. A connection between buses still has its own limit. Atlas checks the wider area even when it finds a nearby bus immediately.
+
+The map requests `preference=balanced`. Before it cuts the list to the requested size, Atlas compares whole journeys around the requested minute. For each earlier date it tries departures every two minutes from ten minutes earlier to ten minutes later. A date counts once if at least half the trials work. Atlas needs at least three dates and at least half the eligible dates. It compares the median duration across dates and prefers less walking when the fastest saves less than 10%. This can change the first choice. The displayed itinerary still uses the departure you requested.
+
+| Field | Meaning |
+| --- | --- |
+| `journeys[].platform_comparison` | Number of usable and eligible dates and the typical whole trip in seconds. A single date contributes its median across usable trials. |
+| First bus leg’s `pickup_history` | Number of earlier dates with a GPS report for at least one listed line at that platform in the half hour after the expected end of the first walk. A report cannot confirm boarding or the destination served. |
+| `historical_journey_comparison` | Atlas changed the recommendation after comparing the complete trips. For an initial choice with insufficient evidence, the comparison allows for missing one bus when another departure of that pattern is known. |
+| `more_frequent_sightings` | The first wait had little support. Another option had more regular reports and fit within the time the original trip would take with a half-hour wait. Atlas keeps the original choice when there is room. |
+
+`preference=earliest` orders by the displayed arrival estimate. It skips both changes above. Neither mode treats missing GPS as proof of cancellation.
+
+A separate list, `direct_from_nearby_platforms`, can appear alongside a complete journey. It covers nearby platforms within 800 metres and the selected radius where Atlas cannot verify the first walk within the limit. `departure_at` is when you need to be there. `destination_at` includes the last mapped walk if you catch the bus. The map never draws a shortcut for this missing first walk.
 
 ### GPS evidence for an individual departure
 

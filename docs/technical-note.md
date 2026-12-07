@@ -47,7 +47,24 @@ For each comparable weekday or weekend day, Atlas looks for the first such bus a
 
 When complete records cover at least four out of five comparable days, Atlas also calculates the wait and finish time that covered 80% of those days. The two can come from different days. A missing sighting can mean the tracker went quiet. These figures describe the days we could trace.
 
-Recommended starts with the existing walking and transfer preferences. For a close alternative to appear beside the first choice, it must have at least as many complete days, require no extra change, add at most two minutes on foot and add less than 10% to the journey. Its displayed and slower-day first waits must also be shorter in total. Atlas offers the lowest scoring alternative in second place if it beats the original score and there is room to keep the fastest choice. All terms are in seconds.
+Two stops can serve the same destination but have very different waits. The passenger map now checks walks of up to 1.6 km at both ends on the first search. The rider can shorten or extend that distance. At a change, the search keeps separate alighting points until it checks the walk between buses. A blocked crossing at one stop need not eliminate the next one.
+
+For the recommendation, Atlas asks how sensitive each journey is to the departure minute. It repeats the trip at two-minute intervals up to ten minutes either side of the requested time, within the same day. Each trial follows the same historical date through all changes. It takes the first eligible line, adds that line’s ride time and carries the passenger forward to the next stop. It includes the last walk for the exit that line serves.
+
+```mermaid
+flowchart LR
+    A["Reachable stops at both ends"] --> B["Direct buses and up to three changes"]
+    B --> C["Check walks, waiting and each onward bus"]
+    C --> D["Compare whole trips on earlier dates"]
+    D --> E["Check whether GPS supports a short first wait"]
+    E --> F["Show three choices and up to two more"]
+```
+
+A date contributes one typical duration if at least half the departure times have a complete chain. Atlas compares these daily medians when at least three dates and half the eligible dates qualify. Among options close to the fastest, it favours less walking. A saving of 10% earns priority. The replay changes which journey comes first. Each route card still gives the forecast for the requested minute.
+
+A short scheduled wait can be misleading. If fewer than half the dates show a listed bus in the next half hour, Atlas tests what would happen if the rider waited that full half hour. It can recommend another journey with more regular sightings if both its displayed and typical durations fit that time. Thirty minutes is a comparison window. Missing reports cannot establish a cancellation. A current vehicle match takes precedence. [Decision rules and API fields](api.md#comparing-boarding-stops)
+
+An earlier part of the ranking can also offer a shorter wait as a second choice. It requires at least as many complete dates, no extra change and less than 10% extra journey time. It uses this score in seconds.
 
 ```text
 score = journey duration + walking time
@@ -83,7 +100,7 @@ Recent reports can change a prediction. For example, if three buses have complet
 ## Passenger routing
 
 1. **Walk to a platform.** Atlas finds a path on OpenStreetMap streets, crossings and stairs. A* uses the straight-line distance remaining to guide the shortest-time search. A divided road may require walking to a crossing. For the same Shivaji Stadium stop, Atlas estimates five minutes to Rajiv Chowk Gate 7 and nine minutes to the pin inside Central Park. The gate walk includes an estimated 26 m between the kerb and the entrance. An offline audit flags similar gaps for review. [Walking assumptions](walking.md) · [Gate audit](gate-audit/README.md)
-2. **Check what can be boarded.** Atlas normally checks platforms within a 1.1 km walk at each end. The bus must serve the boarding and exit platforms in the right order. At each change, add the preceding ride’s arrival time, a mapped walk of up to 400 m and 90 seconds to board. The original search checks direct services and up to 180 connections per one-change pass. The new search scans routes in rounds, one per additional bus. It rechecks promising sequences with the normal timing model. The shortlist and four-hour limit can miss a connection. [Search limits and optional estimates](api.md)
+2. **Check what can be boarded.** The bus must serve the boarding and exit platforms in the right order. At each change, add the preceding ride’s arrival time, a mapped walk of up to 400 m and 90 seconds to board. The original search checks direct services and up to 180 connections per one-change pass. The new search scans routes in rounds, one per additional bus. It rechecks promising sequences with the normal timing model. The shortlist and four-hour limit can miss a connection. [Search limits and optional estimates](api.md)
 3. **Compare the whole trip.** For similar walks, a minute saved on foot can outweigh a smaller gain in arrival time. A substantially longer walk can rank first when it cuts the journey by at least 10%. The map shows three choices when available, with up to two more under *More options*. A passenger can switch to *Earliest arrival*. The API defaults to arrival order. [Ranking rules and Delhi examples](vivek-vihar-route-check.md)
 
 When the map cannot establish a walk, Atlas can list departures from up to two nearby platforms separately. Their clock starts at the platform. Opening a direct bus leg also shows other lines serving the same pair of platforms within the applicable window. [Platform access checks](journey-access-check.md)

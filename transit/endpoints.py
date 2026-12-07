@@ -8,7 +8,6 @@ from .router import NEARBY_ALIGHTING_RADIUS_M, approximate_m, coords, normalized
 SAME_NAME_RADIUS_M = 250
 MAX_ALTERNATE_PLATFORMS = 2
 MAX_NEARBY_EXIT_SEARCHES = 3
-EXTENDED_ENDPOINT_WALK_M = 1600
 
 
 def suggestions(router, query, limit, *, include_entrances=False):
@@ -59,23 +58,6 @@ def plan_with_stop_names(router, origin, destination, depart, **options):
             if alternate["journeys"]:
                 result = alternate
                 break
-    # A rider who set a walking limit should never receive a longer approach.
-    if not result["journeys"] and options.get("preference") == "balanced" and "max_walk_m" not in options:
-        expanded = router.journeys(result["origin"], result["destination"], depart,
-                                  **options, max_walk_m=EXTENDED_ENDPOINT_WALK_M)
-        if expanded["journeys"]:
-            first = expanded["journeys"][0]
-            initial = (first["access_walk_seconds"] + 30) // 60
-            final = (first["egress_walk_seconds"] + 30) // 60
-            notice = (f"These buses are reachable with a longer walk. The first option includes about "
-                      f"{initial} min to the boarding stop and {final} min after getting off. "
-                      "The search allowed up to 1.6 km on foot at each end.")
-            # Platform and near-miss advice belongs to the original search.
-            # Only replace the ordinary bus options and the limits that produced them.
-            result.update(journeys=expanded["journeys"], limits=expanded["limits"],
-                          balanced_choices=expanded["balanced_choices"], warnings=[notice, *expanded["warnings"]])
-            if "nearby_alighting_option" in expanded:
-                result["nearby_alighting_option"] = expanded["nearby_alighting_option"]
     for field, matches in (("origin", starts), ("destination", ends)):
         if len(matches) > 1:
             stop = result[field]

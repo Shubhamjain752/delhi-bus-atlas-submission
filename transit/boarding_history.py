@@ -12,6 +12,7 @@ from zipfile import BadZipFile
 import numpy as np
 
 from .preferences import EXTRA_WALK_SECONDS
+from .platform_comparison import Replay, pick, retain
 from .joint import Line, choose
 from .changes import total_walk, walks
 
@@ -114,6 +115,10 @@ class BoardingForecast:
         self.group_cache = {}
         self.pickup_cache = {}
         self.passage_cache = {}
+        self.operating = {}
+        self.comparisons = {}
+        self.preferred_platform = None
+        self.regular_alternative = None
         self.platforms = None
         self.branches = {}
         self.preferred_pickup = None
@@ -220,6 +225,8 @@ class BoardingForecast:
             if ref and not self.protected(ref, a, b):
                 models[rid] = ref,a,b
         safe = [r for r in routes if r in models]
+        for rid in safe:
+            self.operating[board, rid] = windows[rid]
         alternatives = safe, windows, models
         base = alternatives if pattern.route in safe else ([], {}, {})
         self.group_cache[key] = base, alternatives
@@ -506,8 +513,125 @@ class BoardingForecast:
                                      "witnessed_days":witnessed_chain}, details)
         return (when, cost[1]), result
 
+    def comparison_stages(self, item):
+        """Use exactly the advertised lines, including their individual last walks."""
+        _, rides, transfer, _ = item
+        info = self.details.get(id(item))
+        if not info or info[0]["source"] != SOURCE:
+            return None
+        stages = []
+        for n, (ride, i, _) in enumerate(rides):
+            board = self.q.r.patterns[ride.pid].stops[i]
+            final = n == len(rides)-1
+            lines = []
+            for branch in [item, *(self.branches.get(id(item), []) if final else [])]:
+                model = self.details[id(branch)][1][n]
+                for rid in model["routes"]:
+                    lines.append((rid, self.operating[board, rid], model["trip_details"][rid]["ride_seconds"],
+                                  branch[3]["seconds"] if final else 0))
+            stages.append((walks(transfer)[n-1]["seconds"] if n else 0, (board, lines)))
+        return stages
+
+    def compare_platforms(self, selected, options):
+        """Consider all retained paths, including stops absent from the visible cards."""
+        if not selected or not len(self.days) or self.q.preference != "balanced":
+            return selected
+        baseline = selected[0][1]
+        if any(self.protected(*leg) for leg in baseline[1]):
+            return selected
+        replay = Replay(self.history, self.days, self.cut, self.q)
+        candidates, costs = [], []
+        for entry in options:
+            (_, walking), item = entry
+            stages = self.comparison_stages(item)
+            if not stages:
+                continue
+            score = replay.evaluate(item[0]["seconds"], stages)
+            if score:
+                self.comparisons[id(item)] = score
+                candidates.append(entry)
+                costs.append((score["median_seconds"], walking))
+        if not candidates:
+            return selected
+        if id(baseline) not in self.comparisons:
+            # A sparse record does not prove cancellation. Compare against
+            # missing one departure of the advertised service, only when
+            # another scheduled run is known. Leave the original selectable.
+            ride, board, exit_index = baseline[1][0]
+            later = self.q.next_rides(ride.pid, board, ride.departures[board]+1)
+            gap = min((r.departures[board]-ride.departures[board] for r in later
+                       if r.serves(exit_index)), default=0)
+            budget = selected[0][0][0] - self.q.start + gap
+            viable = [i for i, (seconds, _) in enumerate(costs) if seconds <= budget]
+            if not viable:
+                return selected
+            candidates = [candidates[i] for i in viable]
+            costs = [costs[i] for i in viable]
+        winner = candidates[pick(costs)]
+        if winner[1] is baseline:
+            return selected
+        self.preferred_platform = winner[1]
+        self.preferred_pickup = self.preferred_connection = self.shorter_wait = None
+        return retain(winner, options[0], selected, self.q.limit)
+
+    def prefer_regular(self, selected, options, render):
+        """Stress test a weak short wait without treating a tracker gap as a cancellation."""
+        if not selected or not self.comparisons:
+            return selected
+        (finish, _), item = selected[0]
+        if any(self.protected(*leg) for leg in item[1]):
+            return selected
+
+        def context(path):
+            bus = next(leg for leg in render(path)["legs"] if leg["mode"] == "bus")
+            return bus.get("pickup_history")
+
+        evidence = context(item)
+        if not evidence or 2 * evidence["days"] >= evidence["eligible_days"]:
+            return selected
+        ride, i, _ = item[1][0]
+        forecast_wait = ride.departures[i] - self.q.start - item[0]["seconds"]
+        extra = evidence["window_seconds"] - forecast_wait
+        if extra <= 0:
+            return selected
+        # What if the rider has to wait the full observation window? The
+        # alternative must fit both in the displayed plan and across past days.
+        budget = finish - self.q.start + extra
+        contenders = []
+        for entry in options:
+            (arrival, walk), path = entry
+            score = self.comparisons.get(id(path))
+            if path is item or not score or max(arrival-self.q.start, score["median_seconds"]) > budget:
+                continue
+            contenders.append((entry, (score["median_seconds"], walk)))
+        while contenders:
+            candidate, _ = contenders.pop(pick([cost for _, cost in contenders]))
+            other = context(candidate[1])
+            if other and 2 * other["days"] >= other["eligible_days"]:
+                self.regular_alternative = candidate[1]
+                self.preferred_platform = self.preferred_pickup = self.preferred_connection = self.shorter_wait = None
+                return retain(candidate, options[0], selected, self.q.limit)
+        return selected
+
+    def pickup_context(self, stop, routes, ready):
+        """Count dates with a line sighting, regardless of the eventual exit.
+
+        A tracker gap cannot identify a cancelled bus. This descriptive count
+        explains weak evidence and never changes a forecast or a live status.
+        """
+        window = 30 * 60
+        seen = self.history.passages(routes, stop, self.days, ready, self.cut, window=window)
+        return dict(days=int(np.count_nonzero(seen < NO_BUS)), eligible_days=len(self.days),
+                    window_seconds=window)
+
     def decorate(self, plan, item):
-        if item is self.shorter_wait:
+        if id(item) in self.comparisons:
+            plan["platform_comparison"] = self.comparisons[id(item)]
+        if item is self.regular_alternative:
+            plan["recommendation_reason"] = "more_frequent_sightings"
+        elif item is self.preferred_platform:
+            plan["recommendation_reason"] = "historical_journey_comparison"
+        elif item is self.shorter_wait:
             plan["recommendation_reason"] = "shorter_historical_wait"
         elif item is self.preferred_pickup:
             plan["recommendation_reason"] = "better_supported_pickup"
@@ -543,6 +667,16 @@ class BoardingForecast:
                                         "scheduled_reference_departure":model["scheduled_reference_departure"],
                                         "ride_time_basis":"specific_line_in_historical_scenario"}
             ready = ride.arrivals[j] + allowance
+
+        if len(self.days) and rides and not self.protected(*rides[0]):
+            first = bus_legs[0]
+            routes = {first["route_id"]}
+            routes.update(line["route_id"] for line in first.get("boarding_routes", []))
+            if len(rides) == 1:
+                for branch in self.branches.get(id(item), []):
+                    routes.update(self.details[id(branch)][1][0]["routes"])
+            first["pickup_history"] = self.pickup_context(
+                first["from"]["id"], sorted(routes), self.q.start + access["seconds"])
 
     def add_other_lines(self, leg, ride, i, j, ready, latest_arrival):
         """A forecast for one vehicle does not remove other usable lines at its platform."""
@@ -634,7 +768,7 @@ class BoardingForecast:
         for cost, item in options:
             if 10 * (cost[0] - finish) >= finish - self.q.start:
                 break
-            if cost[1] > walk + 120 or len(item[1]) > len(first[1]):
+            if len(item[1]) > len(first[1]):
                 continue
             evidence = self.details.get(id(item), ({}, []))[0]
             if "cautious_wait_seconds" not in evidence:
@@ -676,7 +810,7 @@ class BoardingForecast:
                 (arrival, walk), item = candidate
                 if arrival >= first_cost[0]:
                     break
-                if walk >= first_cost[1] + EXTRA_WALK_SECONDS or len(item[1]) > len(first[1]):
+                if len(item[1]) > len(first[1]):
                     continue
                 info = self.details.get(id(item))
                 if not info or info[0]["source"] != SOURCE:
@@ -697,14 +831,13 @@ class BoardingForecast:
             ride, board, _ = item[1][0]
             anchored = ride.position_anchor or ride.board_source[board] == "live"
             supported = info and (info[0]["source"] == SOURCE or (info[0]["source"] == MIXED and info[1][0]))
-            # A modest walk can remove a transfer and the risk of waiting for
-            # an unobserved first bus. Keep the same whole-trip time ceiling.
+            # Weigh extra walking against the trip time and pickup evidence.
+            # Do not discard a platform at an arbitrary extra minute of walking.
             regular_direct = (len(first[1]) > 1 and len(item[1]) == 1 and info
                               and info[0]["source"] == SOURCE
                               and info[0].get("eligible_days", 0) > 0
                               and 5 * info[0].get("witnessed_days", 0) >= 4 * info[0]["eligible_days"])
-            walk_allowance = EXTRA_WALK_SECONDS if regular_direct else 120
-            if not (anchored or supported) or len(item[1]) > len(first[1]) or cost[1] > first_cost[1]+walk_allowance:
+            if not (anchored or supported) or len(item[1]) > len(first[1]):
                 continue
             allowance = slack
             if (cost[0] > first_cost[0]+slack and cost[1] == first_cost[1] and info and info[1]
@@ -722,7 +855,9 @@ class BoardingForecast:
                 # five comparable days. Keep the earlier specific run listed.
                 regular = info[0]["source"] == SOURCE and info[0]["witnessed_days"] * 5 >= info[0]["eligible_days"] * 4
                 allowance = max(slack, 900 if ambiguous and regular else substitute_slack)
-            if cost[0] <= first_cost[0]+allowance:
+            extra_walk = max(0, cost[1]-first_cost[1])
+            penalty = 0 if anchored or regular_direct else extra_walk
+            if cost[0] + penalty <= first_cost[0]+allowance:
                 credible.append((cost,item))
         if not credible:
             return selected

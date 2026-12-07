@@ -7,7 +7,7 @@ h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.1 "Bricolage Grotesque","Segoe UI",sans-s
 .intro{max-width:74ch;font-size:1.1rem;margin:0 0 24px}section{background:white;border:1px solid #d7dde5;border-radius:10px;margin:16px 0;padding:clamp(16px,3vw,28px)}
 h2,h3{margin:0 0 .8em;line-height:1.25}h2{font-size:1.4rem}h3{font-size:1.05rem}h2 code{font-size:.95em}
 form{display:grid;grid-template-columns:1fr 1fr 1.25fr auto;gap:12px;align-items:end}label{font-weight:650;font-size:.9rem}
-input,button{display:block;width:100%;font:inherit;min-height:42px;margin-top:4px;border:1px solid #a5b0be;border-radius:5px;padding:5px 9px;color:inherit;background:white}
+input,select,button{display:block;width:100%;font:inherit;min-height:42px;margin-top:4px;border:1px solid #a5b0be;border-radius:5px;padding:5px 9px;color:inherit;background:white}
 button{background:#363a91;color:white;cursor:pointer;font-weight:650;border-color:#363a91;padding:8px 15px}button:disabled{opacity:.65}
 .hint{font-size:.9rem;color:#44546a}.request{background:#f0f3f7;padding:12px;border-radius:5px;display:flex;align-items:center;gap:16px;justify-content:space-between}
 .request code{overflow-wrap:anywhere}.request a{white-space:nowrap}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}

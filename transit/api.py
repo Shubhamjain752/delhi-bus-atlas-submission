@@ -170,7 +170,7 @@ def journeys(origin: str = Query(alias="from", min_length=1, max_length=160,
              preference: Literal["earliest","balanced"] = Query("earliest", description="Choose earliest arrival or weigh extra walking against the time saved. The public map uses balanced."),
              max_transfers: int = Query(3, ge=0, le=3, description="Maximum bus changes. Zero means direct buses only. Each change needs a walk or the same platform, plus a boarding allowance."),
              allow_estimated_walks: bool = Query(False, description="Include unverified walking times where the map is incomplete. These legs carry a warning and have no directions."),
-             max_walk_m: int | None = Query(None, ge=0, le=1600, description="Maximum mapped walking distance at each end in metres. Setting it disables the automatic longer-walk retry."),
+             max_walk_m: int | None = Query(None, ge=0, le=2500, description="Maximum walking distance in metres at each end. Defaults to 1600. Use zero for the exact platforms or increase to 2500 for longer walks."),
              compare_hour: int | None = Query(None, ge=0, le=23),
              replay: Literal["nov21"] | None = Query(None, description="Use feeds received by the requested November capture clock.")):
     """Plan from a stop ID, stop name or latitude,longitude. Optionally compare another hour on the same date."""
