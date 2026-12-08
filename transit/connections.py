@@ -4,6 +4,7 @@ A historical time is a reason to search again. Only a dated service can
 supply a replacement ride. Never move the clock on an existing vehicle.
 """
 from collections import defaultdict
+from datetime import datetime
 from math import ceil
 
 from .changes import continuations, recheck, Path, total_walk, walks
@@ -136,6 +137,73 @@ def priority(plan):
     """Do not let an unverified crossing or broken change displace a usable option."""
     return (plan.get("connection_update", {}).get("status") == "no_replacement",
             any(leg.get("possible_barrier") for leg in plan["legs"]))
+
+
+def pickup_cost(plan):
+    """Stress-test the printed time without changing the departure of a dated bus."""
+    first = buses(plan)[0]
+    forecast = first.get("first_bus_forecast") or {}
+    delay = 0
+    if forecast.get("at") and 2*forecast["sighted_days"] >= forecast["days"]:
+        typical = datetime.fromisoformat(forecast["at"])
+        planned = datetime.fromisoformat(first["departure"])
+        delay = max(0, int((typical-planned).total_seconds()))
+    backup = plan.get("backup_journey") or {}
+    return max(plan["duration_seconds"] + delay, backup.get("duration_seconds", 0))
+
+
+def order_for_pickup(plans):
+    """Compare the fallback and the usual pickup before recommending a tight journey.
+
+    The adjusted duration is only a comparison. The passenger still gets real
+    services with their original times, including the option that moved down.
+    """
+    if len(plans) < 2:
+        return plans
+    lead = plans[0]
+    first = buses(lead)[0]
+    if any(l.get("live_run_id") or l.get("boarding_position")
+           or any("live" in str(l.get(k,"")) for k in ("source","departure_source"))
+           for l in buses(lead)):
+        return plans
+    cost = pickup_cost(lead)
+    if cost - lead["duration_seconds"] < 300 and not lead.get("backup_journey"):
+        return plans
+    eligible = []
+    for i, plan in enumerate(plans[1:],1):
+        if priority(plan)[0] or (priority(plan)[1] and not priority(lead)[1]):
+            continue
+        bus = buses(plan)[0]
+        history = bus.get("first_bus_forecast") or {}
+        revised = (plan.get("connection_update") or {}).get("status") == "replanned"
+        if not (revised or bus.get("live_run_id") or
+                (history.get("at") and 2*history["sighted_days"] >= history["days"])):
+            continue
+        alternative = pickup_cost(plan)
+        if alternative >= cost:
+            continue
+        if 10*alternative > 9*cost and (plan["walk_seconds"] > lead["walk_seconds"]
+                or plan["transfers"] > lead["transfers"] or plan.get("backup_journey")):
+            continue
+        eligible.append((alternative, plan["walk_seconds"], plan["transfers"], i))
+    if not eligible:
+        return plans
+    fastest = min(t for t, *_ in eligible)
+    close = [v for v in eligible if 10*fastest > 9*v[0]]
+    _, _, _, index = min(close,key=lambda v:(v[1],v[2],v[0],v[3]))
+    if lead.get("backup_journey"):
+        note = ("We recommend this journey because the change after " + first["route"] +
+                " is tight. If you miss it, the backup would get you there later.")
+    else:
+        typical = datetime.fromisoformat(first["first_bus_forecast"]["at"])
+        planned = datetime.fromisoformat(first["departure"])
+        when = typical.strftime("%H:%M") + (" the next day" if typical.date()>planned.date() else "")
+        note = (f"We put this journey first because the {first['route']} option needs a bus at "
+                f"{first['from']['name']} around {planned:%H:%M}. On similar days GPS usually "
+                f"saw one around {when}.")
+    chosen = dict(plans[index], selection_note=note)
+    # A former winner's comparison text refers to a different first option.
+    return [chosen, dict(lead, recommendation_reason=None), *plans[1:index], *plans[index+1:]]
 
 
 def update_choices(q, plans, selected, destinations, policy):

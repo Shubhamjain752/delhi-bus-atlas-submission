@@ -32,11 +32,13 @@ For a [three-change example](https://iitboys-delhi-bus-atlas.vercel.app/?example
 
 ## When the walking map has a gap
 
-A short distance on the map can hide a railway, a wall or a divided road. Raftaar estimates walking distance by multiplying the straight-line distance by 1.3. That makes it possible to propose buses even where a street map has gaps. Atlas normally needs a path. Its routes can use ordinary streets open to pedestrians as well as dedicated footpaths.
+A short distance on the map can hide a railway, a wall or a divided road. Atlas looks for a mapped route first. Its routes can use ordinary streets open to pedestrians as well as dedicated footpaths.
 
 If the closest street does not connect, Atlas can check another nearby attachment. It checks direction and mapped obstructions. The small link from a pin to a street is still an assumption. The map cannot guarantee access on the day.
 
-With **Include walks missing from the map** switched on, Atlas can show a rough time for some remaining gaps. It uses 1.3 times the distance and a walking speed of 4.5 km/h. The app marks these journeys and draws no directions for the missing stretch. A passenger needs to check the path. Leave this option off to compare only journeys with mapped links.
+When the map has a gap, Atlas now estimates the walk automatically. Like Raftaar, it allows 1.3 times the straight-line distance. Atlas assumes a walking speed of 4.5 km/h. The app shows the time and a warning. It leaves the missing stretch blank on the map. Turn off **Estimate walking time when the map has a gap** to require mapped links.
+
+If the usual pickup would leave too little time to change, Atlas also looks for a replacement journey. [How it checks a change and what improved](connection-study.md)
 
 If the missing walk rules out every complete trip, the map can still suggest a bus to a nearby stop. Sometimes it can only show the section between two stops. It shows the time you would need to reach the first stop and leaves out the unknown arrival at your destination. You can check the missing walk in [Google Maps](https://developers.google.com/maps/documentation/urls/get-started#directions-action). Choosing that button sends the two points to Google. Use the suggested stops to search again at the time you expect to be there.
 

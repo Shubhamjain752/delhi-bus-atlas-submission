@@ -1,5 +1,7 @@
 # How Delhi Bus Atlas computes a journey
 
+The [latest journey comparison](connection-study.md) separates three questions. Did Atlas find a route? Could we trace its buses? When we could, how close were the times?
+
 Atlas compares the whole journey from the first walk to the destination. The timetable tells it which services to consider. The walking map determines which platforms the passenger can reach. Recorded bus movements help estimate the ride between stops. [Illustrated technical note (PDF)](../submission/02-technical-note.pdf)
 
 ```mermaid
@@ -15,7 +17,12 @@ flowchart TD
     recent["Recent, matching bus reports available at search time"] --> planner
     planner --> exits["At each platform, compare the ride and final walk for each usable line"]
     exits --> rank["Replay the first suitable bus on past days and compare arrival times across platforms"]
-    rank --> api["Walks, waits, rides, arrival and evidence for the recommendation"]
+    walks --> gap["For a gap, estimate the time and flag the walk"]
+    gap --> planner
+    rank --> check{"Would a typical pickup miss a change?"}
+    check -->|Yes| later["Search later dated buses and recalculate the remaining journey"]
+    later --> api["Journey, evidence, warnings and any backup"]
+    check -->|No| api
     api --> map["Passenger map"]
     api --> client["Other apps via GET /journeys"]
 ```
@@ -24,7 +31,13 @@ flowchart TD
 
 A passenger can now allow up to three changes or restrict the search to simpler journeys. The [search diagram and code guide](bus-changes.md) explain how Atlas extends each journey by one bus, checks the walk between the correct platforms and recalculates whether the next bus is still catchable. The [December test](december-comparison.md) counts complete routes separately from gaps in the map.
 
-On [15 earlier misses](known-walks.md), simply assuming every nearby stop could be reached on foot produced a bus combination every time. Some of those walks would require an unverified crossing. Atlas checks alternative street approaches, offers clearly labelled estimates on request and can show just the bus section if the passenger can arrange the rest.
+If streets fail to connect, Atlas estimates the walk and flags it. It checks the next departure after the walk and a 90-second boarding allowance. A passenger can switch off estimates. [Walking assumptions](walking.md)
+
+Suppose a passenger needs the 8:20 bus. The walk between stops takes three minutes. With the boarding allowance they must get off the first bus by 8:15:30. Atlas subtracts the first ride to find the latest useful pickup. If past buses usually arrived later, it searches again from the later time. It can change the bus, the transfer point and the final stop. It checks subsequent changes in order. An update tied to a specific vehicle takes precedence over history.
+
+The usual wait includes people reaching the stop up to ten minutes earlier or later. A regular bus could work for this passenger even if it usually fails for someone arriving five minutes later. Atlas keeps the earlier journey first when GPS saw a listed line in time at the requested minute on at least three days and at least half the comparable dates. It offers the later journey as a backup. Otherwise the replacement takes the earlier journey’s place for comparison. If it cannot find a replacement, it marks the earlier connection as uncertain.
+
+The search checks a limited number of combinations. It can miss a better change. Replacement times use services for the requested date and the available ride estimates. A scheduled bus can still run late. [Code](../transit/connections.py) · [API fields](api.md#when-the-next-bus-looks-hard-to-catch) · [Comparison](connection-study.md)
 
 ## Choosing a platform and an exit together
 

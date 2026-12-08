@@ -253,6 +253,7 @@ class PlatformComparison(BaseModel):
 
 
 class JourneySteps(BaseModel):
+    selection_note: str | None = Field(default=None, description="Why a more dependable pickup or connection moved this journey to first place.")
     departure: AwareDatetime = Field(description="Requested time to leave the origin.")
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")

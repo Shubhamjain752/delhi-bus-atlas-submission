@@ -117,7 +117,7 @@ Raftaar could quote a time for all 16 because it multiplies straight-line distan
 
 We checked the original 16 approaches against Atlas’s walking network and a separate search of the streets in the map extract. Neither found a continuous route under the crossing rules. Eight pairs were on disconnected pieces of the map. In five, the short link from an endpoint to the street failed the barrier check. In three more, at least one endpoint had no attachment within 65 metres. One of these also failed a barrier check. A missing connection can be a mapping error.
 
-For example, Samachar Appartments is only about 42 metres from the test origin in a straight line. Raftaar allowed 48 seconds. Atlas could not establish a crossing. Atlas now lists every one of these 16 platforms as a possible starting point. A passenger who knows the way can enter the time they expect to reach it. These do not count as mapped walks or complete trips. [Inspect each approach](first-bus-walks.csv) · [Walking rules](walking.md)
+For example, Samachar Appartments is only about 42 metres from the test origin in a straight line. Raftaar allowed 48 seconds. Atlas could not establish a crossing. The version tested here listed these platforms separately and asked passengers when they could reach them. The [new planner](connection-study.md) estimates the walk automatically and flags the uncertainty. The scores on this page still describe the earlier version. [Inspect each approach](first-bus-walks.csv) · [Walking rules](walking.md)
 
 ## How to repeat the test
 

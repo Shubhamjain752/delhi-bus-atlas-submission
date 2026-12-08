@@ -2,9 +2,11 @@
 
 ## When a nearby stop has no mapped approach
 
-Atlas can list the platform under **Know a way to another nearby stop?** The distance there is measured in a straight line. If you know how to get there, choose the stop and enter the time you expect to reach it. The new search starts at that platform. Allow for the approach yourself.
+Atlas estimates the time automatically. If the stop is 300 metres away in a straight line, it allows 390 metres on foot. At 4.5 km/h that takes about five minutes. It includes those minutes before checking which bus you could catch. The same rule applies between buses and after the last ride.
 
-We tested this on [16 approaches](first-bus-walks.csv) where Raftaar could give a walking time and Atlas could not. Both Raftaar and Promon can estimate time from distance alone. Our map checks found disconnected streets, blocked links and pins too far from a mapped street. The new list exposes all 16 stops without drawing an unverified crossing. It covers the start of the journey. A gap at a change or at the destination can still remove an option. [How this affected bus choices](first-bus-comparison.md)
+These estimates come with a warning and no route line. A barrier can make the walk much longer or impossible. Check the crossing before relying on it. Untick the walking estimate in the planner to require mapped paths.
+
+Atlas now times all [16 previously missing approaches](connection-walks.csv). To check the rule separately, we hid the times for 12,782 directed, mapped transfers of at most 400 metres. The estimate came within one minute of the mapped time on 9,500. It fell short by over two minutes on 562. The mean absolute difference was 43 seconds. These are comparisons with the walking map. They cannot measure actual walking speed or prove that a missing crossing exists. Repeat with `python -m tools.check_walk_allowances walks.csv`.
 
 The journey API uses `data/walk.npz` locally. Its network comes from the 1 November 2026 Northern Zone extract and covers the Delhi NCT plus portions of adjoining NCR within latitude 28.25–28.96 and longitude 76.78–77.55. Coverage depends on mapped pedestrian connections. The graph records a single street snapshot for the October GPS replay.
 
@@ -44,7 +46,7 @@ OpenStreetMap can omit a fence, crossing restriction, floor level or private ent
 
 ### A distance estimate when the map runs out
 
-`Walking.gap_estimate` is a separate, optional planning aid. It requires distinct nearby points and at least one street attachment. With the additional map file, each attached end must qualify as a surface street. Atlas rejects a known intervening barrier and refuses to replace a pair that shares a street network with a shorter estimate. Within an 800 m radius it multiplies straight-line distance by 1.3, applies the requested limit to that adjusted length and divides by 1.25 m/s. The multiplier is an assumption. There is no allowance for an unknown detour or crossing delay. The estimate supplies a warning and an empty route line. A passenger needs to establish access independently.
+`Walking.planning_estimate` only fills a gap between separate networks or missing street attachments. It respects the adjusted distance limit. It cannot shorten a known detour or reverse a one-way path on the same network. The map check can flag a possible barrier. An absent flag gives no guarantee of access. The older `gap_estimate` remains available for studies that excluded suspected obstacles.
 
 The delivered graph contains 1,155,725 nodes and 1,276,782 mapped segments. In the supplied GTFS v32 feed, 5,813 of 6,862 stops (84.7%) attach to at least one segment within the connector rules. Of these, 3,465 attach to the largest connected group when direction is ignored. An individual stop can attach successfully and still lack a route to another stop. For example, the graph estimates 237 m between Kashmere Gate Metro Gate 3 and Kashmere Gate Terminal (stop IDs 4232 and 4109) and 1,019 m from Nehru Place to Paras Cinema (2559 and 6054). It cannot connect stops 6026 and 4232 at Kashmere Gate. These are network estimates, with no on-site timing measurements.
 

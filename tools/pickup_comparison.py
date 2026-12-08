@@ -52,7 +52,9 @@ def atlas(checkout):
             max_transfers=3, limit=5, preference="balanced", transfer_buffer_seconds=90,
             transfer_walk_m=400)
         first = next(iter(response["journeys"]), None)
-        return dict(plan=atlas_plan(first, when), details=dict(first=first))
+        changes = [dict(rank=i, plan=j) for i,j in enumerate(response["journeys"],1)
+                   if j.get("connection_update")]
+        return dict(plan=atlas_plan(first, when), details=dict(first=first, changes=changes))
     return predict
 
 

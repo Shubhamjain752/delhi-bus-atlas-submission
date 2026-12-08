@@ -826,7 +826,10 @@ function choices() {
       pickupNote=note;
       choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+note);
     }
-    if (journey.recommendation_reason==="historical_pickup_risk" && record) {
+    if (journey.selection_note) {
+      choice.append(element("div","choice-boarding",journey.selection_note));
+      choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+journey.selection_note);
+    } else if (journey.recommendation_reason==="historical_pickup_risk" && record) {
       choice.append(element("div","choice-boarding","Buses for this option showed up more regularly."));
     } else if (journey.recommendation_reason==="more_frequent_sightings" && record) {
       choice.append(element("div","choice-boarding","A shorter wait on another route looks uncertain. Here, GPS recorded a listed bus within half an hour on "+

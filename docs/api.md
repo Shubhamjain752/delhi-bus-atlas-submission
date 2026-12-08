@@ -10,8 +10,9 @@ Recommended can put a simpler journey ahead of one with two or three changes whe
 
 ## What happens if the walking map has a gap?
 
-* By default, every walk in a complete journey needs a mapped connection. A walk with `alternate_snap=true` uses another nearby street because the closest one did not connect. Check the short approach on the ground.
-* With `allow_estimated_walks=true`, some journeys may include a distance estimate where the map is incomplete. These legs carry `estimated=true`, a warning and empty geometry. Do not draw directions for them. The time assumes 1.3 times the straight-line distance at 4.5 km/h. Known barriers, existing detours and one-way restrictions can rule out this estimate.
+* Atlas first looks for a street route. A walk with `alternate_snap=true` uses a second nearby street. Check the short approach on the ground.
+* When the map has a gap, Atlas automatically allows 30% more than the straight-line distance at 4.5 km/h. This works at the start, between buses and at the destination. Set `allow_estimated_walks=false` to require mapped walks.
+* Display the warning on every leg with `estimated=true`. Its time is already included. Its geometry is empty. Never draw a line across the gap. With `possible_barrier=true`, a road, fence or other obstacle may make the walk impossible. Even an unflagged estimate needs a local check. Atlas keeps mapped detours and respects the walking limit.
 * If a complete journey is unavailable, the API can offer a ride to a nearby exit. When even that fails, `nearby_stop_service` can give a stop-to-stop example. The first search looks within 800 m and assumes you can be at the platform 15 minutes after departure. If that fails, Atlas can look within 1.1 km and allow 20 minutes. A smaller requested limit applies to both searches. The distances at the ends are straight lines. The times are assumptions. Changes still need mapped walks. The example stays outside `journeys` and the full-trip score. In the app, check how to reach the stop, then search from it at your own time.
 
 ## When different buses need different exits
@@ -21,6 +22,20 @@ Start with the first journey. If it includes `boarding_options`, the passenger c
 The main arrival is one representative journey from past days. An alternative shows a representative trip for its exit. Switch the complete directions and map together. Adding the alternative walk to the main ride would give the wrong total. The field can be absent or empty. The separate `other_exits` suggestions below are outside the first forecast.
 
 [Try a search with several exits](https://iitboys-delhi-bus-atlas.vercel.app/journeys?from=28.695213%2C77.214096&to=28.682082%2C77.197945&depart=2026-10-26T08%3A35&preference=balanced&limit=5) · [How the planner compares them](technical-note.md#choosing-a-platform-and-an-exit-together)
+
+## When the next bus looks hard to catch
+
+In Recommended mode (`preference=balanced`), display `selection_note` if present. It explains why a different journey moved to the top when the usual pickup or the backup would make the original choice slower. Atlas compares up to five choices even when you ask for just one. A historical delay affects this comparison only. The times in each journey still describe an actual sequence of planned services.
+
+Read the main journey as a whole. Never add a delay to the first ride and leave the change untouched. If the usual pickup would miss the next bus, Atlas searches for a later service. It uses the same forecast cutoff, walks between platforms, boarding allowance and service calendar. Read `connection_update.status` when present.
+
+| Status | What to display |
+| --- | --- |
+| `replanned` | Show the new main journey. Offer `earlier_journey` only if the passenger can board by `board_by`. |
+| `backup` | The earlier connection often worked at this exact minute. Show the main journey and offer `backup_journey` if the bus runs late. |
+| `no_replacement` | Flag the main arrival as conditional. The search found no complete replacement within its limits. |
+
+Switch all legs, times and map geometry together. The alternative starts at the original departure time. The status describes a forecast. It cannot establish that someone missed the bus. [Method and tests](connection-study.md)
 
 ## Other buses from the same stop
 
@@ -41,7 +56,7 @@ Atlas checks every two minutes from ten minutes before to ten minutes after the 
 | `confirm_exit_stop` | Ask whether this particular bus goes as far as the exit shown. |
 | `check_destination_routes` | Other lines with at least one suitable run. Check the destination before boarding. The ordinary wait excludes these alternatives. |
 
-At the top level, `other_starting_stops` lists nearby boarding platforms without a walk in the search, within the smaller of 800 metres and the selected walking limit. `straight_line_m` measures proximity. A passenger who knows the way can search again from that stop at the time they expect to reach it. These stops have no assumed walking time.
+At the top level, `other_starting_stops` lists nearby boarding platforms without mapped directions, within the smaller of 800 metres and the selected walking limit. If `ready_at` is present, the search already considered this stop with the estimated `walk_seconds`. A separate search can use the supplied stop and time. With no allowance, `straight_line_m` gives proximity only.
 
 For a direct first choice in Recommended, `other_exits` can contain up to two more places to get off. Each entry gives a complete `journey` with the walk from that exit. Match its `additional_route_ids` to the bus leg’s `boarding_routes` to see the extra lines. The boarding platform must match exactly. The map lets passengers open those directions and return to the recommended journey.
 
@@ -119,7 +134,7 @@ The map requests `preference=balanced`. Before it cuts the list to the requested
 | `historical_journey_comparison` | Atlas changed the recommendation after comparing the complete trips. For an initial choice with insufficient evidence, the comparison allows for missing one bus when another departure of that pattern is known. |
 | `more_frequent_sightings` | The first wait had little support. Another option had more regular reports and fit within the time the original trip would take with a half-hour wait. Atlas keeps the original choice when there is room. |
 
-`preference=earliest` orders by the displayed arrival estimate. It skips both changes above. Neither mode treats missing GPS as proof of cancellation.
+`preference=earliest` uses the displayed arrival estimate and skips both preferences above. In either mode, a possible barrier or a risky change with no replacement can move a journey down the list. Missing GPS alone cannot establish a cancellation.
 
 A separate list, `direct_from_nearby_platforms`, can appear alongside a complete journey. It covers nearby platforms within 800 metres and the selected radius where Atlas cannot verify the first walk within the limit. `departure_at` is when you need to be there. `destination_at` includes the last mapped walk if you catch the bus. The map never draws a shortcut for this missing first walk.
 

@@ -867,7 +867,12 @@ class _Query:
             ranked = revised
         distinct = self.distinct_choices(ranked)
         policy = None
+        requested_limit = self.limit
         if self.preference == "balanced":
+            # A request for just the recommendation needs the same alternatives
+            # for the pickup check as a passenger opening the five-card map.
+            if self.boarding_forecast and len(self.boarding_forecast.days):
+                self.limit = max(5, requested_limit)
             # Route IDs can differ between operators using the same public line.
             # Keep identical passenger choices from filling the visible list.
             named = {}
@@ -924,6 +929,19 @@ class _Query:
                     plan["boarding_options"] = [self.render_feasible(branch) for branch in branches]
         original_first = plans[0] if plans else None
         plans = connections.update_choices(self, plans, selected, destinations, policy)[:self.limit]
+        if policy is not None:
+            show_alternatives(plans, policy)
+            ordered = connections.order_for_pickup(plans)
+            if ordered is not plans:
+                # The old walking comparison used positions relative to a different winner.
+                policy = {"primary_count": min(3, len(ordered))}
+                plans = ordered
+            if requested_limit < self.limit:
+                plans = plans[:requested_limit]
+                if any(policy.get(k, -1) >= len(plans) for k in ("faster_index","less_walking_index")):
+                    policy = {}
+                policy["primary_count"] = min(3,len(plans))
+                self.limit = requested_limit
         warnings = []
         if plans and plans[0].get("connection_update", {}).get("status") == "no_replacement":
             warnings.append("The first journey depends on an early bus. Atlas found no later connection within your search limits.")
@@ -953,7 +971,6 @@ class _Query:
             if nearby:
                 result["nearby_alighting_option"] = nearby
         if policy is not None:
-            show_alternatives(result["journeys"], policy)
             result["balanced_choices"] = policy
         return result
 

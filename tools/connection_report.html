@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delhi Bus Atlas | Trip comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1090px;padding:30px 20px 70px;background:#f6f8f7;color:#183344;font:16px/1.55 system-ui,sans-serif}
+header{border-top:4px solid #007369;padding-top:16px}small,summary span{color:#506571}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.035em;margin:4px 0}
+h2{font-size:21px;margin:22px 0 8px}p{max-width:76ch;margin:6px 0 14px}header small{color:#007369;letter-spacing:.09em;font-weight:700}a{color:#005c75}
+form{display:flex;gap:10px;flex-wrap:wrap;padding:14px 0}label{flex:1;min-width:176px;font-weight:600;font-size:14px}
+input,select{display:block;width:100%;color:inherit;padding:10px 5px;background:white;border:1px solid #94a5b1;border-radius:5px;font:15px system-ui}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}th,td{padding:9px 14px;text-align:left;border-bottom:1px solid #d6dfe2;vertical-align:top}
+th{background:#e2efec}td small{display:block}section{overflow-x:auto}details{padding:12px 16px;background:white;border:1px solid #dae2e4;border-radius:6px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}summary span{display:block;font-size:14px;font-weight:400}details p{font-size:14px;margin:12px 0}
+.tag{color:#874709}#comparison{background:#e2efec;border-left:4px solid #007369;padding:14px 18px;margin:12px 0}
+#count{font-variant-numeric:tabular-nums}td:first-child{min-width:110px}details table{font-size:14px;min-width:630px}
+</style>
+<header><small>IITBOYS &nbsp; / &nbsp; DELHI BUS ATLAS &nbsp; / &nbsp; DECEMBER 2026</small>
+<h1>Which journey could a passenger make?</h1>
+<p>We asked whether a passenger could reach the next bus. On 288 journeys we tested estimates for missing walks and alternatives for tight changes. The results exposed a problem with which bus came first. We tested a revised order on another 112 journeys.</p>
+<p>A complete trip means we could trace each ride in recorded GPS data. We estimated the walks and allowed 90 seconds at every change.</p>
+<p>Promon here uses a reconstruction of its public code. Its original trained model was unavailable. Raftaar’s published data overlaps the October test. Use the date filter to see the later recordings separately.</p></header>
+<form onsubmit="return false">
+<label>Test<select id="study"><option value="order">112 · Final order check</option><option value="change">288 · Walks and changes</option></select></label>
+<label>Compare Atlas with<select id="other"><option value="raftaar">Raftaar</option><option value="promon">Promon reconstruction</option><option value="old">Previous Atlas</option></select></label>
+<label>Measure<select id="metric"><option value="pickup">First pickup in the plan</option><option value="finish">Simulated arrival</option><option value="typical">Usual pickup if available</option></select></label>
+<label>Dates<select id="dates"><option value="">All 11 dates</option><option value="oct">25–31 October</option><option value="later">November and December</option><option value="night">Before 4 a.m.</option></select></label>
+<label>Show journeys<select id="which"><option value="">All journeys</option><option value="wins">Atlas closer</option><option value="loss">Other closer</option><option value="missing">Unresolved for either</option><option value="walk">Estimated walk in first Atlas plan</option><option value="change">Atlas flagged a change in any option</option></select></label>
+<label>Find a trip or stop<input id="find" placeholder="e.g. Pandav Nagar"></label>
+</form>
+<div id="comparison" aria-live="polite"></div>
+<section><table><thead><tr><th>Planner</th><th>Bus plans</th><th>Pickups traced</th><th>Finishes traced</th></tr></thead><tbody id="totals"></tbody></table></section>
+<h2 id="count"></h2>
+<p>Open a journey to see each first choice and any changes Atlas flagged. Times are in Delhi. The GPS column gives a range because buses report their position at intervals. We use the middle of the range to score the prediction. A missing record leaves the result open.</p>
+<div id="list"></div>
+<p><a href="https://github.com/Shubhamjain752/delhi-bus-atlas-submission/blob/main/docs/connection-study.md">Read the method and download the results</a></p>
+<script>
+const [cases,stops]=/*DATA*/null;
+const by=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arm={new:"Atlas",old:"Previous Atlas",raftaar:"Raftaar",promon:"Promon reconstruction"};
+const name=id=>stops[id]||id,where=c=>name(c.anchor_from)+" → "+name(c.anchor_to);
+const path=p=>p.platforms.split(" / ").map(pair=>pair.split("-").map(name).join(" → ")).join(" · ");
+const round=x=>(x/60).toFixed(1),error=(p,m)=>p[m+"_error_s"]===""?null:Math.abs(+p[m+"_error_s"]);
+function clock(c,s){
+ const t=new Date(Date.parse(c.depart)+19800000+1000*Number(s)).toISOString();
+ return t.slice(11,19)+(t.slice(0,10)===c.depart.slice(0,10)?"":" next day");
+}
+function info(c,p,m,k){
+ const key=m==="finish"?"finish":"pickup",lo=p[key+"_lo_s"],hi=p[key+"_hi_s"];
+ const title=arm[k]||("Option "+(k.match(/option_(\d+)/)?.[1]||1)+(k.endsWith("_earlier_journey")?" · earlier":k.endsWith("_backup_journey")?" · backup":""));
+ if(p.found==="0")return "<tr><td>"+esc(title)+"</td><td colspan=4>No bus journey offered</td></tr>";
+ const predicted=m==="finish"?clock(c,(Date.parse(p.predicted_arrival)-Date.parse(c.depart))/1000):clock(c,m==="typical"?p.typical_or_plan_s:p.planned_pickup_s);
+ const notice=({backup:"Backup available",replanned:"Journey revised",no_replacement:"Tight change with no replacement"})[p.update]||"";
+ return "<tr><td>"+esc(title)+"<small class=tag>"+notice+"</small></td><td>"+esc(p.boarding_lines)+"<small>"+esc(path(p))+"</small><small>"+round(p.walk_s)+" min on foot"+(p.walk==="estimated"?" · includes a distance estimate":"")+(p.barrier==="1"?" · check for a barrier":"")+"</small></td><td>"+predicted+"</td><td>"+(lo===""?"Unresolved":clock(c,lo)+" – "+clock(c,hi))+"</td><td>"+(lo===""?"—":round(error(p,m))+" min")+"</td></tr>";
+}
+function update(){
+ const follow=by("study").value==="order";
+ arm.new=follow?"Atlas with revised order":"Atlas with automatic walks";
+ arm.old=follow?"Before final ordering":"Original Atlas";
+ by("other").querySelector('option[value="old"]').textContent=arm.old;
+ by("find").placeholder=follow?"Trip number or stop":"e.g. Pandav Nagar";
+ const b=by("other").value,m=by("metric").value,d=by("dates").value,which=by("which").value,query=by("find").value.toLowerCase().trim();
+ const results=cases.filter(c=>{
+   if(!c.id.startsWith(by("study").value+"-"))return false;
+   const a=c.plans.new,o=c.plans[b],x=error(a,m),y=error(o,m),known=x!==null&&y!==null,oct=c.depart.slice(5,7)==="10";
+   if((d==="oct"&&!oct)||(d==="later"&&oct)||(d==="night"&&Number(c.depart.slice(11,13))>=4))return false;
+   if(!({"":true,wins:known&&x<y,loss:known&&x>y,missing:!known,walk:+a.automatic_walks>0,change:Object.values(c.plans).some(p=>p.update)})[which])return false;
+   return !query||[c.id,c.depart,where(c),...Object.values(c.plans).map(p=>p.boarding_lines+" "+path(p))].join(" ").toLowerCase().includes(query);
+ });
+ const matches=results.map(c=>[error(c.plans.new,m),error(c.plans[b],m)]).filter(pair=>pair.every(x=>x!==null)),n=matches.length;
+ const avg=i=>round(matches.reduce((s,r)=>s+r[i],0)/n),win=matches.filter(([x,y])=>x<y).length,loss=matches.filter(([x,y])=>x>y).length;
+ by("comparison").textContent=n?"GPS could check both predictions on "+n+" of these "+results.length+" journeys. The average error was "+avg(0)+" minutes for Atlas and "+avg(1)+" for "+arm[b]+". Atlas was closer on "+win+" and "+arm[b]+" on "+loss+". They tied on "+(n-win-loss)+".":"No shared GPS result for this selection.";
+ by("totals").innerHTML=Object.keys(arm).map(k=>{const r=results.map(c=>c.plans[k]);return "<tr><td>"+arm[k]+"</td><td>"+r.filter(p=>+p.found).length+"</td><td>"+r.filter(p=>p.pickup_error_s!=="").length+"</td><td>"+r.filter(p=>p.finish_error_s!=="").length+"</td></tr>"}).join("");
+ by("count").textContent=results.length+" journeys";
+ by("list").replaceChildren();
+ for(const c of results){
+   const item=document.createElement("details"),a=c.plans.new,updates=Object.values(c.plans).filter(p=>p.update).length;
+   item.innerHTML="<summary>"+esc(where(c))+"<span>"+esc(c.id)+" · "+c.depart.slice(0,16).replace("T"," ")+(updates?" · Atlas flagged a change":"")+(+a.automatic_walks?" · walk to check":"")+"</span></summary>";
+   item.addEventListener("toggle",()=>{
+     if(!item.open||item.children.length>1)return;
+     const keys=[...Object.keys(arm),...Object.keys(c.plans).filter(k=>!arm[k])];
+     const params=new URLSearchParams({from:c.origin,to:c.destination,depart:c.depart,limit:5,preference:"balanced"});
+     item.insertAdjacentHTML("beforeend",'<p>The heading names nearby stops. We used the same coordinates for all four searches. <a href="https://iitboys-delhi-bus-atlas.vercel.app/journeys?'+esc(params)+'">Check the current Atlas API</a></p><section><table><thead><tr><th>Choice</th><th>Bus lines and stops</th><th>Prediction</th><th>'+(m==="finish"?"Simulated finish":"GPS pickup")+'</th><th>Miss</th></tr></thead><tbody>'+keys.map(k=>info(c,c.plans[k],m,k)).join("")+"</tbody></table></section><p>A plus sign groups lines a rider could take. A slash separates rides. The usual pickup measure uses the planned time when there is no separate historical estimate. Additional options below the four first choices are for inspection only.</p>");
+   });
+   by("list").append(item);
+ }
+}
+document.querySelector("form").addEventListener("input",update);update();
+</script>

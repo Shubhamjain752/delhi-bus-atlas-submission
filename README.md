@@ -2,7 +2,7 @@
 
 Delhi Bus Atlas plans trips on Delhi’s existing bus routes, including the time you spend walking and waiting. Give it two places and a departure time. Atlas uses the city’s timetable, bus GPS and a street map to show which bus you can reach, whether a change is worth making and when you could arrive.
 
-**[Plan a journey](https://iitboys-delhi-bus-atlas.vercel.app/) · [Latest comparison with Raftaar and Promon](docs/first-bus-comparison.md) · [Run locally](#run) · [API guide](docs/api.md)**
+**[Plan a journey](https://iitboys-delhi-bus-atlas.vercel.app/) · [Latest comparison with Raftaar and Promon](docs/connection-study.md) · [Run locally](#run) · [API guide](docs/api.md)**
 
 Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2026. [Proposal](submission/01-proposal.pdf) · [Illustrated technical note](submission/02-technical-note.pdf) · [Validation report](submission/05-validation.pdf)
 
@@ -10,9 +10,23 @@ The [69-second video](submission/03-demo-recut.mp4) and PDFs document the compet
 
 ## What changed in the latest version
 
+Atlas now includes a walking time when the street map has a gap. For example, it allows about five minutes for a stop 300 metres away in a straight line. The journey carries a warning because a crossing or entrance may be missing. You can ask for mapped walks only.
+
+If the first bus usually arrives too late to make a change, Atlas looks for another connection and recalculates the arrival. Open the directions to compare the earlier and later options. If it cannot find another connection, it tells you which bus you must catch for the times to work.
+
+In the first test, Atlas found 45 more bus journeys across 288 searches. We also found a case where the first recommendation depended on a bus that usually came much later. Atlas now considers that wait and the time a backup would take before choosing which journey to show first.
+
+On a separate 112 searches, GPS could check the first pickup for all three planners on 38. The average error was 17.1 minutes for Atlas, 20.9 for Raftaar and 21.9 for our reconstruction of Promon. Only six complete journeys could be compared across all three. We still cannot show that passengers miss fewer changes.
+
+[Both tests and the individual trips](docs/connection-study.md) · [Walking checks](docs/walking.md) · [How Atlas handles a missed change](docs/api.md#when-the-next-bus-looks-hard-to-catch)
+
+Already at the change and the bus has gone? Tap **Missed this bus? Find another** in the directions. Atlas keeps your destination and searches from that stop.
+
+## Earlier work on waiting times
+
 At Prem Bari Pul, waiting for the 159 looked like a good choice on paper. The next 159 we could trace came about 44 minutes after the search. Several other buses could get the passenger to Wazirpur Depot, where they could change. GPS showed one of those buses after about four minutes. Atlas now shows that option first for this trip.
 
-When several buses serve the same stops, Atlas compares the extra time on board with the wait a passenger could avoid. It also shows when a suitable line usually appeared on similar days and warns if that wait could cost you a connection. If a street is missing from the walking map, you can choose a nearby platform you know how to reach.
+When several buses serve the same stops, Atlas compares the extra time on board with the wait a passenger could avoid. It also shows when a suitable line usually appeared on similar days.
 
 An overnight search exposed a different problem. Atlas stopped checking history too soon to see morning service. It now looks up to eight hours ahead and shows when the first bus usually appeared. A much earlier timetable departure stays visible as a possibility.
 
@@ -36,7 +50,7 @@ Try limiting the search to one bus change. Then allow two or three and see wheth
 
 For a longer example, [travel from near Vigyan Bhawan to Ghitorni](https://iitboys-delhi-bus-atlas.vercel.app/?example=ghitorni). Both examples show forecasts. The GPS records could not establish a passenger’s arrival time.
 
-If the map has a gap, try **Include walks missing from the map**. Atlas can estimate some walks and labels them so you can check the way. Where it cannot give a complete journey, it can sometimes show buses between nearby stops. Check how to reach the first stop before relying on that option. [What happened on the 15 missing trips](docs/known-walks.md)
+When the map has a gap, Atlas includes a rough walking time by default. Check the crossing before you rely on it. If you prefer to see only complete mapped walks, turn off the estimate before searching. [How Atlas estimates a missing walk](docs/walking.md)
 
 ## Which stop should I walk to?
 
@@ -78,7 +92,7 @@ flowchart TD
     exits --> result["Compare complete journeys on the map or through the API"]
 ```
 
-- **Getting to the bus.** Atlas normally needs a mapped walk. It can try a different nearby street if the closest one does not connect. Each change allows a walk of up to 400 m and 90 seconds to board. You can reduce the number of changes or ask for clearly marked estimates where the map has gaps. [How the search works](docs/bus-changes.md)
+- **Getting to the bus.** Atlas looks for a mapped walk first. It labels any walk that relies on a distance estimate. Each change allows a walk of up to 400 m and another 90 seconds to board. [How the search works](docs/bus-changes.md)
 - **Estimating the ride.** Bus GPS gives typical travel times between consecutive stops in each direction, by two-hour window and weekday or weekend. Recent observations can adjust the estimate. Sparse observations draw on the route’s history or the timetable. November journeys use all 31 days of October history. October replays use only history available at the time. [Model and test dates](docs/october-eta-candidate.md)
 - **Choosing what to board.** When several lines can work, Atlas can show which ones to take and estimate the wait for the first to arrive. Where enough past trips are available, it checks all the connections on the same historical days and allows time to change. Open a bus leg to see the eligible lines and how many days had GPS evidence. [Passenger directions and API fields](docs/api.md#when-the-passenger-can-take-whichever-bus-comes-first)
 - **Showing uncertainty.** A bus stays available when GPS has yet to confirm its scheduled start. Atlas marks a start as confirmed once it has tracked that run from its first passenger stop to its second. A historical search can recreate an estimate. Checking what happened requires GPS recorded at the time. [Departure example](docs/november-departure-audit.md)
@@ -134,7 +148,7 @@ The first launch builds a local timetable index. Once the server is ready, open 
 
 ## Use the API
 
-`GET /journeys` accepts `from` and `to` as stop names, stop IDs or latitude/longitude pairs. `depart` is an ISO date and time. A time without an offset uses Delhi time. The API defaults to earliest arrival. Set `preference=balanced` for the order shown under **Recommended**. Use `max_transfers=0` for direct buses. The default is 3. Leave `allow_estimated_walks` off for mapped journeys only.
+`GET /journeys` accepts `from` and `to` as stop names, stop IDs or latitude/longitude pairs. `depart` is an ISO date and time. A time without an offset uses Delhi time. The API defaults to earliest arrival. Set `preference=balanced` for the order shown under **Recommended**. Use `max_transfers=0` for direct buses. The default is 3. Set `allow_estimated_walks=false` for mapped journeys only.
 
 ```text
 GET /journeys?from=28.71815,77.06380&to=28.70700,77.17890&depart=2026-10-15T08:45&preference=balanced&limit=3
