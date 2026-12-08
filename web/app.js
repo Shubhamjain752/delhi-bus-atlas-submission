@@ -107,6 +107,19 @@ function busLines(leg, compact=false) {
   if (compact && names.length>2) return names[0]+" +"+(names.length-1)+" more";
   return names.length?names.join(" or "):String(leg.route || leg.route_id || "Bus");
 }
+function delayedPickup(journey) {
+  if (journey.boardingAlert || journey.boarding_status==="only_if_bus_is_present") return null;
+  const bus=journey.legs.find(l=>l.mode==="bus"), f=bus?.first_bus_forecast;
+  if (!f || (!f.connection_at_risk && Date.parse(f.at)-Date.parse(bus.departure)<300000)) return null;
+  const clock=t=>arrivalText(journey.departure,t);
+  return {
+    time:clock(f.at),
+    scenario:"If you board at "+clock(bus.departure)+", you could arrive at "+clock(journey.arrival)+" ("+duration(journey.duration_seconds)+").",
+    reason:(f.sighted_checks*2<f.samples?"GPS coverage was limited. ":"")+
+      "Past GPS suggests a first bus around "+clock(f.at)+". "+
+      (f.connection_at_risk?"You could miss the change.":"A later bus would change the arrival time.")
+  };
+}
 function boardingTimeText(leg, formattedTime, compact=false) {
   if (!leg.boarding_estimate && leg.boarding_routes?.length>1) {
     return leg.route+" expected at "+formattedTime+" · other lines can get you there";
@@ -581,10 +594,18 @@ function selectedSummary(journey) {
     stages.append(segment);
   }
   const board=buses[0];
+  const delay=delayedPickup(journey);
+  if (delay) {
+    arrival.replaceChildren(element("strong",null,delay.time),element("span",null,"typical first pickup"));
+  }
   const boardLine=element("div","summary-board");
   if (board) {
     boardLine.append(icon("bus"),element("span",null,conditional?
       board.route+" departure forecast "+exactTime(journey.boardingAlert.predicted_departure):
+      delay?delay.scenario:
+      board.first_bus_forecast?"Typical first bus "+arrivalText(journey.departure,board.first_bus_forecast.at)+(board.first_bus_forecast.connection_at_risk?" · change at risk":" · past GPS"):
+      board.pickup_outlook?.connection_at_risk?"The first wait could make you miss the change":
+      board.pickup_outlook && !board.pickup_outlook.median_at?"First pickup uncertain. Check the wait below.":
       boardingTimeText(board,clock(board.departure),true)));
   } else if (onFoot) {
     boardLine.append(icon("walk"),element("span",null,"Assumed pace "+journey.legs[0].assumed_pace_m_s+" m/s"));
@@ -630,7 +651,7 @@ function showRoute(journey, nearbyStop=null) {
           .addTo(routeLayer).bindTooltip(element("span",null,stop.name));
       }
       if (++transferCount>1 && leg.from?.lat!=null) {
-        const label=element("span",null,"Change to "+busLines(leg));
+        const label=element("span",null,"Change to "+busLines(leg,true));
         L.circleMarker([leg.from.lat,leg.from.lon],{pane:"atlasRoutes",radius:6.5,weight:3,color:"#fff",fillColor:color,fillOpacity:1})
           .addTo(routeLayer).bindTooltip(label,{className:"transfer-label",permanent:true,direction:"right",offset:[9,5]});
       }
@@ -680,11 +701,12 @@ function choices() {
   const hasNearby=!!ui.data?.direct_from_nearby_platforms?.length;
   const hasEarly=!!ui.data?.earlier_boarding_options?.length;
   const hasPartial=!!ui.data?.nearby_alighting_option && !options.length;
-  $("mobile-results").hidden=!options.length && !hasWalk && !ui.boarding && !hasNearby && !hasEarly && !hasPartial;
+  const hasOtherStarts=!!ui.data?.other_starting_stops?.length;
+  $("mobile-results").hidden=!options.length && !hasWalk && !ui.boarding && !hasNearby && !hasEarly && !hasPartial && !hasOtherStarts;
   $("mobile-results").textContent=hasPartial && !hasWalk && !ui.boarding?"View bus to nearby stop ↓":
     (hasNearby || hasEarly) && !options.length && !hasWalk?"View departures ↓":
     ui.boarding?"View bus options ↓":hasWalk?(options.length?"View options ↓":"View walk ↓"):
-    atDestination?"View result ↓":"View "+options.length+" journey"+(options.length!==1?"s":"")+" ↓";
+    atDestination?"View result ↓":!options.length && hasOtherStarts?"View nearby stops ↓":"View "+options.length+" journey"+(options.length!==1?"s":"")+" ↓";
   $("option-count").hidden=!options.length || atDestination || !!ui.boarding;
   $("option-count").textContent=String(options.length);
   if (atDestination) {
@@ -738,12 +760,44 @@ function choices() {
       choice.append(element("div","choice-boarding",count+" possible lines "+
         (journey.transfers?"after the final change":"from this stop")+". Open directions to see where to get off each bus."));
     }
-    const record=journey.legs.find(leg=>leg.mode==="bus")?.pickup_history;
-    if (record && 2*record.days<record.eligible_days) {
+    const record=buses[0]?.pickup_history, outlook=buses[0]?.pickup_outlook;
+    const forecast=buses[0]?.first_bus_forecast;
+    if (record && !outlook && !forecast && 2*record.days<record.eligible_days) {
       choice.append(element("div","choice-boarding","The first wait is uncertain. In the half hour after you’d reach this stop, GPS recorded a listed bus on "+
         record.days+" of "+record.eligible_days+" similar days. The records can miss buses."));
     }
-    if (journey.recommendation_reason==="more_frequent_sightings" && record) {
+    const delay=delayedPickup(journey);
+    let pickupNote="";
+    if (outlook || forecast) {
+      let note;
+      if (forecast) {
+        const typical=arrivalText(journey.departure,forecast.at);
+        const sparse=forecast.sighted_checks*2<forecast.samples;
+        note=sparse?"Few GPS reports. When a bus appeared, the typical pickup was "+typical+".":
+          "Typical first bus around "+typical+" on similar days.";
+        if (forecast.connection_at_risk) note+=" You could miss the change.";
+        if (delay) {
+          arrival.replaceChildren(element("small",null,"Typical pickup")," "+delay.time);
+          top.replaceChildren(arrival,element("span","choice-duration",duration(journey.walk_seconds)+" walk"));
+          note=delay.reason;
+          choice.setAttribute("aria-label","Journey "+(index+1)+", "+buses.map(b=>b.route).join(" then ")+". "+delay.scenario);
+        }
+      } else if (outlook.median_at) {
+        const typical=arrivalText(journey.departure,outlook.median_at);
+        const planned=arrivalText(journey.departure,buses[0].departure);
+        note=typical===planned?"Past GPS reports also suggest a pickup around "+typical+".":
+          "On similar days, GPS typically saw the first of these buses around "+typical+".";
+        if (outlook.connection_at_risk) note+=" You could miss the change shown.";
+      } else {
+        note="The wait is uncertain. Fewer than half the checks found a bus within three hours.";
+        if (outlook.observed_wait_s!=null) note+=" When GPS did see one, the typical wait was "+waitDuration(outlook.observed_wait_s)+".";
+      }
+      pickupNote=note;
+      choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+note);
+    }
+    if (journey.recommendation_reason==="historical_pickup_risk" && record) {
+      choice.append(element("div","choice-boarding","Buses for this option showed up more regularly."));
+    } else if (journey.recommendation_reason==="more_frequent_sightings" && record) {
       choice.append(element("div","choice-boarding","A shorter wait on another route looks uncertain. Here, GPS recorded a listed bus within half an hour on "+
         record.days+" of "+record.eligible_days+" similar days."));
     } else if (journey.recommendation_reason==="historical_journey_comparison") {
@@ -780,8 +834,13 @@ function choices() {
     }
     if (buses.length) {
       const basis=[boardingBasis(buses[0].boarding_estimate?.source || buses[0].calls?.[0]?.source),departureStatus(buses[0].origin_departure)].filter(Boolean).join(" · ");
-      choice.append(element("div","choice-boarding",boardingTimeText(buses[0],timeText(buses[0].departure),true)+
+      choice.append(element("div","choice-boarding",delay?delay.scenario:(outlook || forecast?"Planned pickup "+arrivalText(journey.departure,buses[0].departure):boardingTimeText(buses[0],timeText(buses[0].departure),true))+
         " · "+waitDuration(journey.wait_seconds)+" total wait · "+duration(journey.walk_seconds)+" on foot"));
+      if (pickupNote) {
+        const waitNote=element("div","choice-boarding",pickupNote);
+        waitNote.dataset.pickupOutlook="true";
+        choice.append(waitNote);
+      }
       if (basis) {
         choice.append(element("div","choice-boarding",basis));
         choice.setAttribute("aria-label",choice.getAttribute("aria-label")+", "+basis);
@@ -1183,6 +1242,8 @@ function details(journey) {
   const conditional=journey.boarding_status==="only_if_bus_is_present";
   const clock=journey.boardingAlert?exactTime:timeText;
   panel.append(element("h3",null,conditional?"If you board this bus":journey.boardingAlert?"Later bus details":"Journey details"));
+  const delay=delayedPickup(journey);
+  if (delay) panel.append(element("p","boarding-assumption",delay.reason+" The times below assume the earlier pickup. "+delay.scenario));
   if (conditional) panel.append(element("p","boarding-assumption","This estimate assumes boarding at "+exactTime(journey.boardingAlert.ready_at)+
     " while the bus is still at the platform. Downstream times move "+segmentTime(journey.shift_seconds)+" later, keeping the forecast ride duration."));
   [["walk","Walk",journey.walk_seconds],["clock","Wait",journey.wait_seconds],["bus","Ride",journey.ride_seconds]].forEach(([key,label,value])=>{
@@ -1237,6 +1298,31 @@ function details(journey) {
     if (description) body.append(element("p","leg-destination",description));
     if (leg.boarding_estimate) {
       body.append(element("p","leg-source","The boarding estimate uses past buses seen at this stop."));
+    }
+    if (leg.confirm_exit_stop) {
+      body.append(element("p","leg-source","Some buses on "+leg.route+" take a different route. Before boarding, check that this bus stops at "+end+"."));
+    }
+    if (leg.first_bus_forecast) {
+      const f=leg.first_bus_forecast;
+      body.append(element("p","leg-source","Atlas checked nearby times on "+f.days+" similar days. GPS saw a listed bus within eight hours on "+f.sighted_days+" of those days. Among the checks with a sighting, the typical wait was "+waitDuration(f.wait_seconds)+", giving a pickup around "+arrivalText(journey.departure,f.at)+". GPS can miss buses."));
+    } else if (leg.pickup_outlook) {
+      const o=leg.pickup_outlook;
+      const summary=o.median_at?"In half the checks, GPS had seen one of these buses by about "+arrivalText(journey.legs[0].departure,o.median_at)+" ("+waitDuration(o.median_wait_s)+" after the walk). ":
+        "GPS showed a listed line within three hours in fewer than half the cases. ";
+      const sparse=o.observed_wait_s!=null?"On the "+o.sighted_days+" dates with a sighting, the typical recorded wait was "+waitDuration(o.observed_wait_s)+". ":"";
+      body.append(element("p","leg-source",summary+sparse+"Atlas checked several nearby times on each of "+o.days+" earlier days. GPS can miss buses. Check the destination before boarding."));
+    }
+    if (leg.check_destination_routes?.length) {
+      const alternatives=element("details","service-list");
+      alternatives.append(element("summary",null,"Other buses if they stop at "+end));
+      alternatives.append(element("p","leg-source","Only some trips serve your stop. Check with the conductor before boarding. The wait above excludes these buses."));
+      const list=element("ul","platform-services");
+      for (const member of leg.check_destination_routes) {
+        const limit=member.board_by_for_connection?" · board by "+clock(member.board_by_for_connection)+" for the change":"";
+        list.append(element("li",null,member.route+" towards "+member.towards+" · example at "+clock(member.example_departure)+limit));
+      }
+      alternatives.append(list);
+      body.append(alternatives);
     }
     if (leg.boarding_routes?.length>1) {
         if (!leg.boarding_estimate) body.append(element("p","leg-source","Take a listed line if it comes first. The times and vehicle updates shown here are for "+leg.route+"."));
@@ -1359,6 +1445,21 @@ function earlierBoardingChoices() {
   }
 }
 function nearbyDirectChoices() {
+  const starts=$("other-starts"), stops=ui.data?.other_starting_stops || [];
+  starts.replaceChildren();
+  starts.hidden=!stops.length;
+  if (stops.length) {
+    const group=element("details","service-list");
+    group.append(element("summary",null,"Know a way to another nearby stop? ("+stops.length+")"),
+      element("p","boarding-context","Atlas couldn’t find a walk within your limit to these stops. The distances are straight lines. Roads or barriers may be in the way. Choose a stop you can reach and set the time you’ll be there."));
+    for (const {stop,straight_line_m} of stops) {
+      const row=element("div","nearby-stop");
+      row.append(element("strong",null,stop.name+" · stop "+stop.id),
+        element("p","leg-source",distanceText(straight_line_m)+" in a straight line"),planFromStopButton(stop));
+      group.append(row);
+    }
+    starts.append(group);
+  }
   const panel=$("nearby-direct");
   const options=ui.data?.direct_from_nearby_platforms || [];
   panel.replaceChildren();

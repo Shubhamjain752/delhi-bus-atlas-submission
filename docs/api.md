@@ -24,6 +24,25 @@ The main arrival is one representative journey from past days. An alternative sh
 
 ## Other buses from the same stop
 
+Two different times can matter at the first stop. The bus leg’s `departure` is the time used for this itinerary, including any connection. The optional `first_bus_forecast.at` answers a separate question. Around the time you would reach the stop, when did GPS usually see one of the listed lines? It can be earlier or later. Replacing the departure with that time would require planning the connection again.
+
+For a historical estimate, use `first_bus_forecast` when present. Atlas looks up to eight hours ahead on earlier days so it can see morning service after a long overnight gap. It needs sightings on at least three comparable dates. The median wait counts only checks with a sighting. Show low coverage when `sighted_checks` is less than half of `samples`. A protected vehicle update takes precedence. A missing estimate cannot establish a cancellation.
+
+Atlas checks every two minutes from ten minutes before to ten minutes after the end of the walk, within the same calendar day. It uses earlier weekdays for a weekday search and earlier weekends for a weekend search. Only complete historical windows qualify. The separate `pickup_outlook` describes the first three hours and supplies the short-wait comparison used in ranking. The percentages refer to checks. Several checks can come from the same day.
+
+| Field on the first bus leg | What to show |
+| --- | --- |
+| `pickup_outlook.days`, `samples` | Number of dates and clock times checked in total. The field is absent without enough history or any matching report. |
+| `within_30_pct`, `within_hour_pct` inside the outlook | Share of checks with a sighting within 30 or 60 minutes. A missing report counts against coverage. |
+| `median_wait_s`, `median_at` | Time by which half the checks found a bus. Both are null if fewer than half found one within three hours. |
+| `sighted_days`, `sighted_checks`, `observed_wait_s` | Counts with a matching report. Where the overall median is unknown but at least three dates had a sighting, Atlas also describes the middle wait among checks with a report. Missing buses could make that figure optimistic. It does not set the departure or rank. |
+| `first_hour_wait_s` | Average wait with each observation capped at one hour. The balanced search uses this to compare options. |
+| `first_bus_forecast.connection_at_risk` | The typical pickup would leave too little time for the next bus with the ride, walk and change allowance shown. |
+| `confirm_exit_stop` | Ask whether this particular bus goes as far as the exit shown. |
+| `check_destination_routes` | Other lines with at least one suitable run. Check the destination before boarding. The ordinary wait excludes these alternatives. |
+
+At the top level, `other_starting_stops` lists nearby boarding platforms without a walk in the search, within the smaller of 800 metres and the selected walking limit. `straight_line_m` measures proximity. A passenger who knows the way can search again from that stop at the time they expect to reach it. These stops have no assumed walking time.
+
 For a direct first choice in Recommended, `other_exits` can contain up to two more places to get off. Each entry gives a complete `journey` with the walk from that exit. Match its `additional_route_ids` to the bus leg’s `boarding_routes` to see the extra lines. The boarding platform must match exactly. The map lets passengers open those directions and return to the recommended journey.
 
 Each extra line adds at most five minutes to the estimated ride plus final walk if boarded at the same time. The final walk itself can also grow by at most five minutes. The times shown when you open the other journey refer to its full group of suitable buses. A specific line can take longer. The first recommendation and its predicted time are scored separately.

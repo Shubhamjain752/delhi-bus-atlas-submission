@@ -160,6 +160,11 @@ class RouterTest(unittest.TestCase):
     def test_unmapped_approach_lists_platform_departure_without_claiming_a_walk(self):
         query = self.router.journeys("28.6005,77.20","B",self.query)
         self.assertFalse(query["journeys"])
+        stop, = query["other_starting_stops"]
+        self.assertEqual(stop["stop"]["id"], "A")
+        self.assertTrue(54 <= stop["straight_line_m"] <= 57)
+        self.assertEqual(set(stop), {"stop", "straight_line_m"})
+        self.assertFalse(self.router.journeys("28.6005,77.20","B",self.query,max_walk_m=0)["other_starting_stops"])
         item, = query["direct_from_nearby_platforms"]
         self.assertEqual((item["route_id"], item["boarding_stop"]["id"], item["alighting_stop"]["id"]),
                          ("r1", "A", "B"))

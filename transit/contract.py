@@ -12,6 +12,11 @@ class Place(BaseModel):
     lon: float
 
 
+class OtherStartingStop(BaseModel):
+    stop: Place
+    straight_line_m: int
+
+
 class StopSuggestion(Place):
     via_stop: str | None = Field(default=None, description="A common next stop on routes boarding here. This helps distinguish platforms with the same name.")
     entrance_id: str | None = Field(default=None, description="Named pedestrian entrance identifier for use as a journey endpoint. Only returned when include_entrances=true.")
@@ -154,6 +159,12 @@ class BoardingLine(BaseModel):
     stop_ids: list[str] | None = Field(default=None, description="Ordered calls for this member of the line group.")
 
 
+class DestinationCheck(BoardingLine):
+    exit_stop_id: str
+    towards: str
+    example_departure: AwareDatetime
+
+
 class HistoricalBoarding(BaseModel):
     source: Literal["gps_passage_history"]
     sample_days: int = Field(ge=0, description="Comparable historical days used to estimate this boarding.")
@@ -180,14 +191,43 @@ class PickupHistory(BaseModel):
     window_seconds: int = Field(ge=1, description="Window after the estimated time the passenger reaches the first stop.")
 
 
+class FirstBusForecast(BaseModel):
+    at: AwareDatetime
+    wait_seconds: int
+    window_seconds: int
+    days: int
+    samples: int
+    sighted_days: int
+    sighted_checks: int
+    connection_at_risk: bool | None = None
+
+
+class PickupOutlook(BaseModel):
+    days: int
+    samples: int
+    sighted_days: int
+    sighted_checks: int
+    observed_wait_s: int | None = Field(default=None, description="When the overall median is unknown, this describes only checks with a report within three hours on at least three dates. Never use it as a confirmed departure.")
+    within_30_pct: int
+    within_hour_pct: int
+    median_wait_s: int | None
+    median_at: AwareDatetime | None
+    connection_at_risk: bool | None = Field(default=None, description="At the historical median pickup, the displayed ride and change would miss the next bus.")
+    first_hour_wait_s: int = Field(description="Average wait for a listed line sighting, counting at most the first hour. Used to compare journeys. A missing sighting cannot prove a cancellation.")
+
+
 class Bus(Leg):
     mode: Literal["bus"]
     pickup_history: PickupHistory | None = None
+    first_bus_forecast: FirstBusForecast | None = Field(default=None, description="Typical first listed bus when GPS saw one within eight hours on at least three dates. Check coverage. Never substitute this into a connection without replanning.")
+    pickup_outlook: PickupOutlook | None = Field(default=None, description="Historical first sighting near this stop, including days with missed connections. A line number may cover several destinations. The dated itinerary has its own departure time.")
     route_id: str
     route: str = Field(description="Route label shown to the rider.")
     agency: str
     trip_id: str
     boarding_routes: list[BoardingLine] | None = Field(default=None, description="Lines eligible for first-available boarding at the indicated platform and exit.")
+    confirm_exit_stop: bool | None = Field(default=None, description="Some runs of the displayed line miss the exit. Confirm the stop before boarding.")
+    check_destination_routes: list[DestinationCheck] | None = Field(default=None, description="Other lines to take only after confirming the exit. Excluded from the ordinary boarding group and its wait prediction.")
     boarding_estimate: HistoricalBoarding | None = None
     boarding_position: BoardingPosition | None = Field(default=None, description="Upstream position used to predict boarding time for this trip.")
     origin_departure: OriginDeparture | None = Field(default=None, description="Dated GPS evidence at the first public stop. A downstream sighting alone cannot confirm the departure there. Absence of a matched report leaves the start unconfirmed.")
@@ -212,7 +252,7 @@ class JourneySteps(BaseModel):
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
     duration_seconds: int = Field(description="Sum of walk, wait and ride seconds.")
     transfers: int
-    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history", "shorter_historical_wait", "historical_journey_comparison", "more_frequent_sightings"] | None = None
+    recommendation_reason: Literal["better_supported_pickup", "earlier_with_history", "shorter_historical_wait", "historical_journey_comparison", "more_frequent_sightings", "historical_pickup_risk"] | None = None
     platform_comparison: PlatformComparison | None = None
     reliability: JourneyEvidence | None = None
     walk_seconds: int
@@ -345,6 +385,7 @@ class JourneyResult(BaseModel):
     walking_alternative: WalkingAlternative | None = None
     nearby_alighting_option: NearbyAlightingOption | None = Field(default=None, description="A ride ending near the destination with an uncertain final walk. Its arrival time refers to the bus stop.")
     direct_from_nearby_platforms: list[NearbyDirectDeparture] = Field(default_factory=list, description="Direct services from nearby platforms when the walk to board cannot be verified within the search limit. Times start at the boarding platform. These services are separate from the ranked door-to-door journeys.")
+    other_starting_stops: list[OtherStartingStop] = Field(default_factory=list, description="Nearby platforms without a walk in this search. Straight-line metres give proximity only. Start a new search at the chosen platform and supply your arrival time there.")
     boarding_alerts: list[BoardingAlert] = Field(default_factory=list, description="Direct services whose fresh live estimate just precedes the rider’s platform arrival. These are excluded from feasible itineraries.")
     earlier_boarding_options: list[EarlierBoardingOption] = Field(default_factory=list, description="Upcoming direct departures before the mapped walk to board can finish. One upcoming departure per platform and line. Board only if you can reach that exact stop by its predicted departure; the planner does not time an alternative first mile.")
     warnings: list[str]

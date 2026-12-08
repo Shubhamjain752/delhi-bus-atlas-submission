@@ -782,6 +782,7 @@ class _Query:
 
     def run(self, origin, destination, *, platforms=None):
         self.origin, self.destination = origin,destination
+        self.other_starting_stops = []
         self.endpoint_stops_considered = 0
         self.max_transfer_candidates = TRANSFER_CANDIDATES_PER_PASS
         if coords(origin)==coords(destination) and (None in (origin["id"],destination["id"])
@@ -793,6 +794,16 @@ class _Query:
                                  "walk_seconds":0,"access_walk_seconds":0,"transfer_walk_seconds":0,
                                  "egress_walk_seconds":0,"wait_seconds":0,"ride_seconds":0,"legs":[same]}],[])
         access, egress = platforms or (self.endpoint(origin,True), self.endpoint(destination,False))
+        if platforms is None and self.max_walk:
+            # A passenger may know how to reach a platform even when the map
+            # cannot route there. Never count a straight line as a timed walk.
+            for distance, stop in self.r._nearby(coords(origin), min(800, self.max_walk)):
+                if stop in access or not any(
+                    not self.r.patterns[pid].pickups[i] and i+1 < len(self.r.patterns[pid].stops)
+                    for pid, i in self.r.at[stop]
+                ):
+                    continue
+                self.other_starting_stops.append(dict(stop=self.r.stops[stop], straight_line_m=round(distance)))
         self.endpoint_stops_considered = max(len(access),len(egress))
         destinations = defaultdict(list)
         for s in egress:
@@ -864,6 +875,7 @@ class _Query:
                 revised = self.boarding_forecast.prefer_evidence(selected,distinct)
                 revised = self.boarding_forecast.compare_platforms(revised,distinct)
                 revised = self.boarding_forecast.prefer_regular(revised,distinct,self.render_feasible)
+                revised = self.boarding_forecast.compare_first_services(revised,distinct)
                 for label in ("less_walking_index","faster_index"):
                     if label in policy:
                         item = selected[policy.pop(label)][1]
@@ -883,6 +895,7 @@ class _Query:
             return {"journeys": plans}
         if self.boarding_forecast:
             for plan, (_, item) in zip(plans, selected):
+                self.boarding_forecast.destination_checks(plan, item)
                 branches = self.boarding_forecast.branches.get(id(item))
                 if branches:
                     plan["boarding_options"] = [self.render_feasible(branch) for branch in branches]
@@ -1089,6 +1102,7 @@ class _Query:
 
     def result(self, plans, warnings, alerts=None, platform_options=None):
         return {"origin":self.origin,"destination":self.destination,"departure":self.depart.isoformat(),
+                "other_starting_stops":self.other_starting_stops,
                 "journeys":plans,"boarding_alerts":alerts or [], "direct_from_nearby_platforms":platform_options or [],
                 "earlier_boarding_options":[option for _, option in
                     sorted(self.earlier_boardings.values(),key=lambda item:item[0])],

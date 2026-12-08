@@ -1,5 +1,11 @@
 # Delhi pedestrian routing
 
+## When a nearby stop has no mapped approach
+
+Atlas can list the platform under **Know a way to another nearby stop?** The distance there is measured in a straight line. If you know how to get there, choose the stop and enter the time you expect to reach it. The new search starts at that platform. Allow for the approach yourself.
+
+We tested this on [16 approaches](first-bus-walks.csv) where Raftaar could give a walking time and Atlas could not. Both Raftaar and Promon can estimate time from distance alone. Our map checks found disconnected streets, blocked links and pins too far from a mapped street. The new list exposes all 16 stops without drawing an unverified crossing. It covers the start of the journey. A gap at a change or at the destination can still remove an option. [How this affected bus choices](first-bus-comparison.md)
+
 The journey API uses `data/walk.npz` locally. Its network comes from the 1 November 2026 Northern Zone extract and covers the Delhi NCT plus portions of adjoining NCR within latitude 28.25–28.96 and longitude 76.78–77.55. Coverage depends on mapped pedestrian connections. The graph records a single street snapshot for the October GPS replay.
 
 **Map data © OpenStreetMap contributors, distributed under the Open Database License (ODbL) 1.0. Extract by Geofabrik.** The derived pedestrian database is available under the same license. The input URL, checksum, bounds and counts are recorded in `data/walk-meta.json`. [OpenStreetMap attribution and licensing](https://www.openstreetmap.org/copyright) · [Geofabrik Northern Zone](https://download.geofabrik.de/asia/india/northern-zone.html)

@@ -1,0 +1,17 @@
+request,stop,stop_id,straight_m,Raftaar_estimate_s,Promon_estimate_s,reconstructed_Promon_first,reconstructed_Promon_top_three,map_gap,Atlas_lists_as_possible_start
+fresh-2026-10-25-02,Taj Palace Hotel,4754,85,90,88,False,False,Barrier at attachment,True
+fresh-2026-10-25-16,Trilok Puri 13 Block,7673,510,552,527,False,True,Barrier at attachment,True
+fresh-2026-10-25-24,Khera Village 1,8048,110,120,114,True,True,Disconnected streets,True
+fresh-2026-10-26-11,Pusta xing,5869,190,204,197,False,True,Barrier at attachment,True
+fresh-2026-10-26-19,Yamuna Bazaar,1031,175,192,182,False,False,No nearby street attachment,True
+fresh-2026-10-27-07,ITPO Gate No. 3,1361,248,270,258,False,True,Disconnected streets,True
+fresh-2026-10-29-11,Laxmi Nagar X-ing / Laxmi Nagar,8820,193,210,200,False,True,Disconnected streets,True
+fresh-2026-10-29-22,Said ul zeb,2776,719,780,748,False,True,Disconnected streets,True
+fresh-2026-10-30-07,Kamla Nehru College,6258,384,414,397,False,False,Barrier at attachment,True
+fresh-2026-10-30-22,Samachar Appartments,5887,42,48,44,False,False,Disconnected streets,True
+fresh-2026-10-31-01,Delhi Secretariat,814,594,642,618,False,False,No nearby street attachment,True
+fresh-2026-10-31-14,National Gallery Of Modern Art,1342,66,72,68,True,True,Barrier at attachment,True
+fresh-2026-12-03-01,Kapil Vihar,4477,505,546,525,True,True,Disconnected streets,True
+fresh-2026-12-03-15,Badarpur M B Road / Rajiv Gandhi Stadium,2818,362,390,376,True,True,No nearby street attachment,True
+fresh-2026-12-03-19,Panchsheel Enclave,2745,169,180,174,True,True,Disconnected streets,True
+fresh-2026-12-03-23,Subroto Park (Arjun Path) /  Singhnal Enclave,3447,195,210,203,True,True,Disconnected streets,True

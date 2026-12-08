@@ -41,6 +41,21 @@ This search tests progressively longer lists of buses. It can miss a better subs
 
 ## Choosing between close arrivals
 
+Suppose bus A takes 20 minutes and bus B takes 26. If A usually comes in two minutes, letting B pass can make sense. If A usually takes half an hour to arrive, B may be the better choice. Atlas now checks the extra riding time against the wait avoided. It looks at which bus appeared first on each earlier day. Two buses that usually arrive together offer little extra benefit.
+
+There is a second problem with changes. If we look only at days when both buses connected, the first wait can look unusually short. Atlas therefore checks the first stop independently, including earlier days when the connection failed. It warns when the typical first pickup would miss the change.
+
+The two calculations below serve different decisions. The first helps choose a journey. The second tells the passenger whether the first pickup looks realistic, especially overnight.
+
+| Decision | Calculation |
+| --- | --- |
+| Which journey to recommend | The balanced search checks for listed buses on similar days. It caps each wait at one hour, including checks with no report. It adds only the part of that average that exceeds the wait already in the trip. Another option can move up if it has better evidence of a pickup within half an hour and saves at least 10% of the adjusted journey time. |
+| When a bus usually appears | For the lines shown, Atlas checks up to eight hours ahead around the end of the walk on earlier comparable dates. It takes the median wait among checks with a report and requires at least three dates with sightings. The app shows how many dates had evidence. If buses often go unrecorded, that median can be misleading. |
+
+The itinerary keeps the departure needed for the displayed connection. A much later historical pickup triggers a warning. Atlas does not automatically move the rest of the trip to a later connection. A fresh report matched to a particular vehicle takes priority.
+
+[First-bus comparison and remaining errors](first-bus-comparison.md) · [How Atlas compares lines](../transit/common_lines.py) · [How it checks each connection](../transit/boarding_history.py)
+
 Two buses may get a passenger to work a minute apart. At one stop, several lines may take the passenger all the way. At the other, missing a single bus can mean a long wait. Atlas checks which lines serve the exact boarding and exit platforms in order. It excludes ambiguous short workings from the group. A passenger can take the first suitable bus on the list.
 
 For each comparable weekday or weekend day, Atlas looks for the first such bus after the estimated walk. For a change it carries the ride, walk and 90-second allowance forward on that same day. It sorts the complete scenarios by finish time and shows the middle one, so the displayed legs fit together. If too few days have both pickups, it can estimate each leg separately or use the timetable. Dated vehicle evidence takes priority.

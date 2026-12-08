@@ -1,0 +1,334 @@
+period,first,second,subset,measure,n,first_mae_min,second_mae_min,first_closer,tie,second_closer,first_median_min,second_median_min
+all,Revised Atlas,Earlier Atlas,all,itinerary,127,14.47,16.39,10,113,4,6.29,6.78
+all,Revised Atlas,Earlier Atlas,all,finish,19,18.07,17.87,0,18,1,4.53,3.62
+all,Revised Atlas,Earlier Atlas,all,typical,126,13.2,14.8,68,13,45,5.93,6.75
+all,Revised Atlas,Earlier Atlas,all,typical or itinerary,127,14.79,16.39,68,14,45,5.96,6.78
+all,Revised Atlas,Earlier Atlas,same stop,itinerary,120,14.91,15.05,5,113,2,6.3,6.75
+all,Revised Atlas,Earlier Atlas,same stop,finish,19,18.07,17.87,0,18,1,4.53,3.62
+all,Revised Atlas,Earlier Atlas,same stop,typical,119,13.51,13.36,64,13,42,6.02,6.72
+all,Revised Atlas,Earlier Atlas,same stop,typical or itinerary,120,15.19,15.05,64,14,42,6.11,6.75
+all,Revised Atlas,Earlier Atlas,same stop and lines,itinerary,107,15.66,15.66,0,107,0,6.58,6.58
+all,Revised Atlas,Earlier Atlas,same stop and lines,finish,17,19.39,19.39,0,17,0,3.62,3.62
+all,Revised Atlas,Earlier Atlas,same stop and lines,typical,106,14.3,13.77,54,12,40,6.47,6.52
+all,Revised Atlas,Earlier Atlas,same stop and lines,typical or itinerary,107,16.18,15.66,54,13,40,6.58,6.58
+all,Revised Atlas,Raftaar,all,itinerary,109,14.3,13.64,53,0,56,5.57,5.28
+all,Revised Atlas,Raftaar,all,finish,12,22.48,13.36,5,0,7,3.36,2.94
+all,Revised Atlas,Raftaar,all,typical,108,12.79,12.64,55,0,53,5.81,5.26
+all,Revised Atlas,Raftaar,all,typical or itinerary,109,14.65,13.64,55,0,54,5.91,5.28
+all,Revised Atlas,Raftaar,same stop,itinerary,70,14.97,14.04,33,0,37,5.38,5.29
+all,Revised Atlas,Raftaar,same stop,finish,10,23.73,14.39,5,0,5,2.3,2.75
+all,Revised Atlas,Raftaar,same stop,typical,69,10.02,12.49,39,0,30,4.78,5.28
+all,Revised Atlas,Raftaar,same stop,typical or itinerary,70,12.96,14.04,39,0,31,4.95,5.29
+all,Revised Atlas,Raftaar,same stop and lines,itinerary,14,41.13,34.54,6,0,8,12.56,26.75
+all,Revised Atlas,Raftaar,same stop and lines,finish,1,210.96,121.99,0,0,1,210.96,121.99
+all,Revised Atlas,Raftaar,same stop and lines,typical,13,20.83,27.89,8,0,5,8.88,21.58
+all,Revised Atlas,Raftaar,same stop and lines,typical or itinerary,14,34.77,34.54,8,0,6,9.06,26.75
+all,Revised Atlas,Promon reconstruction,all,itinerary,99,13.97,24.84,61,0,38,5.46,10.11
+all,Revised Atlas,Promon reconstruction,all,finish,17,19.05,24.46,12,0,5,4.53,13.91
+all,Revised Atlas,Promon reconstruction,all,typical,98,12.69,25.08,70,0,28,5.62,10.27
+all,Revised Atlas,Promon reconstruction,all,typical or itinerary,99,14.74,24.84,70,0,29,5.62,10.11
+all,Revised Atlas,Promon reconstruction,same stop,itinerary,56,16.05,19.6,35,0,21,5.53,10.76
+all,Revised Atlas,Promon reconstruction,same stop,finish,14,22.52,20.93,9,0,5,6.83,14.3
+all,Revised Atlas,Promon reconstruction,same stop,typical,55,11.28,19.93,41,0,14,4.59,11.09
+all,Revised Atlas,Promon reconstruction,same stop,typical or itinerary,56,14.94,19.6,41,0,15,4.68,10.76
+all,Revised Atlas,Promon reconstruction,same stop and lines,itinerary,16,35.79,20.58,6,0,10,9.7,7.31
+all,Revised Atlas,Promon reconstruction,same stop and lines,finish,4,58.21,15.0,2,0,2,10.28,6.58
+all,Revised Atlas,Promon reconstruction,same stop and lines,typical,15,18.98,21.85,10,0,5,7.33,7.73
+all,Revised Atlas,Promon reconstruction,same stop and lines,typical or itinerary,16,31.29,20.58,10,0,6,7.41,7.31
+all,Atlas with conditional lines,Earlier Atlas,all,itinerary,127,14.5,16.66,13,108,6,6.31,6.84
+all,Atlas with conditional lines,Earlier Atlas,same stop,itinerary,120,14.95,15.34,8,108,4,6.38,6.81
+all,Atlas with conditional lines,Earlier Atlas,same stop and lines,itinerary,93,16.57,16.57,0,93,0,6.72,6.72
+all,Atlas with conditional lines,Raftaar,all,itinerary,109,14.34,13.67,54,0,55,5.59,5.28
+all,Atlas with conditional lines,Raftaar,same stop,itinerary,70,15.04,14.08,34,0,36,5.51,5.29
+all,Atlas with conditional lines,Raftaar,same stop and lines,itinerary,15,38.74,32.82,7,0,8,12.24,21.58
+all,Atlas with conditional lines,Promon reconstruction,all,itinerary,100,14.13,24.42,60,0,40,5.94,9.65
+all,Atlas with conditional lines,Promon reconstruction,same stop,itinerary,57,16.29,18.95,34,0,23,6.58,8.18
+all,Atlas with conditional lines,Promon reconstruction,same stop and lines,itinerary,16,35.79,20.58,6,0,10,9.7,7.31
+all,Earlier Atlas,Raftaar,all,itinerary,109,16.6,13.94,50,0,59,6.72,5.28
+all,Earlier Atlas,Raftaar,all,finish,13,30.15,14.77,6,0,7,4.53,3.27
+all,Earlier Atlas,Raftaar,same stop,itinerary,68,15.69,14.22,30,0,38,6.65,5.25
+all,Earlier Atlas,Raftaar,same stop,finish,10,25.97,17.14,6,0,4,2.3,3.18
+all,Earlier Atlas,Raftaar,same stop and lines,itinerary,16,37.86,31.58,7,0,9,12.9,20.46
+all,Earlier Atlas,Raftaar,same stop and lines,finish,1,210.96,121.99,0,0,1,210.96,121.99
+all,Earlier Atlas,Promon reconstruction,all,itinerary,100,16.85,24.0,56,0,44,6.88,10.27
+all,Earlier Atlas,Promon reconstruction,all,finish,16,21.3,26.3,11,0,5,6.53,15.54
+all,Earlier Atlas,Promon reconstruction,same stop,itinerary,60,18.0,20.21,35,0,25,6.93,9.3
+all,Earlier Atlas,Promon reconstruction,same stop,finish,14,23.85,22.18,9,0,5,8.88,15.54
+all,Earlier Atlas,Promon reconstruction,same stop and lines,itinerary,18,32.78,18.97,6,0,12,9.7,7.31
+all,Earlier Atlas,Promon reconstruction,same stop and lines,finish,4,58.21,15.0,2,0,2,10.28,6.58
+all,Atlas control,Earlier Atlas,"fixed journey, walk and lines",control,134,14.71,14.54,71,15,48,6.47,6.75
+all,Atlas control,Raftaar,"fixed journey, walk and lines",control,152,13.44,15.94,77,4,71,6.04,5.36
+all,Atlas control,Promon reconstruction,"fixed journey, walk and lines",control,138,26.83,26.86,69,1,68,10.34,10.27
+all,Atlas control,Revised Atlas,"fixed journey, walk and lines",control,135,13.33,13.0,66,20,49,5.91,6.28
+all,Atlas typical,Revised Atlas,"fixed journey, walk and lines",typical,135,13.33,13.0,66,20,49,5.91,6.28
+all,Atlas typical or itinerary,Revised Atlas,"fixed journey, walk and lines",typical or itinerary,136,14.82,14.49,66,21,49,5.93,6.28
+October,Revised Atlas,Earlier Atlas,all,itinerary,93,15.75,17.9,9,82,2,6.46,6.91
+October,Revised Atlas,Earlier Atlas,all,finish,19,18.07,17.87,0,18,1,4.53,3.62
+October,Revised Atlas,Earlier Atlas,all,typical,92,12.35,15.74,51,9,32,6.08,6.88
+October,Revised Atlas,Earlier Atlas,all,typical or itinerary,93,14.54,17.9,51,10,32,6.21,6.91
+October,Revised Atlas,Earlier Atlas,same stop,itinerary,88,16.15,16.41,5,82,1,6.38,6.88
+October,Revised Atlas,Earlier Atlas,same stop,finish,19,18.07,17.87,0,18,1,4.53,3.62
+October,Revised Atlas,Earlier Atlas,same stop,typical,87,12.51,14.12,48,9,30,6.21,6.84
+October,Revised Atlas,Earlier Atlas,same stop,typical or itinerary,88,14.82,16.41,48,10,30,6.24,6.88
+October,Revised Atlas,Earlier Atlas,same stop and lines,itinerary,80,16.78,16.78,0,80,0,6.52,6.52
+October,Revised Atlas,Earlier Atlas,same stop and lines,finish,17,19.39,19.39,0,17,0,3.62,3.62
+October,Revised Atlas,Earlier Atlas,same stop and lines,typical,79,12.96,14.26,41,9,29,6.37,6.46
+October,Revised Atlas,Earlier Atlas,same stop and lines,typical or itinerary,80,15.5,16.78,41,10,29,6.47,6.52
+October,Revised Atlas,Raftaar,all,itinerary,78,15.37,15.73,41,0,37,5.94,5.5
+October,Revised Atlas,Raftaar,all,finish,12,22.48,13.36,5,0,7,3.36,2.94
+October,Revised Atlas,Raftaar,all,typical,77,11.21,14.37,42,0,35,5.71,5.38
+October,Revised Atlas,Raftaar,all,typical or itinerary,78,13.84,15.73,42,0,36,5.81,5.5
+October,Revised Atlas,Raftaar,same stop,itinerary,48,15.36,16.2,26,0,22,5.2,5.64
+October,Revised Atlas,Raftaar,same stop,finish,10,23.73,14.39,5,0,5,2.3,2.75
+October,Revised Atlas,Raftaar,same stop,typical,47,8.33,13.97,30,0,17,4.42,5.62
+October,Revised Atlas,Raftaar,same stop,typical or itinerary,48,12.65,16.2,30,0,18,4.51,5.64
+October,Revised Atlas,Raftaar,same stop and lines,itinerary,7,56.99,54.32,4,0,3,12.88,53.12
+October,Revised Atlas,Raftaar,same stop and lines,finish,1,210.96,121.99,0,0,1,210.96,121.99
+October,Revised Atlas,Raftaar,same stop and lines,typical,6,16.56,43.21,5,0,1,8.3,42.52
+October,Revised Atlas,Raftaar,same stop and lines,typical or itinerary,7,45.05,54.32,5,0,2,8.88,53.12
+October,Revised Atlas,Promon reconstruction,all,itinerary,76,14.26,26.44,50,0,26,5.53,10.4
+October,Revised Atlas,Promon reconstruction,all,finish,17,19.05,24.46,12,0,5,4.53,13.91
+October,Revised Atlas,Promon reconstruction,all,typical,75,10.6,26.77,54,0,21,5.09,10.69
+October,Revised Atlas,Promon reconstruction,all,typical or itinerary,76,13.3,26.44,54,0,22,5.11,10.4
+October,Revised Atlas,Promon reconstruction,same stop,itinerary,44,15.17,19.65,30,0,14,4.67,11.55
+October,Revised Atlas,Promon reconstruction,same stop,finish,14,22.52,20.93,9,0,5,6.83,14.3
+October,Revised Atlas,Promon reconstruction,same stop,typical,43,9.39,20.07,32,0,11,4.41,12.0
+October,Revised Atlas,Promon reconstruction,same stop,typical or itinerary,44,14.09,19.65,32,0,12,4.42,11.55
+October,Revised Atlas,Promon reconstruction,same stop and lines,itinerary,11,38.2,16.5,4,0,7,8.28,5.99
+October,Revised Atlas,Promon reconstruction,same stop and lines,finish,4,58.21,15.0,2,0,2,10.28,6.58
+October,Revised Atlas,Promon reconstruction,same stop and lines,typical,10,14.68,18.0,5,0,5,6.47,6.44
+October,Revised Atlas,Promon reconstruction,same stop and lines,typical or itinerary,11,32.98,16.5,5,0,6,6.66,5.99
+October,Atlas with conditional lines,Earlier Atlas,all,itinerary,92,15.73,18.07,11,78,3,6.52,6.93
+October,Atlas with conditional lines,Earlier Atlas,same stop,itinerary,87,16.14,16.58,7,78,2,6.46,6.91
+October,Atlas with conditional lines,Earlier Atlas,same stop and lines,itinerary,67,18.37,18.37,0,67,0,6.72,6.72
+October,Atlas with conditional lines,Raftaar,all,itinerary,77,15.34,15.93,42,0,35,6.29,5.62
+October,Atlas with conditional lines,Raftaar,same stop,itinerary,47,15.31,16.53,27,0,20,5.26,5.66
+October,Atlas with conditional lines,Raftaar,same stop and lines,itinerary,8,50.52,48.62,5,0,3,10.23,42.52
+October,Atlas with conditional lines,Promon reconstruction,all,itinerary,75,14.21,26.4,49,0,26,5.59,10.11
+October,Atlas with conditional lines,Promon reconstruction,same stop,itinerary,43,15.11,19.42,29,0,14,4.78,11.09
+October,Atlas with conditional lines,Promon reconstruction,same stop and lines,itinerary,11,38.2,16.5,4,0,7,8.28,5.99
+October,Earlier Atlas,Raftaar,all,itinerary,74,18.29,15.76,36,0,38,6.82,5.64
+October,Earlier Atlas,Raftaar,all,finish,13,30.15,14.77,6,0,7,4.53,3.27
+October,Earlier Atlas,Raftaar,same stop,itinerary,45,15.86,15.97,23,0,22,5.26,5.66
+October,Earlier Atlas,Raftaar,same stop,finish,10,25.97,17.14,6,0,4,2.3,3.18
+October,Earlier Atlas,Raftaar,same stop and lines,itinerary,9,47.64,44.66,5,0,4,12.93,31.92
+October,Earlier Atlas,Raftaar,same stop and lines,finish,1,210.96,121.99,0,0,1,210.96,121.99
+October,Earlier Atlas,Promon reconstruction,all,itinerary,75,17.25,25.78,46,0,29,6.72,10.69
+October,Earlier Atlas,Promon reconstruction,all,finish,16,21.3,26.3,11,0,5,6.53,15.54
+October,Earlier Atlas,Promon reconstruction,same stop,itinerary,46,17.43,20.94,30,0,16,6.08,9.63
+October,Earlier Atlas,Promon reconstruction,same stop,finish,14,23.85,22.18,9,0,5,8.88,15.54
+October,Earlier Atlas,Promon reconstruction,same stop and lines,itinerary,13,33.65,14.9,4,0,9,8.28,5.99
+October,Earlier Atlas,Promon reconstruction,same stop and lines,finish,4,58.21,15.0,2,0,2,10.28,6.58
+October,Atlas control,Earlier Atlas,"fixed journey, walk and lines",control,96,13.79,15.41,54,9,33,6.47,6.88
+October,Atlas control,Raftaar,"fixed journey, walk and lines",control,103,14.97,18.49,53,4,46,5.88,5.66
+October,Atlas control,Promon reconstruction,"fixed journey, walk and lines",control,105,29.36,29.94,53,1,51,11.97,12.0
+October,Atlas control,Revised Atlas,"fixed journey, walk and lines",control,100,12.05,13.13,48,16,36,5.93,6.3
+October,Atlas typical,Revised Atlas,"fixed journey, walk and lines",typical,100,12.05,13.13,48,16,36,5.93,6.3
+October,Atlas typical or itinerary,Revised Atlas,"fixed journey, walk and lines",typical or itinerary,101,14.07,15.14,48,17,36,5.96,6.31
+after October,Revised Atlas,Earlier Atlas,all,itinerary,34,10.96,12.26,1,31,2,5.16,5.44
+after October,Revised Atlas,Earlier Atlas,all,typical,34,15.47,12.26,17,4,13,5.15,5.44
+after October,Revised Atlas,Earlier Atlas,all,typical or itinerary,34,15.47,12.26,17,4,13,5.15,5.44
+after October,Revised Atlas,Earlier Atlas,same stop,itinerary,32,11.49,11.31,0,31,1,5.44,5.44
+after October,Revised Atlas,Earlier Atlas,same stop,typical,32,16.22,11.31,16,4,12,5.35,5.44
+after October,Revised Atlas,Earlier Atlas,same stop,typical or itinerary,32,16.22,11.31,16,4,12,5.35,5.44
+after October,Revised Atlas,Earlier Atlas,same stop and lines,itinerary,27,12.33,12.33,0,27,0,6.78,6.78
+after October,Revised Atlas,Earlier Atlas,same stop and lines,typical,27,18.21,12.33,13,3,11,6.72,6.78
+after October,Revised Atlas,Earlier Atlas,same stop and lines,typical or itinerary,27,18.21,12.33,13,3,11,6.72,6.78
+after October,Revised Atlas,Raftaar,all,itinerary,31,11.61,8.36,12,0,19,5.31,5.03
+after October,Revised Atlas,Raftaar,all,typical,31,16.71,8.36,13,0,18,6.02,5.03
+after October,Revised Atlas,Raftaar,all,typical or itinerary,31,16.71,8.36,13,0,18,6.02,5.03
+after October,Revised Atlas,Raftaar,same stop,itinerary,22,14.12,9.33,7,0,15,7.72,5.02
+after October,Revised Atlas,Raftaar,same stop,typical,22,13.64,9.33,9,0,13,7.01,5.02
+after October,Revised Atlas,Raftaar,same stop,typical or itinerary,22,13.64,9.33,9,0,13,7.01,5.02
+after October,Revised Atlas,Raftaar,same stop and lines,itinerary,7,25.27,14.77,2,0,5,12.24,5.3
+after October,Revised Atlas,Raftaar,same stop and lines,typical,7,24.5,14.77,3,0,4,9.24,5.3
+after October,Revised Atlas,Raftaar,same stop and lines,typical or itinerary,7,24.5,14.77,3,0,4,9.24,5.3
+after October,Revised Atlas,Promon reconstruction,all,itinerary,23,13.03,19.56,11,0,12,5.31,9.87
+after October,Revised Atlas,Promon reconstruction,all,typical,23,19.49,19.56,16,0,7,6.72,9.87
+after October,Revised Atlas,Promon reconstruction,all,typical or itinerary,23,19.49,19.56,16,0,7,6.72,9.87
+after October,Revised Atlas,Promon reconstruction,same stop,itinerary,12,19.28,19.41,5,0,7,8.87,9.08
+after October,Revised Atlas,Promon reconstruction,same stop,typical,12,18.06,19.41,9,0,3,7.32,9.08
+after October,Revised Atlas,Promon reconstruction,same stop,typical or itinerary,12,18.06,19.41,9,0,3,7.32,9.08
+after October,Revised Atlas,Promon reconstruction,same stop and lines,itinerary,5,30.5,29.55,2,0,3,9.97,10.43
+after October,Revised Atlas,Promon reconstruction,same stop and lines,typical,5,27.57,29.55,5,0,0,9.72,10.43
+after October,Revised Atlas,Promon reconstruction,same stop and lines,typical or itinerary,5,27.57,29.55,5,0,0,9.72,10.43
+after October,Atlas with conditional lines,Earlier Atlas,all,itinerary,35,11.28,12.94,2,30,3,5.31,5.57
+after October,Atlas with conditional lines,Earlier Atlas,same stop,itinerary,33,11.82,12.06,1,30,2,5.57,5.57
+after October,Atlas with conditional lines,Earlier Atlas,same stop and lines,itinerary,26,11.94,11.94,0,26,0,6.04,6.04
+after October,Atlas with conditional lines,Raftaar,all,itinerary,32,11.94,8.21,12,0,20,5.44,5.02
+after October,Atlas with conditional lines,Raftaar,same stop,itinerary,23,14.48,9.08,7,0,16,7.72,5.01
+after October,Atlas with conditional lines,Raftaar,same stop and lines,itinerary,7,25.27,14.77,2,0,5,12.24,5.3
+after October,Atlas with conditional lines,Promon reconstruction,all,itinerary,25,13.9,18.48,11,0,14,7.72,7.73
+after October,Atlas with conditional lines,Promon reconstruction,same stop,itinerary,14,19.93,17.5,5,0,9,9.7,7.11
+after October,Atlas with conditional lines,Promon reconstruction,same stop and lines,itinerary,5,30.5,29.55,2,0,3,9.97,10.43
+after October,Earlier Atlas,Raftaar,all,itinerary,35,13.03,10.08,14,0,21,5.57,5.03
+after October,Earlier Atlas,Raftaar,same stop,itinerary,23,15.35,10.81,7,0,16,8.31,5.01
+after October,Earlier Atlas,Raftaar,same stop and lines,itinerary,7,25.27,14.77,2,0,5,12.24,5.3
+after October,Earlier Atlas,Promon reconstruction,all,itinerary,25,15.65,18.66,10,0,15,8.31,9.87
+after October,Earlier Atlas,Promon reconstruction,same stop,itinerary,14,19.89,17.81,5,0,9,9.7,9.08
+after October,Earlier Atlas,Promon reconstruction,same stop and lines,itinerary,5,30.5,29.55,2,0,3,9.97,10.43
+after October,Atlas control,Earlier Atlas,"fixed journey, walk and lines",control,38,17.03,12.33,17,6,15,6.37,5.44
+after October,Atlas control,Raftaar,"fixed journey, walk and lines",control,49,10.22,10.6,24,0,25,6.36,5.08
+after October,Atlas control,Promon reconstruction,"fixed journey, walk and lines",control,33,18.79,17.07,16,0,17,9.57,7.73
+after October,Atlas control,Revised Atlas,"fixed journey, walk and lines",control,35,16.96,12.61,18,4,13,5.62,5.31
+after October,Atlas typical,Revised Atlas,"fixed journey, walk and lines",typical,35,16.96,12.61,18,4,13,5.62,5.31
+after October,Atlas typical or itinerary,Revised Atlas,"fixed journey, walk and lines",typical or itinerary,35,16.96,12.61,18,4,13,5.62,5.31
+November,Revised Atlas,Earlier Atlas,all,itinerary,19,11.29,10.95,0,17,2,5.31,5.31
+November,Revised Atlas,Earlier Atlas,all,typical,19,16.7,10.95,7,3,9,6.02,5.31
+November,Revised Atlas,Earlier Atlas,all,typical or itinerary,19,16.7,10.95,7,3,9,6.02,5.31
+November,Revised Atlas,Earlier Atlas,same stop,itinerary,18,11.66,11.34,0,17,1,6.51,6.51
+November,Revised Atlas,Earlier Atlas,same stop,typical,18,17.32,11.34,7,3,8,6.37,6.51
+November,Revised Atlas,Earlier Atlas,same stop,typical or itinerary,18,17.32,11.34,7,3,8,6.37,6.51
+November,Revised Atlas,Earlier Atlas,same stop and lines,itinerary,16,11.68,11.68,0,16,0,6.51,6.51
+November,Revised Atlas,Earlier Atlas,same stop and lines,typical,16,18.17,11.68,7,2,7,6.37,6.51
+November,Revised Atlas,Earlier Atlas,same stop and lines,typical or itinerary,16,18.17,11.68,7,2,7,6.37,6.51
+November,Revised Atlas,Raftaar,all,itinerary,18,11.77,8.98,6,0,12,6.51,5.06
+November,Revised Atlas,Raftaar,all,typical,18,17.37,8.98,8,0,10,6.37,5.06
+November,Revised Atlas,Raftaar,all,typical or itinerary,18,17.37,8.98,8,0,10,6.37,5.06
+November,Revised Atlas,Raftaar,same stop,itinerary,12,13.93,10.51,4,0,8,8.57,5.16
+November,Revised Atlas,Raftaar,same stop,typical,12,13.7,10.51,6,0,6,7.03,5.16
+November,Revised Atlas,Raftaar,same stop,typical or itinerary,12,13.7,10.51,6,0,6,7.03,5.16
+November,Revised Atlas,Raftaar,same stop and lines,itinerary,4,23.44,22.47,1,0,3,13.64,20.82
+November,Revised Atlas,Raftaar,same stop and lines,typical,4,24.18,22.47,2,0,2,19.82,20.82
+November,Revised Atlas,Raftaar,same stop and lines,typical or itinerary,4,24.18,22.47,2,0,2,19.82,20.82
+November,Revised Atlas,Promon reconstruction,all,itinerary,13,12.62,22.53,7,0,6,7.72,10.43
+November,Revised Atlas,Promon reconstruction,all,typical,13,20.07,22.53,10,0,3,6.72,10.43
+November,Revised Atlas,Promon reconstruction,all,typical or itinerary,13,20.07,22.53,10,0,3,6.72,10.43
+November,Revised Atlas,Promon reconstruction,same stop,itinerary,7,16.61,17.63,3,0,4,9.43,10.43
+November,Revised Atlas,Promon reconstruction,same stop,typical,7,15.51,17.63,6,0,1,7.33,10.43
+November,Revised Atlas,Promon reconstruction,same stop,typical or itinerary,7,15.51,17.63,6,0,1,7.33,10.43
+November,Revised Atlas,Promon reconstruction,same stop and lines,itinerary,4,20.44,19.21,1,0,3,9.7,9.08
+November,Revised Atlas,Promon reconstruction,same stop and lines,typical,4,18.53,19.21,4,0,0,8.53,9.08
+November,Revised Atlas,Promon reconstruction,same stop and lines,typical or itinerary,4,18.53,19.21,4,0,0,8.53,9.08
+November,Atlas with conditional lines,Earlier Atlas,all,itinerary,20,11.84,12.2,1,16,3,6.51,6.51
+November,Atlas with conditional lines,Earlier Atlas,same stop,itinerary,19,12.22,12.64,1,16,2,7.72,7.72
+November,Atlas with conditional lines,Earlier Atlas,same stop and lines,itinerary,15,10.98,10.98,0,15,0,5.31,5.31
+November,Atlas with conditional lines,Raftaar,all,itinerary,19,12.33,8.7,6,0,13,7.72,5.03
+November,Atlas with conditional lines,Raftaar,same stop,itinerary,13,14.57,9.98,4,0,9,9.43,5.03
+November,Atlas with conditional lines,Raftaar,same stop and lines,itinerary,4,23.44,22.47,1,0,3,13.64,20.82
+November,Atlas with conditional lines,Promon reconstruction,all,itinerary,14,12.73,21.32,7,0,7,8.24,10.15
+November,Atlas with conditional lines,Promon reconstruction,same stop,itinerary,8,16.31,16.12,3,0,5,9.7,9.08
+November,Atlas with conditional lines,Promon reconstruction,same stop and lines,itinerary,4,20.44,19.21,1,0,3,9.7,9.08
+November,Earlier Atlas,Raftaar,all,itinerary,21,11.71,9.77,8,0,13,5.31,5.03
+November,Earlier Atlas,Raftaar,same stop,itinerary,12,16.54,9.92,3,0,9,9.7,4.3
+November,Earlier Atlas,Raftaar,same stop and lines,itinerary,4,23.44,22.47,1,0,3,13.64,20.82
+November,Earlier Atlas,Promon reconstruction,all,itinerary,14,13.82,21.32,7,0,7,8.24,10.15
+November,Earlier Atlas,Promon reconstruction,same stop,itinerary,8,19.02,16.12,3,0,5,9.7,9.08
+November,Earlier Atlas,Promon reconstruction,same stop and lines,itinerary,4,20.44,19.21,1,0,3,9.7,9.08
+November,Atlas control,Earlier Atlas,"fixed journey, walk and lines",control,22,17.2,11.3,8,4,10,6.37,5.16
+November,Atlas control,Raftaar,"fixed journey, walk and lines",control,30,9.45,9.79,15,0,15,5.89,5.06
+November,Atlas control,Promon reconstruction,"fixed journey, walk and lines",control,19,21.53,19.7,12,0,7,9.57,9.87
+November,Atlas control,Revised Atlas,"fixed journey, walk and lines",control,20,19.25,14.16,9,3,8,6.37,6.51
+November,Atlas typical,Revised Atlas,"fixed journey, walk and lines",typical,20,19.25,14.16,9,3,8,6.37,6.51
+November,Atlas typical or itinerary,Revised Atlas,"fixed journey, walk and lines",typical or itinerary,20,19.25,14.16,9,3,8,6.37,6.51
+December,Revised Atlas,Earlier Atlas,all,itinerary,15,10.54,13.93,1,14,0,3.63,5.57
+December,Revised Atlas,Earlier Atlas,all,typical,15,13.92,13.93,10,1,4,2.23,5.57
+December,Revised Atlas,Earlier Atlas,all,typical or itinerary,15,13.92,13.93,10,1,4,2.23,5.57
+December,Revised Atlas,Earlier Atlas,same stop,itinerary,14,11.27,11.27,0,14,0,4.6,4.6
+December,Revised Atlas,Earlier Atlas,same stop,typical,14,14.82,11.27,9,1,4,3.4,4.6
+December,Revised Atlas,Earlier Atlas,same stop,typical or itinerary,14,14.82,11.27,9,1,4,3.4,4.6
+December,Revised Atlas,Earlier Atlas,same stop and lines,itinerary,11,13.26,13.26,0,11,0,6.78,6.78
+December,Revised Atlas,Earlier Atlas,same stop and lines,typical,11,18.27,13.26,6,1,4,7.31,6.78
+December,Revised Atlas,Earlier Atlas,same stop and lines,typical or itinerary,11,18.27,13.26,6,1,4,7.31,6.78
+December,Revised Atlas,Raftaar,all,itinerary,13,11.39,7.49,6,0,7,3.63,5.01
+December,Revised Atlas,Raftaar,all,typical,13,15.79,7.49,5,0,8,4.57,5.01
+December,Revised Atlas,Raftaar,all,typical or itinerary,13,15.79,7.49,5,0,8,4.57,5.01
+December,Revised Atlas,Raftaar,same stop,itinerary,10,14.35,7.91,3,0,7,6.65,4.19
+December,Revised Atlas,Raftaar,same stop,typical,10,13.58,7.91,3,0,7,5.94,4.19
+December,Revised Atlas,Raftaar,same stop,typical or itinerary,10,13.58,7.91,3,0,7,5.94,4.19
+December,Revised Atlas,Raftaar,same stop and lines,itinerary,3,27.71,4.49,1,0,2,12.24,5.3
+December,Revised Atlas,Raftaar,same stop and lines,typical,3,24.92,4.49,1,0,2,9.24,5.3
+December,Revised Atlas,Raftaar,same stop and lines,typical or itinerary,3,24.92,4.49,1,0,2,9.24,5.3
+December,Revised Atlas,Promon reconstruction,all,itinerary,10,13.58,15.7,4,0,6,3.45,3.72
+December,Revised Atlas,Promon reconstruction,all,typical,10,18.73,15.7,6,0,4,4.47,3.72
+December,Revised Atlas,Promon reconstruction,all,typical or itinerary,10,18.73,15.7,6,0,4,4.47,3.72
+December,Revised Atlas,Promon reconstruction,same stop,itinerary,5,23.02,21.91,2,0,3,8.31,4.52
+December,Revised Atlas,Promon reconstruction,same stop,typical,5,21.62,21.91,3,0,2,7.31,4.52
+December,Revised Atlas,Promon reconstruction,same stop,typical or itinerary,5,21.62,21.91,3,0,2,7.31,4.52
+December,Revised Atlas,Promon reconstruction,same stop and lines,itinerary,1,70.7,70.9,1,0,0,70.7,70.9
+December,Revised Atlas,Promon reconstruction,same stop and lines,typical,1,63.7,70.9,1,0,0,63.7,70.9
+December,Revised Atlas,Promon reconstruction,same stop and lines,typical or itinerary,1,63.7,70.9,1,0,0,63.7,70.9
+December,Atlas with conditional lines,Earlier Atlas,all,itinerary,15,10.54,13.93,1,14,0,3.63,5.57
+December,Atlas with conditional lines,Earlier Atlas,same stop,itinerary,14,11.27,11.27,0,14,0,4.6,4.6
+December,Atlas with conditional lines,Earlier Atlas,same stop and lines,itinerary,11,13.26,13.26,0,11,0,6.78,6.78
+December,Atlas with conditional lines,Raftaar,all,itinerary,13,11.39,7.49,6,0,7,3.63,5.01
+December,Atlas with conditional lines,Raftaar,same stop,itinerary,10,14.35,7.91,3,0,7,6.65,4.19
+December,Atlas with conditional lines,Raftaar,same stop and lines,itinerary,3,27.71,4.49,1,0,2,12.24,5.3
+December,Atlas with conditional lines,Promon reconstruction,all,itinerary,11,15.38,14.87,4,0,7,3.63,4.52
+December,Atlas with conditional lines,Promon reconstruction,same stop,itinerary,6,24.75,19.34,2,0,4,19.8,5.5
+December,Atlas with conditional lines,Promon reconstruction,same stop and lines,itinerary,1,70.7,70.9,1,0,0,70.7,70.9
+December,Earlier Atlas,Raftaar,all,itinerary,14,15.0,10.56,6,0,8,6.65,5.15
+December,Earlier Atlas,Raftaar,same stop,itinerary,11,14.06,11.77,4,0,7,7.72,5.01
+December,Earlier Atlas,Raftaar,same stop and lines,itinerary,3,27.71,4.49,1,0,2,12.24,5.3
+December,Earlier Atlas,Promon reconstruction,all,itinerary,11,17.98,15.26,3,0,8,8.31,4.52
+December,Earlier Atlas,Promon reconstruction,same stop,itinerary,6,21.04,20.07,2,0,4,9.73,7.69
+December,Earlier Atlas,Promon reconstruction,same stop and lines,itinerary,1,70.7,70.9,1,0,0,70.7,70.9
+December,Atlas control,Earlier Atlas,"fixed journey, walk and lines",control,16,16.79,13.75,9,2,5,6.44,6.17
+December,Atlas control,Raftaar,"fixed journey, walk and lines",control,19,11.43,11.88,9,0,10,6.36,5.3
+December,Atlas control,Promon reconstruction,"fixed journey, walk and lines",control,14,15.07,13.51,4,0,10,8.84,5.97
+December,Atlas control,Revised Atlas,"fixed journey, walk and lines",control,15,13.92,10.54,9,1,5,2.23,3.63
+December,Atlas typical,Revised Atlas,"fixed journey, walk and lines",typical,15,13.92,10.54,9,1,5,2.23,3.63
+December,Atlas typical or itinerary,Revised Atlas,"fixed journey, walk and lines",typical or itinerary,15,13.92,10.54,9,1,5,2.23,3.63
+after midnight,Revised Atlas,Earlier Atlas,all,itinerary,7,44.97,44.97,0,7,0,19.31,19.31
+after midnight,Revised Atlas,Earlier Atlas,all,finish,2,115.81,115.81,0,2,0,115.81,115.81
+after midnight,Revised Atlas,Earlier Atlas,all,typical,6,12.28,16.47,3,0,3,11.02,13.45
+after midnight,Revised Atlas,Earlier Atlas,all,typical or itinerary,7,41.38,44.97,3,1,3,12.46,19.31
+after midnight,Revised Atlas,Earlier Atlas,same stop,itinerary,7,44.97,44.97,0,7,0,19.31,19.31
+after midnight,Revised Atlas,Earlier Atlas,same stop,finish,2,115.81,115.81,0,2,0,115.81,115.81
+after midnight,Revised Atlas,Earlier Atlas,same stop,typical,6,12.28,16.47,3,0,3,11.02,13.45
+after midnight,Revised Atlas,Earlier Atlas,same stop,typical or itinerary,7,41.38,44.97,3,1,3,12.46,19.31
+after midnight,Revised Atlas,Earlier Atlas,same stop and lines,itinerary,7,44.97,44.97,0,7,0,19.31,19.31
+after midnight,Revised Atlas,Earlier Atlas,same stop and lines,finish,2,115.81,115.81,0,2,0,115.81,115.81
+after midnight,Revised Atlas,Earlier Atlas,same stop and lines,typical,6,12.28,16.47,3,0,3,11.02,13.45
+after midnight,Revised Atlas,Earlier Atlas,same stop and lines,typical or itinerary,7,41.38,44.97,3,1,3,12.46,19.31
+after midnight,Revised Atlas,Raftaar,all,itinerary,5,50.41,53.26,4,0,1,7.58,36.84
+after midnight,Revised Atlas,Raftaar,all,finish,1,210.96,121.99,0,0,1,210.96,121.99
+after midnight,Revised Atlas,Raftaar,all,typical,4,8.73,36.34,4,0,0,7.0,34.38
+after midnight,Revised Atlas,Raftaar,all,typical or itinerary,5,50.18,53.26,4,0,1,9.58,36.84
+after midnight,Revised Atlas,Raftaar,same stop,itinerary,4,57.77,60.71,3,0,1,7.08,44.98
+after midnight,Revised Atlas,Raftaar,same stop,finish,1,210.96,121.99,0,0,1,210.96,121.99
+after midnight,Revised Atlas,Raftaar,same stop,typical,3,5.98,40.63,3,0,0,4.42,36.84
+after midnight,Revised Atlas,Raftaar,same stop,typical or itinerary,4,58.48,60.71,3,0,1,7.0,44.98
+after midnight,Revised Atlas,Raftaar,same stop and lines,itinerary,3,76.71,68.66,2,0,1,7.58,53.12
+after midnight,Revised Atlas,Raftaar,same stop and lines,finish,1,210.96,121.99,0,0,1,210.96,121.99
+after midnight,Revised Atlas,Raftaar,same stop and lines,typical,2,7.0,42.52,2,0,0,7.0,42.52
+after midnight,Revised Atlas,Raftaar,same stop and lines,typical or itinerary,3,76.66,68.66,2,0,1,9.58,53.12
+after midnight,Revised Atlas,Promon reconstruction,all,itinerary,4,61.12,11.26,1,0,3,13.78,2.24
+after midnight,Revised Atlas,Promon reconstruction,all,finish,1,210.96,7.41,0,0,1,210.96,7.41
+after midnight,Revised Atlas,Promon reconstruction,all,typical,3,8.45,14.5,1,0,2,4.42,2.92
+after midnight,Revised Atlas,Promon reconstruction,all,typical or itinerary,4,60.33,11.26,1,0,3,10.7,2.24
+after midnight,Revised Atlas,Promon reconstruction,same stop,itinerary,3,74.5,14.04,1,0,2,6.58,1.56
+after midnight,Revised Atlas,Promon reconstruction,same stop,finish,1,210.96,7.41,0,0,1,210.96,7.41
+after midnight,Revised Atlas,Promon reconstruction,same stop,typical,2,4.18,20.28,1,0,1,4.18,20.28
+after midnight,Revised Atlas,Promon reconstruction,same stop,typical or itinerary,3,74.78,14.04,1,0,2,4.42,1.56
+after midnight,Revised Atlas,Promon reconstruction,same stop and lines,itinerary,3,74.5,14.04,1,0,2,6.58,1.56
+after midnight,Revised Atlas,Promon reconstruction,same stop and lines,finish,1,210.96,7.41,0,0,1,210.96,7.41
+after midnight,Revised Atlas,Promon reconstruction,same stop and lines,typical,2,4.18,20.28,1,0,1,4.18,20.28
+after midnight,Revised Atlas,Promon reconstruction,same stop and lines,typical or itinerary,3,74.78,14.04,1,0,2,4.42,1.56
+after midnight,Atlas with conditional lines,Earlier Atlas,all,itinerary,7,44.97,44.97,0,7,0,19.31,19.31
+after midnight,Atlas with conditional lines,Earlier Atlas,same stop,itinerary,7,44.97,44.97,0,7,0,19.31,19.31
+after midnight,Atlas with conditional lines,Earlier Atlas,same stop and lines,itinerary,7,44.97,44.97,0,7,0,19.31,19.31
+after midnight,Atlas with conditional lines,Raftaar,all,itinerary,5,50.41,53.26,4,0,1,7.58,36.84
+after midnight,Atlas with conditional lines,Raftaar,same stop,itinerary,4,57.77,60.71,3,0,1,7.08,44.98
+after midnight,Atlas with conditional lines,Raftaar,same stop and lines,itinerary,3,76.71,68.66,2,0,1,7.58,53.12
+after midnight,Atlas with conditional lines,Promon reconstruction,all,itinerary,4,61.12,11.26,1,0,3,13.78,2.24
+after midnight,Atlas with conditional lines,Promon reconstruction,same stop,itinerary,3,74.5,14.04,1,0,2,6.58,1.56
+after midnight,Atlas with conditional lines,Promon reconstruction,same stop and lines,itinerary,3,74.5,14.04,1,0,2,6.58,1.56
+after midnight,Earlier Atlas,Raftaar,all,itinerary,5,50.41,53.26,4,0,1,7.58,36.84
+after midnight,Earlier Atlas,Raftaar,all,finish,1,210.96,121.99,0,0,1,210.96,121.99
+after midnight,Earlier Atlas,Raftaar,same stop,itinerary,4,57.77,60.71,3,0,1,7.08,44.98
+after midnight,Earlier Atlas,Raftaar,same stop,finish,1,210.96,121.99,0,0,1,210.96,121.99
+after midnight,Earlier Atlas,Raftaar,same stop and lines,itinerary,3,76.71,68.66,2,0,1,7.58,53.12
+after midnight,Earlier Atlas,Raftaar,same stop and lines,finish,1,210.96,121.99,0,0,1,210.96,121.99
+after midnight,Earlier Atlas,Promon reconstruction,all,itinerary,4,61.12,11.26,1,0,3,13.78,2.24
+after midnight,Earlier Atlas,Promon reconstruction,all,finish,1,210.96,7.41,0,0,1,210.96,7.41
+after midnight,Earlier Atlas,Promon reconstruction,same stop,itinerary,3,74.5,14.04,1,0,2,6.58,1.56
+after midnight,Earlier Atlas,Promon reconstruction,same stop,finish,1,210.96,7.41,0,0,1,210.96,7.41
+after midnight,Earlier Atlas,Promon reconstruction,same stop and lines,itinerary,3,74.5,14.04,1,0,2,6.58,1.56
+after midnight,Earlier Atlas,Promon reconstruction,same stop and lines,finish,1,210.96,7.41,0,0,1,210.96,7.41
+after midnight,Atlas control,Earlier Atlas,"fixed journey, walk and lines",control,6,12.28,16.47,3,0,3,11.02,13.45
+after midnight,Atlas control,Raftaar,"fixed journey, walk and lines",control,9,27.18,42.27,7,1,1,7.97,31.92
+after midnight,Atlas control,Promon reconstruction,"fixed journey, walk and lines",control,5,41.42,46.86,2,0,3,4.42,40.02
+after midnight,Atlas control,Revised Atlas,"fixed journey, walk and lines",control,6,12.28,16.47,3,0,3,11.02,13.45
+after midnight,Atlas typical,Revised Atlas,"fixed journey, walk and lines",typical,6,12.28,16.47,3,0,3,11.02,13.45
+after midnight,Atlas typical or itinerary,Revised Atlas,"fixed journey, walk and lines",typical or itinerary,7,41.38,44.97,3,1,3,12.46,19.31

@@ -1,4 +1,4 @@
-"""Rebuild the private 3 December passage index from the original receipt-stamped packets."""
+"""Index one complete field recording. The original 3 December study remains the default."""
 import argparse
 import gzip
 import hashlib
@@ -20,6 +20,12 @@ from transit.schedule import cache_schedule
 
 DAY = "2026-12-03"
 FIRST_RECEIPT, LAST_RECEIPT = 1796256579, 1796263479
+RECORDINGS = {
+    DAY: (231, FIRST_RECEIPT, LAST_RECEIPT),
+    "2026-11-22": (372, 1795337310, 1795346988),
+    "2026-11-23": (235, 1795403206, 1795410289),
+    "2026-11-24": (286, 1795520398, 1795529099),
+}
 
 
 def positions(files):
@@ -52,10 +58,12 @@ def main():
     parser.add_argument("recording", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--atlas", type=Path, default=ROOT)
+    parser.add_argument("--day", choices=sorted(RECORDINGS), default=DAY)
     args = parser.parse_args()
+    count, start, end = RECORDINGS[args.day]
     files = sorted((int(p.name.split("-")[1]),p) for p in args.recording.glob("positions-*.pb.gz"))
-    files = [(t,p) for t,p in files if FIRST_RECEIPT <= t <= LAST_RECEIPT]
-    if len(files) != 231 or files[0][0] != FIRST_RECEIPT or files[-1][0] != LAST_RECEIPT:
+    files = [(t,p) for t,p in files if start <= t <= end]
+    if len(files) != count or files[0][0] != start or files[-1][0] != end:
         raise ValueError("Expected the complete original recording")
     schedule = cache_schedule(args.atlas/"delhi_buses_static_gtfs_v1.zip", args.atlas/"data")
     grid = platform_grid(schedule)
@@ -64,11 +72,11 @@ def main():
     state = Dict.empty(types.uint64,types.UniTuple(types.int64,7))
     hits = identify(fixes,grid,state,np.zeros(1,dtype=np.int64))
     args.output.mkdir(parents=True, exist_ok=True)
-    target = args.output/(DAY+".npz")
+    target = args.output/(args.day+".npz")
     with target.open("xb") as f:
         names = ("route","stop","track","lower","upper","minute")
         np.savez_compressed(f, **{k:hits[:,i] for i,k in enumerate(names)})
-    info = dict(day=DAY, files=len(files), from_receipt=FIRST_RECEIPT, to_receipt=LAST_RECEIPT,
+    info = dict(day=args.day, files=len(files), from_receipt=start, to_receipt=end,
                 fresh=len(fixes), passages=len(hits), index_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
     with target.with_suffix(".json").open("x",encoding="utf8") as f:
         json.dump(info,f,indent=2)

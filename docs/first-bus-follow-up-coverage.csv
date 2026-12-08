@@ -1,0 +1,19 @@
+period,planner,requests,plans,pickup,finish,typical_time_shown,typical_scored
+all,Revised Atlas,108,82,58,12,79,57
+all,Raftaar,108,98,74,16,0,0
+all,Promon reconstruction,108,107,64,16,0,0
+October,Revised Atlas,84,61,45,12,59,44
+October,Raftaar,84,74,56,14,0,0
+October,Promon reconstruction,84,84,48,13,0,0
+after October,Revised Atlas,24,21,13,0,20,13
+after October,Raftaar,24,24,18,2,0,0
+after October,Promon reconstruction,24,23,16,3,0,0
+November,Revised Atlas,18,16,10,0,15,10
+November,Raftaar,18,18,14,2,0,0
+November,Promon reconstruction,18,17,11,2,0,0
+December,Revised Atlas,6,5,3,0,5,3
+December,Raftaar,6,6,4,0,0,0
+December,Promon reconstruction,6,6,5,1,0,0
+after midnight,Revised Atlas,42,24,14,7,22,13
+after midnight,Raftaar,42,32,19,6,0,0
+after midnight,Promon reconstruction,42,42,18,5,0,0
