@@ -224,6 +224,8 @@ class BoardingHistoryTest(unittest.TestCase):
                 buses = [l for l in onward['legs'] if l['mode']=='bus']
                 self.assertEqual([l['from']['id'] for l in buses],['12','13'])
                 self.assertEqual(onward['arrival'],'2026-10-26T08:30:30+05:30')
+                self.assertEqual(onward['connection_update']['status'], 'backup')
+                self.assertEqual(onward['backup_journey']['arrival'], '2026-10-26T09:00:00+05:30')
                 self.assertEqual(onward['duration_seconds'],sum(l['seconds'] for l in onward['legs']))
 
     def test_chronology_weekend_midnight_and_future_receipt_cutoff(self):

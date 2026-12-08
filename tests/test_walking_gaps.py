@@ -40,6 +40,22 @@ class WalkingGapsTest(unittest.TestCase):
         self.assertIsNone(self.walk.gap_estimate(self.a, self.b))
         self.assertIsNone(self.walk.gap_estimate(self.b, self.a))
 
+    def test_unmapped_approach_is_timed_but_never_drawn_as_a_crossing(self):
+        hint = self.walk.planning_estimate(self.b, self.d, max_distance_m=145)
+        self.assertEqual((hint["distance_m"], hint["seconds"]), (145, 116))
+        self.assertEqual(hint["geometry"], [])
+        self.assertTrue(hint["possible_barrier"])
+        self.assertIn("barrier", hint["warning"])
+        self.assertIsNone(self.walk.planning_estimate(self.b, self.d, max_distance_m=144))
+        self.assertIsNone(self.walk.planning_estimate(self.b, self.a, max_distance_m=500))
+        self.assertIsNone(self.walk.planning_estimate(self.a, self.b, max_distance_m=500))
+
+    def test_missing_street_attachment_gets_a_time_only(self):
+        hint = self.walk.planning_estimate((28.603,77.2), self.c, 500)
+        self.assertTrue(hint["estimated"])
+        self.assertEqual(hint["geometry"], [])
+        self.assertAlmostEqual(hint["seconds"], 231, delta=1)
+
     def test_distance_hint_needs_distinct_nearby_points_and_local_map_coverage(self):
         for a, b in [(self.a, self.a), (self.a, (28.609, 77.2)),
                      (self.a, (float('nan'), 77.2)), ((19., 72.), (19.001, 72.))]:

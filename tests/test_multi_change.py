@@ -121,7 +121,7 @@ class MultiChange(unittest.TestCase):
         self.assertFalse(self.make(walking=False).journeys("A","G",when)["journeys"])
         self.assertFalse(self.make().journeys("A","G",when,transfer_walk_m=50)["journeys"])
 
-    def test_unmapped_walk_requires_opt_in_and_has_no_directions(self):
+    def test_unmapped_walk_is_automatic_can_be_disabled_and_has_no_directions(self):
         r = self.make()
         when = datetime(2026,10,15,7,59,tzinfo=IST)
         def estimate(a, b, max_distance_m):
@@ -131,13 +131,13 @@ class MultiChange(unittest.TestCase):
         old = r.walking.route
         r.walking.gap_estimate = estimate
         r.walking.route = lambda a,b,max_distance_m=None: None if estimate(a,b,max_distance_m) else old(a,b)
-        self.assertFalse(r.journeys("A","G",when)["journeys"])
-        plan = r.journeys("A","G",when,allow_estimated_walks=True)
+        self.assertFalse(r.journeys("A","G",when,allow_estimated_walks=False)["journeys"])
+        plan = r.journeys("A","G",when)
         guessed, = (leg for leg in plan["journeys"][0]["legs"] if leg.get("estimated"))
         self.assertEqual(guessed["geometry"], [])
         self.assertEqual(guessed["warning"], "Check the path")
         self.assertTrue(plan["warnings"])
-        self.assertFalse(r.journeys("A","G",when)["journeys"])
+        self.assertFalse(r.journeys("A","G",when,allow_estimated_walks=False)["journeys"])
 
     def test_index_matches_dynamic_search_and_ignores_changed_map(self):
         r = self.make()

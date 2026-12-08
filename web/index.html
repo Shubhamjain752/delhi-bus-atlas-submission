@@ -79,7 +79,7 @@
           <p id="location-status" role="status" aria-live="polite"></p>
           <div class="departure-label"><label for="depart">Leave at</label><span id="time-zone">India Standard Time · UTC+05:30</span></div>
           <div class="departure-row">
-            <input id="depart" type="datetime-local" aria-describedby="time-zone" value="2026-10-15T08:45" required>
+            <input id="depart" type="datetime-local" step="1" aria-describedby="time-zone" value="2026-10-15T08:45" required>
             <button class="small-btn" id="now" type="button">Now</button>
           </div>
           <div class="replay-line"><button type="button" class="text-btn" id="replay"><svg class="ico"><use href="#ico-restore"/></svg>Use the October example</button><span id="replay-active" hidden>Selected</span></div>
@@ -104,8 +104,8 @@
               <option value="2500">Up to 2.5 km</option>
             </select>
           </div>
-          <label class="estimate-setting"><input type="checkbox" id="estimated-walks">
-            <span>Include walks missing from the map<small>Atlas can estimate the time. You’ll need to check the path and crossings.</small></span>
+          <label class="estimate-setting"><input type="checkbox" id="estimated-walks" checked>
+            <span>Estimate walking time when the map has a gap<small>Check the path before relying on these times. Untick for mapped walks only.</small></span>
           </label>
           <button class="submit" type="submit"><svg class="ico"><use href="#ico-bus"/></svg><span>Find journeys</span><svg class="ico"><use href="#ico-next"/></svg></button>
         </form>

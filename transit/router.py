@@ -18,7 +18,7 @@ from pathlib import Path
 from .schedule import cache_schedule, rows
 from .preferences import balanced_selection, show_alternatives
 from .changes import extend, total_walk, walks
-from . import transfer_index
+from . import connections, transfer_index
 from .boarding import PlatformPath
 from .boarding_history import BoardingHistory, BoardingForecast
 
@@ -325,7 +325,7 @@ class _Query:
         self.limit = max(1, min(8,int(options.get("limit",3))))
         self.preference = options.get("preference","earliest")
         self.transfers = max(0,min(3,int(options.get("max_transfers",3))))
-        self.allow_estimates = bool(options.get("allow_estimated_walks", False))
+        self.allow_estimates = bool(options.get("allow_estimated_walks", True))
         self.buffer = max(0,int(options.get("transfer_buffer_seconds",90)))
         # Search both ends before applying the passenger's walking preference.
         self.max_walk = max(0,int(options.get("max_walk_m",1600)))
@@ -391,8 +391,11 @@ class _Query:
         if key not in self.walk_cache:
             options = {"max_distance_m": limit} if self.bounded_walk else {}
             walk = self.r.walking.route(ca,cb,**options) if self.r.walking else None
-            if not walk and self.allow_estimates and hasattr(self.r.walking, "gap_estimate"):
-                walk = self.r.walking.gap_estimate(ca, cb, max_distance_m=limit)
+            if not walk and self.allow_estimates:
+                estimate = (getattr(self.r.walking, "planning_estimate", None)
+                            or getattr(self.r.walking, "gap_estimate", None))
+                if estimate:
+                    walk = estimate(ca, cb, max_distance_m=limit)
             self.walk_cache[key] = walk
         return self.walk_cache[key]
 
@@ -795,15 +798,21 @@ class _Query:
                                  "egress_walk_seconds":0,"wait_seconds":0,"ride_seconds":0,"legs":[same]}],[])
         access, egress = platforms or (self.endpoint(origin,True), self.endpoint(destination,False))
         if platforms is None and self.max_walk:
-            # A passenger may know how to reach a platform even when the map
-            # cannot route there. Never count a straight line as a timed walk.
+            # Also show the allowance for a nearby stop even if none of its
+            # services made the shortlist. Keep the original departure time.
             for distance, stop in self.r._nearby(coords(origin), min(800, self.max_walk)):
-                if stop in access or not any(
+                approach = access.get(stop)
+                if (approach and not approach.get("estimated")) or not any(
                     not self.r.patterns[pid].pickups[i] and i+1 < len(self.r.patterns[pid].stops)
                     for pid, i in self.r.at[stop]
                 ):
                     continue
-                self.other_starting_stops.append(dict(stop=self.r.stops[stop], straight_line_m=round(distance)))
+                hint = dict(stop=self.r.stops[stop], straight_line_m=round(distance))
+                if approach:
+                    hint.update(walk_seconds=approach["seconds"], distance_m=approach["distance_m"],
+                                ready_at=self.stamp(self.start+approach["seconds"]),
+                                warning=approach["warning"])
+                self.other_starting_stops.append(hint)
         self.endpoint_stops_considered = max(len(access),len(egress))
         destinations = defaultdict(list)
         for s in egress:
@@ -893,13 +902,31 @@ class _Query:
         plans = [self.render_feasible(item) for _,item in selected]
         if platforms is not None:
             return {"journeys": plans}
+        # A one-result API request still needs a fallback. Also keep a mapped
+        # competitor if all shortlisted walks rely on an uncertain crossing.
+        if plans and (connections.priority(plans[0])[1] or
+                      connections.conflict(self, selected[0][1], plans[0])):
+            used = {id(item) for _,item in selected}
+            for entry in distinct:
+                approach, _, change, end = entry[1]
+                if id(entry[1]) in used or any(w.get("possible_barrier") for w in
+                                             (approach, *walks(change), end)):
+                    continue
+                selected.append(entry)
+                plans.append(self.render_feasible(entry[1]))
+                if len(plans) >= max(5,self.limit+1):
+                    break
         if self.boarding_forecast:
             for plan, (_, item) in zip(plans, selected):
                 self.boarding_forecast.destination_checks(plan, item)
                 branches = self.boarding_forecast.branches.get(id(item))
                 if branches:
                     plan["boarding_options"] = [self.render_feasible(branch) for branch in branches]
+        original_first = plans[0] if plans else None
+        plans = connections.update_choices(self, plans, selected, destinations, policy)[:self.limit]
         warnings = []
+        if plans and plans[0].get("connection_update", {}).get("status") == "no_replacement":
+            warnings.append("The first journey depends on an early bus. Atlas found no later connection within your search limits.")
         if plans and any(leg["mode"] == "walk" and leg.get("distance_m", 0) > 1100
                          for leg in (plans[0]["legs"][:1] + plans[0]["legs"][-1:])):
             warnings.append("The first option includes a longer walk of over 1.1 km. Check both walks below.")
@@ -915,7 +942,8 @@ class _Query:
         platform_options = self.nearby_platform_options(unverified)
         result = self.result(plans,warnings,alerts,platform_options)
         if plans:
-            if self.boarding_forecast and self.preference == "balanced" and not plans[0].get("boarding_options"):
+            if (plans[0] is original_first and self.boarding_forecast and self.preference == "balanced"
+                    and not plans[0].get("boarding_options")):
                 result["other_exits"] = [
                     alternative_exit(plans[0], self.render_feasible(item), routes)
                     for item, routes in self.boarding_forecast.other_exits(plans[0], ranked)
@@ -1262,7 +1290,7 @@ class _Query:
             detail={k:walk[k] for k in ("distance_m","includes_arterial_without_mapped_sidewalk",
                                          "origin_snap_m","destination_snap_m","uses_steps",
                                          "inferred_crossing_access_m","estimated","warning","straight_line_m",
-                                         "detour_factor","assumed_pace_m_s","alternate_snap") if k in walk}
+                                         "detour_factor","assumed_pace_m_s","alternate_snap","possible_barrier") if k in walk}
             leg("walk",a,b,cursor+walk["seconds"],walk["geometry"],walk["source"],**detail)
 
         for n,(ride,i,j) in enumerate(rides):

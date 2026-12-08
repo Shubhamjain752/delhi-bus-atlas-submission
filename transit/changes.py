@@ -164,10 +164,17 @@ def recheck(q, path, end, cache):
             return
         rides.append((ride, i, j))
         changes.append(walk)
-    q.save(path.access, rides, tuple(changes), end)
+    if rides[-1][0].arrivals[rides[-1][2]] + end["seconds"] <= q.horizon:
+        return path.access, rides, tuple(changes), end
 
 
 def extend(q, first, destinations):
+    for candidate in continuations(q, first, destinations, q.transfers):
+        q.save(*candidate)
+
+
+def continuations(q, first, destinations, max_changes):
+    """Reuse the same dated search for an initial journey and a missed change."""
     if not first or not destinations:
         return
     frontier = {}
@@ -177,8 +184,8 @@ def extend(q, first, destinations):
             frontier[stop] = Path(t, access["seconds"], access, (ride,i,j), (), (q.r.patterns[pid].route,))
     best = {stop: path.cost for stop, path in frontier.items()}
     cache = {}
-    for changes in range(1, q.transfers+1):
-        final = changes == q.transfers
+    for changes in range(1, max_changes+1):
+        final = changes == max_changes
         marked = ready_platforms(q, frontier, destinations if final else None)
         following, finishes = scan(q, marked, destinations, not final)
         # Reserve space for shorter walks and distinct lines on crowded corridors.
@@ -189,7 +196,9 @@ def extend(q, first, destinations):
         for _, path, end in by_time + easier:
             if id(path) not in seen:
                 seen.add(id(path))
-                recheck(q, path, end, cache)
+                candidate = recheck(q, path, end, cache)
+                if candidate is not None:
+                    yield candidate
         frontier = {s: p for s,p in following.items() if s not in best or p.cost < best[s]}
         if not frontier:
             break

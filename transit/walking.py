@@ -351,7 +351,11 @@ class Walking:
         return None
 
     def gap_estimate(self, origin, destination, max_distance_m=None):
-        """Distance-only planning hint. Never supply a line or bypass a mapped detour."""
+        """Conservative subset used by older callers that cannot flag obstacles."""
+        return self.planning_estimate(origin, destination, max_distance_m, cautious=True)
+
+    def planning_estimate(self, origin, destination, max_distance_m=None, *, cautious=False):
+        """Time an unverified walk without creating an edge or giving directions."""
         start, end = tuple(map(float, origin)), tuple(map(float, destination))
         if len(start) != 2 or len(end) != 2 or not all(map(math.isfinite, (*start, *end))):
             return None
@@ -362,24 +366,33 @@ class Walking:
         p, q = project([start, end])
         direct = float(np.linalg.norm(q - p))
         distance = direct * GAP_DETOUR_FACTOR
-        if not 1 <= direct <= MAX_GAP_RADIUS_M or (max_distance_m is not None and distance > max_distance_m):
+        if direct < 1 or (max_distance_m is not None and distance > max_distance_m):
+            return None
+        if (cautious or max_distance_m is None) and direct > MAX_GAP_RADIUS_M:
             return None
         a, b = self._snap(start), self._snap(end)
-        if a is None and b is None:
-            return None
-        if self.access and any(s is not None and not self.access.eligible[s[0]] for s in (a, b)):
+        if cautious and a is None and b is None:
             return None
         if a is not None and b is not None and any(self._attachments(start, end, a, b)):
             # A connected pair may require a long detour or be one-way on foot.
             # A failed bounded search gives no reason to shorten that walk.
             return None
-        if self._blocked_link(start, end):
+        # A barrier on the straight line does not tell us whether a crossing
+        # exists nearby. Never turn this time allowance into a map shortcut.
+        barrier = self._blocked_link(start, end) or bool(self.access and any(
+            s is not None and not self.access.eligible[s[0]] for s in (a, b)))
+        if not barrier:
+            barrier = any(s is None and next(self._projections(p), None) is not None
+                          for s, p in ((a, start), (b, end)))
+        if cautious and barrier:
             return None
+        warning = ('A possible barrier lies between these points. Check for a usable crossing. '
+                   'The walk could be longer or impossible.' if barrier else
+                   'No mapped walking route. Check the path and crossings before travelling.')
         return {'distance_m': round(distance), 'seconds': round(distance / SPEED),
                 'geometry': [], 'source': 'Straight-line distance estimate', 'estimated': True,
                 'straight_line_m': round(direct), 'detour_factor': GAP_DETOUR_FACTOR,
-                'assumed_pace_m_s': SPEED,
-                'warning': 'No mapped walking route. Check the approach and crossings yourself before relying on this time.'}
+                'assumed_pace_m_s': SPEED, 'possible_barrier': bool(barrier), 'warning': warning}
 
     def _component(self, match):
         return int(self.components[self.edges[match[0], 0]])

@@ -107,8 +107,23 @@ function busLines(leg, compact=false) {
   if (compact && names.length>2) return names[0]+" +"+(names.length-1)+" more";
   return names.length?names.join(" or "):String(leg.route || leg.route_id || "Bus");
 }
+function connectionNote(journey) {
+  const change=journey.connection_update;
+  if (!change) return "";
+  const at=t=>arrivalText(journey.departure,t);
+  const why="To catch the "+change.missed_route+" at "+at(change.missed_departure)+" from "+change.missed_stop+
+    ", you would need to board at "+change.delayed_stop+" by "+at(change.board_by)+
+    ". Around that time of day, GPS usually saw a bus near "+at(change.typical_pickup)+". ";
+  const coverage=change.sighted_checks*2<change.samples?"GPS coverage was limited. ":"";
+  if (change.status==="backup") return why+"For someone reaching the stop at your estimated time, a bus appeared in time on "+
+    change.on_time_days+" of "+change.eligible_days+" similar days. We kept the earlier option and found a backup.";
+  return why+coverage+(change.status==="replanned"?
+    "Atlas searched again from that later time. The directions below include the new waits and walks.":
+    "Atlas found no later connection within your search limits. The arrival below depends on catching the earlier bus.");
+}
 function delayedPickup(journey) {
-  if (journey.boardingAlert || journey.boarding_status==="only_if_bus_is_present") return null;
+  if (journey.boardingAlert || journey.boarding_status==="only_if_bus_is_present" ||
+      journey.connection_update?.status==="backup") return null;
   const bus=journey.legs.find(l=>l.mode==="bus"), f=bus?.first_bus_forecast;
   if (!f || (!f.connection_at_risk && Date.parse(f.at)-Date.parse(bus.departure)<300000)) return null;
   const clock=t=>arrivalText(journey.departure,t);
@@ -580,6 +595,11 @@ function selectedSummary(journey) {
   head.append(element("span","summary-kicker",conditional?"If the bus is still boarding":journey.boardingAlert?"Later bus":onFoot?"Walking route":"Selected journey"),
     element("span","summary-direct",onFoot?distanceText(journey.legs[0].distance_m):
       journey.transfers?journey.transfers+" transfer"+(journey.transfers>1?"s":""):"Direct"));
+  const caution=journey.legs.some(l=>l.possible_barrier)?"Check crossing":
+    journey.legs.some(l=>l.estimated)?"Walk estimated":
+    journey.connection_update?.status==="no_replacement"?"Change at risk":
+    journey.connection_update?.status==="replanned"?"Revised journey":null;
+  if (caution) head.firstChild.textContent=caution;
   const destination=journey.boardingAlert && !journey.egress_walk_seconds?buses.at(-1)?.to?.name:ui.data.destination?.name || "Destination";
   const arrival=element("div","summary-arrival");
   arrival.append(element("strong",null,clock(journey.arrival)),element("span",null,
@@ -603,6 +623,7 @@ function selectedSummary(journey) {
     boardLine.append(icon("bus"),element("span",null,conditional?
       board.route+" departure forecast "+exactTime(journey.boardingAlert.predicted_departure):
       delay?delay.scenario:
+      journey.connection_update?.status==="backup"?"Later connection available in directions":
       board.first_bus_forecast?"Typical first bus "+arrivalText(journey.departure,board.first_bus_forecast.at)+(board.first_bus_forecast.connection_at_risk?" · change at risk":" · past GPS"):
       board.pickup_outlook?.connection_at_risk?"The first wait could make you miss the change":
       board.pickup_outlook && !board.pickup_outlook.median_at?"First pickup uncertain. Check the wait below.":
@@ -749,8 +770,18 @@ function choices() {
     }
     bottom.append(chain,element("span","subtle",serviceType));
     choice.append(top,bottom);
+    if (journey.connection_update) {
+      const note=journey.connection_update.status==="backup"?"Later connection available in directions.":
+        journey.connection_update.status==="replanned"?
+        "Updated for a likely missed change. See the earlier option in directions.":
+        "Only if you make the early connection. No later option found on this route.";
+      choice.append(element("div","unmapped-walk",note));
+      choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+note);
+    }
     if (journey.legs.some(leg=>leg.estimated)) {
-      const warning="Check the walk. Part of this journey has no mapped path.";
+      const walks=journey.legs.filter(l=>l.estimated);
+      const warning="Unmapped walk · about "+duration(walks.reduce((sum,l)=>sum+l.seconds,0))+
+        (walks.some(l=>l.possible_barrier)?". Possible barrier. Check access.":". Check the path.");
       choice.append(element("div","unmapped-walk",warning));
       choice.setAttribute("aria-label",(choice.getAttribute("aria-label") || "")+". "+warning);
     }
@@ -1234,6 +1265,23 @@ function otherExitChoices(panel,journey) {
   }
   panel.append(group);
 }
+function connectionDetails(panel,journey) {
+  const parent=ui.data?.journeys?.find(j=>j.earlier_journey===journey || j.backup_journey===journey);
+  if (!parent && !journey.connection_update) return;
+  const target=parent || journey.earlier_journey || journey.backup_journey;
+  const note=parent?(parent.backup_journey?"Later connection if you miss the early bus.":"Earlier option. Use it only if you can make the change."):connectionNote(journey);
+  panel.append(element("p","boarding-assumption",note));
+  if (!target) return;
+  const label=(parent?"Back to the main journey":journey.backup_journey?"See the later connection":"See the earlier connection if you catch it")+
+    " · arrive "+arrivalText(journey.departure,target.arrival);
+  panel.append(button(label,"text-btn",()=>{
+    details(target);
+    showRoute(target);
+    const title=$("details").querySelector("h3");
+    title.tabIndex=-1;
+    title.focus();
+  }));
+}
 function details(journey) {
   const box=$("details");
   box.replaceChildren();
@@ -1242,6 +1290,7 @@ function details(journey) {
   const conditional=journey.boarding_status==="only_if_bus_is_present";
   const clock=journey.boardingAlert?exactTime:timeText;
   panel.append(element("h3",null,conditional?"If you board this bus":journey.boardingAlert?"Later bus details":"Journey details"));
+  connectionDetails(panel,journey);
   const delay=delayedPickup(journey);
   if (delay) panel.append(element("p","boarding-assumption",delay.reason+" The times below assume the earlier pickup. "+delay.scenario));
   if (conditional) panel.append(element("p","boarding-assumption","This estimate assumes boarding at "+exactTime(journey.boardingAlert.ready_at)+
@@ -1354,9 +1403,27 @@ function details(journey) {
     if (leg.mode==="walk") {
       const accessNote=pedestrianAccessNote(leg);
       if (accessNote) body.append(element("p","leg-source",accessNote));
-      if (leg.estimated) body.append(walkChecks(checkWalk("Check this walk",leg.from,leg.to)));
+      if (leg.estimated) {
+        body.append(element("p","leg-source","Estimated walk. Atlas adds 30% to the straight-line distance and allows 4.5 km/h on foot. No street directions are available for this part."));
+        body.append(walkChecks(checkWalk("Check this walk",leg.from,leg.to)));
+      }
     }
     if (leg===firstBus && leg.from?.id && leg.route_id && !leg.boarding_estimate) body.append(platformArrival(leg));
+    if (leg.mode==="bus" && leg!==firstBus && leg.from?.id && !journey.boardingAlert) {
+      const retry=button("Missed this bus? Find another","text-btn missed-bus",()=>{
+        // The passenger is at the transfer platform. Never charge the first
+        // walk again or change an archived search to today's date.
+        const missed=Date.parse(leg.departure), now=Date.now();
+        const active=!ui.submitted?.replay && now>=Date.parse(journey.departure) &&
+          now<=Date.parse(journey.arrival)+4*3600000;
+        const next=Math.max(missed+1000,active?Math.ceil(now/1000)*1000:0);
+        setPoint("origin",leg.from);
+        setPoint("destination",ui.data.destination);
+        $("depart").value=new Date(next+330*60000).toISOString().slice(0,19);
+        searchJourney(true);
+      });
+      body.append(retry,element("p","leg-source","Already at "+leg.from.name+"? This starts a new search from that stop after the departure shown."));
+    }
     if (leg===firstBus && !conditional && !leg.boarding_estimate && journey.access_walk_seconds>0) {
       const margin=Math.round((Date.parse(leg.departure)-Date.parse(journey.departure))/1000)-journey.access_walk_seconds;
       if (margin>=0 && margin<=60) {
@@ -1402,9 +1469,16 @@ function serviceRows(services,reference) {
   }
   return list;
 }
-function planFromStopButton(stop) {
-  return button("Plan from this stop","text-btn",()=>{
+function planFromStopButton(stop, readyAt) {
+  return button(readyAt?"Search from here at "+arrivalText(ui.data.departure,readyAt):"Plan from this stop","text-btn",()=>{
     setPoint("origin",stop);
+    if (readyAt) {
+      // The API gives Delhi local time with its offset. Keep it even if the
+      // phone is in another timezone, or the walk crosses midnight.
+      $("depart").value=readyAt.slice(0,19);
+      searchJourney(true);
+      return;
+    }
     $("depart").focus();
     $("depart").scrollIntoView({block:"center",behavior:reducedMotion?"instant":"smooth"});
     showMessage("Set the time you expect to be at "+stop.name+", then choose Find journeys.");
@@ -1450,12 +1524,15 @@ function nearbyDirectChoices() {
   starts.hidden=!stops.length;
   if (stops.length) {
     const group=element("details","service-list");
-    group.append(element("summary",null,"Know a way to another nearby stop? ("+stops.length+")"),
-      element("p","boarding-context","Atlas couldn’t find a walk within your limit to these stops. The distances are straight lines. Roads or barriers may be in the way. Choose a stop you can reach and set the time you’ll be there."));
-    for (const {stop,straight_line_m} of stops) {
+    group.append(element("summary",null,"Nearby stops without walking directions ("+stops.length+")"),
+      element("p","boarding-context","Where you see a walking time, Atlas already checked buses from that stop. Allow extra time if you need a detour. A separate search from the stop starts after the walk."));
+    for (const {stop,straight_line_m,walk_seconds,distance_m,ready_at,warning} of stops) {
       const row=element("div","nearby-stop");
       row.append(element("strong",null,stop.name+" · stop "+stop.id),
-        element("p","leg-source",distanceText(straight_line_m)+" in a straight line"),planFromStopButton(stop));
+        element("p","leg-source",ready_at?
+          "About "+duration(walk_seconds)+" on foot ("+distanceText(distance_m)+"). "+warning:
+          distanceText(straight_line_m)+" in a straight line. No walk within the selected limits."));
+      if (ready_at) row.append(planFromStopButton(stop,ready_at));
       group.append(row);
     }
     starts.append(group);
@@ -1647,7 +1724,7 @@ async function searchJourney(submittedByRider=false) {
   const params={from,to,depart:depart+(depart.length===16?":00":"")+"+05:30",preference:$("route-order").value,limit:"5"};
   params.max_transfers=$("max-transfers").value;
   params.max_walk_m=$("walk-limit").value;
-  if ($("estimated-walks").checked) params.allow_estimated_walks="true";
+  params.allow_estimated_walks=String($("estimated-walks").checked);
   if (opens502Replay && depart>="2026-11-21T01:17" && depart<="2026-11-21T01:30") params.replay="nov21";
   return requestJourneys(params,submittedByRider);
 }

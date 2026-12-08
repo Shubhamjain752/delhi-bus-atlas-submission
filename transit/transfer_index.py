@@ -59,7 +59,8 @@ def build(router):
                 continue
             w = walking.route(a, b, max_distance_m=RADIUS)
             if w is None:
-                w = walking.gap_estimate(a, b, max_distance_m=RADIUS)
+                estimate = getattr(walking, "planning_estimate", None) or walking.gap_estimate
+                w = estimate(a, b, max_distance_m=RADIUS)
             if w and w["distance_m"] <= RADIUS:
                 neighbours.append((target, int(w["seconds"]), int(bool(w.get("estimated")))))
         platforms[stop] = neighbours

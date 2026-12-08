@@ -15,6 +15,10 @@ class Place(BaseModel):
 class OtherStartingStop(BaseModel):
     stop: Place
     straight_line_m: int
+    distance_m: int | None = None
+    walk_seconds: int | None = None
+    ready_at: AwareDatetime | None = None
+    warning: str | None = None
 
 
 class StopSuggestion(Place):
@@ -111,6 +115,7 @@ class Walk(Leg):
     mode: Literal["walk"]
     distance_m: int
     estimated: bool | None = Field(default=None, description="Distance estimate only. No mapped path or directions.")
+    possible_barrier: bool | None = Field(default=None, description="A crossing or access point may be missing. Arrival depends on finding a usable walk.")
     alternate_snap: bool | None = Field(default=None, description="A second nearby street joined this point to the walking network.")
     warning: str | None = None
     straight_line_m: float | None = None
@@ -264,11 +269,34 @@ class JourneySteps(BaseModel):
     legs: list[Annotated[Walk | Wait | Bus, Field(discriminator="mode")]]
 
 
-class Itinerary(JourneySteps):
+class ConnectionUpdate(BaseModel):
+    status: Literal["replanned", "backup", "no_replacement"]
+    change_number: int
+    delayed_stop: str
+    typical_pickup: AwareDatetime
+    board_by: AwareDatetime
+    missed_stop: str
+    missed_route: str
+    missed_departure: AwareDatetime
+    earlier_arrival: AwareDatetime
+    sighted_checks: int
+    samples: int
+    changes_rechecked: int
+    on_time_days: int
+    eligible_days: int
+
+
+class OriginalJourney(JourneySteps):
     boarding_options: list[JourneySteps] = Field(default_factory=list, description=(
         "Additional exits already included in this journey's forecast. At the final boarding platform, "
         "take the first eligible line across the main journey and these branches. Follow the exit and "
         "walk for that line. Each branch illustrates a complete historical scenario."))
+
+
+class Itinerary(OriginalJourney):
+    backup_journey: OriginalJourney | None = Field(default=None, description="Later alternative if a well-supported earlier pickup fails.")
+    connection_update: ConnectionUpdate | None = Field(default=None, description="Past pickups suggest a missed change. A replanned journey uses reachable dated services. With no_replacement the arrival depends on making the original change.")
+    earlier_journey: OriginalJourney | None = Field(default=None, description="Original, conditional journey if you catch the earlier bus. Excluded from the replacement arrival.")
 
 
 class SearchLimits(BaseModel):
@@ -385,7 +413,7 @@ class JourneyResult(BaseModel):
     walking_alternative: WalkingAlternative | None = None
     nearby_alighting_option: NearbyAlightingOption | None = Field(default=None, description="A ride ending near the destination with an uncertain final walk. Its arrival time refers to the bus stop.")
     direct_from_nearby_platforms: list[NearbyDirectDeparture] = Field(default_factory=list, description="Direct services from nearby platforms when the walk to board cannot be verified within the search limit. Times start at the boarding platform. These services are separate from the ranked door-to-door journeys.")
-    other_starting_stops: list[OtherStartingStop] = Field(default_factory=list, description="Nearby platforms without a walk in this search. Straight-line metres give proximity only. Start a new search at the chosen platform and supply your arrival time there.")
+    other_starting_stops: list[OtherStartingStop] = Field(default_factory=list, description="Nearby stops without mapped directions. When possible Atlas already includes the estimated walk in the search and gives the time you might reach the stop.")
     boarding_alerts: list[BoardingAlert] = Field(default_factory=list, description="Direct services whose fresh live estimate just precedes the rider’s platform arrival. These are excluded from feasible itineraries.")
     earlier_boarding_options: list[EarlierBoardingOption] = Field(default_factory=list, description="Upcoming direct departures before the mapped walk to board can finish. One upcoming departure per platform and line. Board only if you can reach that exact stop by its predicted departure; the planner does not time an alternative first mile.")
     warnings: list[str]

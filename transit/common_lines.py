@@ -45,7 +45,7 @@ def first_bus_forecast(history, days, cut, stop, routes, ready):
     """Typical wait when GPS recorded a bus. Keep missing coverage explicit.
 
     Eight hours covers the overnight gap without using the following night's
-    service. This independent pickup never shifts a dated connection.
+    service. If this pickup breaks a change, the router searches dated services again.
     """
     window = 8 * 3600
     waits = _observations(history, days, cut, stop, routes, ready, window)
