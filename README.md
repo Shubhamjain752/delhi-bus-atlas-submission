@@ -14,7 +14,7 @@ Near Pitam Pura, the old planner suggested taking the 971 and changing to the 76
 
 Atlas checks each change against earlier weekdays or weekends. It considers how often you could reach the next stop in time and how long you might wait if you arrived late. Open a journey to see the counts and try a later departure. Choose **Earliest arrival** to sort by the times shown.
 
-On 168 new searches the first choice changed 14 times. We could check the timing of the first change for both versions on 27 journeys. The number that looked too late fell from 13 to 11. In both improved cases the next bus took longer to appear. Treat the counts as a guide. Actual boarding and walking times remain unknown.
+On 168 new searches the first choice changed 14 times. We could check the timing of the first change for both versions on 27 journeys. The number that looked too late fell from 13 to 11. In both improved cases the next bus took longer to appear. Of the 11 remaining misses, eight could be explained by the wait for the first bus alone. Actual boarding and walking times remain unknown.
 
 [How the ranking works](docs/technical-note.md) · [What the API returns](docs/api.md#will-i-reach-the-next-stop-in-time) · [Results for the four earlier misses and 168 new searches](docs/transfer-risk.md)
 

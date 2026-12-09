@@ -45,6 +45,15 @@ Both versions found a bus journey for 164 searches. The new ranking recommended 
 
 Of the 14 previously late changes, two became reachable, one became impossible to check and 11 stayed late. None of the 14 became direct. The eight new direct trips replaced three changes that looked reachable and five we could not check. Counting every direct replacement as a saved connection would overstate the improvement.
 
+### Where the remaining 11 went wrong
+
+We replaced just the first pickup time with the GPS interval and kept the planned ride, transfer walk and 90 seconds to change. This tells us whether the first wait alone used up the time available.
+
+* **Eight were already too late at pickup.** At Dharamshila Hospital, the plan allowed about seven minutes to spare. The first suitable bus we could trace came about 68 minutes later than predicted (`risk-031`).
+* **Three needed a longer ride to explain the miss.** At Jhilmil Crossing, the first pickup was close to the prediction. The ride to the change took about 25 minutes longer than the itinerary allowed (`risk-115`).
+
+This comparison holds the printed ride time fixed even if a different eligible line came first. A gap in GPS could hide an earlier bus. The clearest priority is to improve the first wait and carry its uncertainty into the arrival estimate.
+
 ### Why a passenger can make the change and still lose time
 
 On 24 November at 5:20 p.m., the earlier planner suggested the 968 and 836 from Nirmal Vihar. The passenger would have reached the change after the time shown, yet GPS placed a suitable bus there roughly a minute and a half after they would have been ready. The new plan, on the 539 and 942, left plenty of time to change. The next suitable bus we could trace took about 25 minutes to appear. The simulated finish was nearly seven minutes later. See `risk-137` in the [trip results](transfer-results.csv).
@@ -119,6 +128,7 @@ From the repository root, with the [project dependencies](../README.md#run) inst
 python -m tools.transfer_risk_study --diagnostic summary docs/transfer-rechecks.csv
 python -m tools.transfer_risk_study summary docs/transfer-results.csv
 python -m tools.transfer_waits summary docs/transfer-waits.csv
+python -m tools.transfer_waits explain
 ```
 
 To repeat the route searches, run the planner locally with the checked-in data and no live feed. The command below compares the first journey, change history and ranking decision against the saved results for all 172 requests. Add `--sample` for the four earlier misses, every revised first choice and a sample of other requests.

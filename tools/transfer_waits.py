@@ -1,5 +1,6 @@
 """Secondary check of time to the next observed bus. Never treats a missing bus as a zero wait."""
 import argparse
+from collections import Counter
 import csv
 from datetime import datetime
 import json
@@ -7,7 +8,34 @@ from pathlib import Path
 from statistics import median
 
 from tools.december_panel import score_one
-from tools.transfer_risk_study import ARMS, DOC, FEED, ROOT, cases, evidence_file, forecasts, read
+from tools.transfer_risk_study import ARMS, DOC, FEED, ROOT, cases, change, evidence_file, forecasts, read
+
+
+def late_change(row, plan):
+    """Could the first pickup alone exhaust the time available for the printed ride?"""
+    if not row["pickup_lo_s"] or not row["pickup_hi_s"]:
+        return "unknown pickup"
+    first, onward = plan["legs"][:2]
+    ride = datetime.fromisoformat(first["arrival"]) - datetime.fromisoformat(first["departure"])
+    deadline = datetime.fromisoformat(onward["departure"]) - datetime.fromisoformat(row["depart"])
+    last = deadline.total_seconds() - ride.total_seconds() - plan["transfer_walks"][0] - 90
+    if float(row["pickup_lo_s"]) > last:
+        return "pickup alone too late"
+    if float(row["pickup_hi_s"]) <= last:
+        return "needed longer ride to explain miss"
+    return "pickup interval straddles cutoff"
+
+
+def explain():
+    saved = forecasts(DOC / "transfer-forecasts.jsonl.gz", cases(False))
+    counts = Counter()
+    for row in read(DOC / "transfer-results.csv"):
+        if row["planner"] == "new" and change(row) == "late":
+            plan = saved[row["id"], "new"][0]
+            cause = late_change(row, plan)
+            counts[cause] += 1
+            print(row["id"], cause)
+    print(dict(counts))
 
 
 def first_wait(trace, status, walk):
@@ -85,8 +113,11 @@ if __name__ == "__main__":
     for name in ("october", "november", "december"):
         s.add_argument("--" + name, type=Path, required=True)
     sub.add_parser("summary").add_argument("results", type=Path)
+    sub.add_parser("explain", help="Check the first pickups on the remaining late changes")
     args = parser.parse_args()
     if args.command == "score":
         score(args)
+    elif args.command == "explain":
+        explain()
     else:
         summary(args.results)

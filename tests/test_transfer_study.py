@@ -4,10 +4,24 @@ from datetime import datetime
 import json
 
 from tools.transfer_risk_study import ARMS, DOC, calibration, cases, forecasts, paired, read
-from tools.transfer_waits import first_wait
+from tools.transfer_waits import first_wait, late_change
 
 
 class TransferStudyTest(unittest.TestCase):
+    def test_pickup_diagnosis_uses_both_bounds_walk_and_allowance(self):
+        plan = dict(legs=[dict(departure="2026-10-26T23:55:00+05:30",
+                               arrival="2026-10-27T00:05:00+05:30"),
+                          dict(departure="2026-10-27T00:10:00+05:30")], transfer_walks=[30])
+
+        def reason(lo, hi):
+            row = dict(depart="2026-10-26T23:50:00+05:30", pickup_lo_s=lo, pickup_hi_s=hi)
+            return late_change(row, plan)
+
+        self.assertEqual(reason("481", "500"), "pickup alone too late")
+        self.assertEqual(reason("470", "480"), "needed longer ride to explain miss")
+        self.assertEqual(reason("480", "481"), "pickup interval straddles cutoff")
+        self.assertEqual(reason("", ""), "unknown pickup")
+
     def test_next_bus_wait_preserves_uncertainty(self):
         trace = [dict(alight_lower=100, alight_upper=110), dict(board_lower=270, board_upper=280)]
         self.assertEqual(first_wait(trace, "same_bus_exit_unobserved", 60), (10, 30))
