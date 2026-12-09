@@ -1,5 +1,7 @@
 # Can a passenger reach the next bus?
 
+This report describes the 8 December version. The [follow-up study](transfer-risk.md) revisits the four late changes below and tests the new ranking on separate journeys.
+
 Atlas now estimates the walk when a street is missing from the map. It also checks whether the usual pickup time leaves enough time to change buses. We found more journeys and could warn passengers about risky changes. The GPS evidence so far does **not** show that fewer connections were missed.
 
 ## How the latest version compared on 112 new journeys

@@ -2,6 +2,8 @@
 
 ## Where to begin
 
+For connection risk, start with [the comparison](docs/transfer-risk.md), [the ranking code](transit/transfer_risk.py) and [the study tool](tools/transfer_risk_study.py). Keep the four diagnostic cases separate from the reserved trips. Compare recommendations on the same dates, count missing observations separately and distinguish reaching a platform by a deadline from actual boarding. Run the transfer risk browser check against the deployment package and the public URL.
+
 For the December planner, start with [the transfer search](docs/bus-changes.md), [how Atlas compares stops](docs/technical-note.md#choosing-a-platform-and-an-exit-together) and [the latest comparison](docs/december-comparison.md). The video and original field forecasts describe the November competition build.
 
 When changing the number of buses or the walking map, check `transit/changes.py`, `transit/transfer_index.py` and `tests/test_multi_change.py`. Run `python tools/build_transfer_index.py` after a walking change. Keep each directed transfer walk, the 90-second allowance and the service date through every round. Never score a nearby stop example as a full journey. Keep distance estimates separate from mapped walks and GPS inference separate from sightings. The [Promon audit](docs/promon-verification-audit.md) shows why these choices matter.

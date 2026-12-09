@@ -25,7 +25,25 @@ The main arrival is one representative journey from past days. An alternative sh
 
 ## When the next bus looks hard to catch
 
-In Recommended mode (`preference=balanced`), display `selection_note` if present. It explains why a different journey moved to the top when the usual pickup or the backup would make the original choice slower. Atlas compares up to five choices even when you ask for just one. A historical delay affects this comparison only. The times in each journey still describe an actual sequence of planned services.
+In Recommended mode (`preference=balanced`), display `selection_note` if present. It explains why the first choice changed. Even when you ask for one journey, Atlas compares up to five. The printed times describe the services in the directions. A comparison using older GPS records can change their order.
+
+### Will I reach the next stop in time?
+
+Read `transfer_risk` on the journey. Each entry describes one change in travel order. For example, if 9 of 16 comparable days gave the traveller enough time to change, `probability` is 0.5625. Display the counts with the estimate. GPS cannot tell whether the passenger boarded or whether the next bus left on time.
+
+| Field | What the passenger should understand |
+| --- | --- |
+| `stop`, `route`, `departure` | Where to change, which bus to look for and when it is due |
+| `on_time_days`, `checked_days`, `eligible_days` | Days with enough time, days we could assess and all comparable days. A missing day stays unknown. |
+| `probability` | Fraction ready by the time shown. Null when fewer than four days or fewer than half the eligible days had enough records. |
+| `recovery_days`, `recovery_delay_seconds` | On late days with another suitable sighting, how many such days there were and the average delay from the advertised departure to that sighting |
+| `late_ready_at` | Optional example for a backup search. Use this dated time, the next bus leg’s starting platform and the original destination. It already includes the transfer walk and boarding allowance. |
+
+A missing `transfer_risk` can mean a direct trip, unavailable history or a journey with dated bus evidence that takes precedence. Treat it as unknown for a change. Never display it as 100%.
+
+When this check changes the first recommendation, `risk_comparison` compares only days with evidence for both options at every boarding stop. It counts days when at least one change would have been too late on each option. This can be a smaller sample than the individual change counts. `median_delay_seconds` describes how much later the recommended journey would typically finish, counting early arrivals as zero delay. It does not move any departure. Earliest arrival shows the same evidence without using it to change the order.
+
+[How we tested the ranking](transfer-risk.md)
 
 Read the main journey as a whole. Never add a delay to the first ride and leave the change untouched. If the usual pickup would miss the next bus, Atlas searches for a later service. It uses the same forecast cutoff, walks between platforms, boarding allowance and service calendar. Read `connection_update.status` when present.
 

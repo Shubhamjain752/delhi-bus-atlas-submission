@@ -18,7 +18,7 @@ from pathlib import Path
 from .schedule import cache_schedule, rows
 from .preferences import balanced_selection, show_alternatives
 from .changes import extend, total_walk, walks
-from . import connections, transfer_index
+from . import connections, transfer_index, transfer_risk
 from .boarding import PlatformPath
 from .boarding_history import BoardingHistory, BoardingForecast
 
@@ -932,6 +932,7 @@ class _Query:
         if policy is not None:
             show_alternatives(plans, policy)
             ordered = connections.order_for_pickup(plans)
+            ordered = transfer_risk.assess(ordered, self.boarding_forecast, self.buffer, rank=True)
             if ordered is not plans:
                 # The old walking comparison used positions relative to a different winner.
                 policy = {"primary_count": min(3, len(ordered))}
@@ -942,6 +943,8 @@ class _Query:
                     policy = {}
                 policy["primary_count"] = min(3,len(plans))
                 self.limit = requested_limit
+        else:
+            transfer_risk.assess(plans, self.boarding_forecast, self.buffer, rank=False)
         warnings = []
         if plans and plans[0].get("connection_update", {}).get("status") == "no_replacement":
             warnings.append("The first journey depends on an early bus. Atlas found no later connection within your search limits.")

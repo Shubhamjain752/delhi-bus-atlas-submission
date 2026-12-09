@@ -1,5 +1,7 @@
 # How Atlas finds a journey with several changes
 
+Atlas also checks how often there was enough time to change buses on comparable days. [See the four journeys that led to this change and the test on 168 more trips](transfer-risk.md).
+
 Suppose your first bus reaches a junction at 9:10. The next bus leaves at 9:13 from a stop across the junction. If the mapped walk takes two minutes, Atlas allows another 90 seconds to board. You would be ready at 9:13:30. The planner must try a later bus or a different connection. It repeats that calculation at every change, then adds the walk from the last stop to your destination.
 
 The November version stopped after one change. That was an implementation choice in the [original router](https://github.com/Shubhamjain752/delhi-bus-atlas-submission/blob/c001df8/transit/router.py). There was no passenger or competition requirement for that limit. The map now offers direct buses or up to one, two or three changes. The default allows four buses. Reducing this limit is useful if you have luggage, are travelling with children or want fewer opportunities to miss a connection.

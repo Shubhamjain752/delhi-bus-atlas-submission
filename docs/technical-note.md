@@ -1,6 +1,34 @@
 # How Delhi Bus Atlas computes a journey
 
-The [latest journey comparison](connection-study.md) separates three questions. Did Atlas find a route? Could we trace its buses? When we could, how close were the times?
+The [latest journey comparison](transfer-risk.md) checks how often a passenger could reach a change in time. The [earlier comparison](connection-study.md) covers walking estimates and replacement buses.
+
+## Why a direct bus can move ahead of a faster connection
+
+Imagine that changing buses saves ten minutes if everything runs on time. Missing the connection costs half an hour. A passenger who misses it half the time loses 15 minutes on average. The direct bus then looks attractive.
+
+Atlas repeats each shortlisted journey on comparable weekdays or weekends, using the historical bus sightings available when the search was made. It follows one date through all the changes. If the first bus arrived late on a particular Monday, Atlas looks for the next usable bus that same Monday. This preserves delays that affect several services together.
+
+```mermaid
+flowchart TD
+    start["Leave at the requested time and walk to the first stop"] --> seen{"Did GPS see a suitable bus after the walk?"}
+    seen -->|No| unknown["Leave the missing part unknown"]
+    seen -->|Yes| ride["Add the estimated ride for that line"]
+    ride --> change{"Another bus needed?"}
+    change -->|No| finish["Add the final walk and compare the arrival with the plan"]
+    change -->|Yes| ready["Add the walk between stops and 90 seconds to change"]
+    ready --> check["Record whether the passenger was ready by the advertised departure"]
+    check --> next{"Did GPS see an eligible onward bus after that time of readiness?"}
+    next -->|Yes| ride
+    next -->|No| unknown
+```
+
+For each change, Atlas divides the days with enough time by the days it could assess. It withholds the percentage when there are fewer than four usable days or less than half the comparable dates. The ride duration and walking pace remain estimates. A late second bus might still be catchable.
+
+Recommended compares options on dates with sightings at every boarding stop for both. It adds the average delay to each planned duration, counting early finishes as zero delay. This accounts for how often a change is too tight and how much time the next available service could cost. It checks all changes together so a single bad day counts once. A direct route still pays for a late first bus.
+
+An alternative must reduce the frequency of late changes. Atlas keeps the original if the alternative costs over 10% more time after allowing for delays. More walking or more changes must save at least 10%. The planner retains its checks for uncertain crossings, missing replacements and recent evidence for a specific bus. These rules select the first recommendation from a limited set. They cannot guarantee the fastest trip in Delhi.
+
+[Ranking code](../transit/transfer_risk.py) · [API fields](api.md#will-i-reach-the-next-stop-in-time)
 
 Atlas compares the whole journey from the first walk to the destination. The timetable tells it which services to consider. The walking map determines which platforms the passenger can reach. Recorded bus movements help estimate the ride between stops. [Illustrated technical note (PDF)](../submission/02-technical-note.pdf)
 

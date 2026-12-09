@@ -826,6 +826,16 @@ function choices() {
       pickupNote=note;
       choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+note);
     }
+    const risks=journey.transfer_risk || [];
+    if (risks.length) {
+      const known=risks.filter(r=>r.probability!=null).sort((a,b)=>a.probability-b.probability);
+      const r=known[0];
+      const text=r
+        ? "We estimate there was time to change to "+r.route+" on "+r.on_time_days+" of "+r.checked_days+" past days with enough data."+(known.length<risks.length?" Other changes have limited data.":"")
+        : "Too little GPS history to judge the change.";
+      choice.append(element("div","choice-boarding transfer-chance",text));
+      choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+text);
+    }
     if (journey.selection_note) {
       choice.append(element("div","choice-boarding",journey.selection_note));
       choice.setAttribute("aria-label",choice.getAttribute("aria-label")+". "+journey.selection_note);
@@ -1413,18 +1423,39 @@ function details(journey) {
     }
     if (leg===firstBus && leg.from?.id && leg.route_id && !leg.boarding_estimate) body.append(platformArrival(leg));
     if (leg.mode==="bus" && leg!==firstBus && leg.from?.id && !journey.boardingAlert) {
-      const retry=button("Missed this bus? Find another","text-btn missed-bus",()=>{
+      const restartAt=fromTime=>{
         // The passenger is at the transfer platform. Never charge the first
         // walk again or change an archived search to today's date.
         const missed=Date.parse(leg.departure), now=Date.now();
         const active=!ui.submitted?.replay && now>=Date.parse(journey.departure) &&
           now<=Date.parse(journey.arrival)+4*3600000;
-        const next=Math.max(missed+1000,active?Math.ceil(now/1000)*1000:0);
+        const next=Math.max(fromTime,missed+1000,active?Math.ceil(now/1000)*1000:0);
         setPoint("origin",leg.from);
         setPoint("destination",ui.data.destination);
         $("depart").value=new Date(next+330*60000).toISOString().slice(0,19);
         searchJourney(true);
-      });
+      };
+      const risk=journey.transfer_risk?.find(r=>r.departure===leg.departure && r.route===leg.route);
+      if (risk) {
+        const gap=risk.eligible_days-risk.checked_days;
+        let text=risk.probability==null
+          ? "We have too few comparable days to estimate this change."
+          : "We estimate you could have reached "+leg.from.name+" by "+arrivalText(journey.departure,leg.departure)+" on "+risk.on_time_days+" of "+risk.checked_days+" past days with usable GPS ("+Math.round(100*risk.probability)+"%). We allow time for the ride, the walk and the change. This estimate can be optimistic. Either bus could run early or late.";
+        if (gap) text+=" We lacked enough records for "+gap+" other "+(gap===1?"day.":"days.");
+        if (risk.recovery_days) {
+          text+=" On "+risk.recovery_days+(risk.recovery_days===1?" late day":" late days")+
+            ", GPS showed another listed bus after you could have reached the stop. "+
+            (risk.recovery_days===1?"It was about ":"On average that was about ")+
+            Math.round(risk.recovery_delay_seconds/60)+" minutes after the departure shown.";
+        }
+        body.append(element("p","boarding-assumption transfer-history",text));
+        if (risk.late_ready_at) {
+          const at=arrivalText(journey.departure,risk.late_ready_at);
+          body.append(element("p","leg-source","If you arrive late, try a new search from this stop. The example time comes from days when the change was too tight."),
+            button("Check buses from "+leg.from.name+" at "+at,"text-btn late-search",()=>restartAt(Date.parse(risk.late_ready_at))));
+        }
+      }
+      const retry=button("Missed this bus? Find another","text-btn missed-bus",()=>restartAt(0));
       body.append(retry,element("p","leg-source","Already at "+leg.from.name+"? This starts a new search from that stop after the departure shown."));
     }
     if (leg===firstBus && !conditional && !leg.boarding_estimate && journey.access_walk_seconds>0) {

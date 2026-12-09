@@ -23,7 +23,8 @@ def check(j):
     assert sum(l["seconds"]>=90 and l["mode"]=="wait" and l.get("transfer_buffer_seconds")==90 for l in j["legs"])==j["transfers"]
     for branch in j.get("boarding_options",[]):check(branch)
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True)
+    options={} if Path(pw.chromium.executable_path).exists() else {"channel":"chrome"}
+    browser=pw.chromium.launch(headless=True,**options)
     page=browser.new_page(viewport=dict(width=390,height=844))
     page.set_default_timeout(160000)
     page.add_init_script("window.__openedMaps=[]; window.open=(url)=>window.__openedMaps.push(url)")
@@ -42,7 +43,7 @@ with sync_playwright() as pw:
     spec=page.request.get(url+"/openapi.json").json()
     params={x["name"]:x["schema"] for x in spec["paths"]["/journeys"]["get"]["parameters"]}
     assert params["max_transfers"]["maximum"]==params["max_transfers"]["default"]==3
-    assert params["allow_estimated_walks"]["default"] is False
+    assert params["allow_estimated_walks"]["default"] is True
     a,b,t=cases["multi"]
     for name,value in [("from",a),("to",b),("depart",t[:16])]:
         page.locator('#example [name="'+name+'"]').fill(value)
@@ -65,13 +66,16 @@ with sync_playwright() as pw:
     check(route)
     print("Published example",route["arrival"])
     assert page.locator("#max-transfers").input_value()=="3"
-    assert not page.locator("#estimated-walks").is_checked()
+    assert page.locator("#estimated-walks").is_checked()
     with page.expect_response(lambda r:"/journeys?" in r.url and r.request.method=="GET") as res:
         page.goto(url+"/?example=ghitorni")
-    four=res.value.json()["journeys"][0]
-    assert four["transfers"]==3 and four["arrival"][11:16]=="11:09"
-    check(four)
-    print("Three-change example",four["arrival"])
+    # With walking estimates enabled, a shorter one-change trip is possible.
+    # The mapped-only search below still exercises all three changes.
+    short=res.value.json()["journeys"][0]
+    assert short["transfers"]==1 and short["arrival"][11:16]=="10:46"
+    assert any(l.get("estimated") for l in short["legs"])
+    check(short)
+    print("Ghitorni with estimated walks",short["arrival"])
     for name,cap in [("multi",3),("multi",2),("multi",1),("multi",0),("three",3),("partial",3),("estimated",3)]:
         if name not in cases:continue
         a,b,t=cases[name]
@@ -95,7 +99,8 @@ with sync_playwright() as pw:
         if name=="multi" and cap==2:assert any(j["transfers"]==2 for j in data["journeys"])
         if name=="multi" and cap==3:
             assert [j["transfers"] for j in data["journeys"][:2]]==[2,1]
-        if name=="three":assert any(j["transfers"]==3 for j in data["journeys"])
+        if name=="three":
+            assert any(j["transfers"]==3 and j["arrival"][11:16]=="11:09" for j in data["journeys"])
         if name=="partial":
             assert not data["journeys"] and data["nearby_stop_service"]
             assert page.locator("#stop-service").is_visible()

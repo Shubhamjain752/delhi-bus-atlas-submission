@@ -2,13 +2,23 @@
 
 Delhi Bus Atlas plans trips on Delhi’s existing bus routes, including the time you spend walking and waiting. Give it two places and a departure time. Atlas uses the city’s timetable, bus GPS and a street map to show which bus you can reach, whether a change is worth making and when you could arrive.
 
-**[Plan a journey](https://iitboys-delhi-bus-atlas.vercel.app/) · [Latest comparison with Raftaar and Promon](docs/connection-study.md) · [Run locally](#run) · [API guide](docs/api.md)**
+**[Plan a journey](https://iitboys-delhi-bus-atlas.vercel.app/) · [Latest comparison with Raftaar and Promon](docs/transfer-risk.md) · [Run locally](#run) · [API guide](docs/api.md)**
 
 Built by **Team IITBOYS** for Problem 1 of the Delhi Transport Stack Hackathon 2026. [Proposal](submission/01-proposal.pdf) · [Illustrated technical note](submission/02-technical-note.pdf) · [Validation report](submission/05-validation.pdf)
 
 The [69-second video](submission/03-demo-recut.mp4) and PDFs document the competition entry and earlier tests. The planner has changed since then. The [current technical note](docs/technical-note.md) explains how it works today.
 
-## What changed in the latest version
+## Will I have time to change buses?
+
+Near Pitam Pura, the old planner suggested taking the 971 and changing to the 761. On seven of the 16 weekdays we could check, the first ride would have left too little time for that change. Atlas now suggests walking about ten minutes to take the 761 directly. You can still see the two-bus option.
+
+Atlas checks each change against earlier weekdays or weekends. It considers how often you could reach the next stop in time and how long you might wait if you arrived late. Open a journey to see the counts and try a later departure. Choose **Earliest arrival** to sort by the times shown.
+
+On 168 new searches the first choice changed 14 times. We could check the timing of the first change for both versions on 27 journeys. The number that looked too late fell from 13 to 11. In both improved cases the next bus took longer to appear. Treat the counts as a guide. Actual boarding and walking times remain unknown.
+
+[How the ranking works](docs/technical-note.md) · [What the API returns](docs/api.md#will-i-reach-the-next-stop-in-time) · [Results for the four earlier misses and 168 new searches](docs/transfer-risk.md)
+
+## Earlier work on walking and replacement buses
 
 Atlas now includes a walking time when the street map has a gap. For example, it allows about five minutes for a stop 300 metres away in a straight line. The journey carries a warning because a crossing or entrance may be missing. You can ask for mapped walks only.
 
@@ -48,7 +58,7 @@ On 168 new searches, GPS could check 103 first pickups, up from 90. On the 89 we
 
 Try limiting the search to one bus change. Then allow two or three and see whether the extra change saves enough time to be worthwhile. [How Atlas checks each connection](docs/bus-changes.md)
 
-For a longer example, [travel from near Vigyan Bhawan to Ghitorni](https://iitboys-delhi-bus-atlas.vercel.app/?example=ghitorni). Both examples show forecasts. The GPS records could not establish a passenger’s arrival time.
+For a longer example, [travel from near Vigyan Bhawan to Ghitorni](https://iitboys-delhi-bus-atlas.vercel.app/?example=ghitorni). With estimated walks, Atlas can suggest one change. Switch off estimated walks and search again to see why the mapped route takes three changes. Both examples show forecasts. The GPS records could not establish a passenger’s arrival time.
 
 When the map has a gap, Atlas includes a rough walking time by default. Check the crossing before you rely on it. If you prefer to see only complete mapped walks, turn off the estimate before searching. [How Atlas estimates a missing walk](docs/walking.md)
 

@@ -252,7 +252,38 @@ class PlatformComparison(BaseModel):
     median_seconds: int = Field(ge=0, description="Typical total duration across those dates, including walks, waits and changes. Used for ranking only.")
 
 
+class TransferRisk(BaseModel):
+    """Readiness for the advertised change, using past pickups and estimated rides and walks."""
+    change_number: int
+    stop: str
+    route: str
+    departure: AwareDatetime
+    eligible_days: int
+    checked_days: int
+    on_time_days: int
+    probability: float | None = Field(ge=0, le=1, description=(
+        "Share of checked dates on which the passenger could reach the platform by the time shown. "
+        "Null when too few dates are available. This cannot confirm boarding."))
+    recovery_days: int
+    recovery_delay_seconds: int | None = Field(description=(
+        "On late days with another sighting, average time from the advertised departure "
+        "to the next eligible sighting after the passenger could reach the platform."))
+    late_ready_at: AwareDatetime | None = Field(description=(
+        "Example time to try a backup search, based on the median late arrival at this platform."))
+
+
+class RiskComparison(BaseModel):
+    days: int
+    previous_late_days: int
+    late_days: int
+    median_delay_seconds: int = Field(description=(
+        "Median delay in seconds for the recommended option on shared dates. "
+        "Early simulated finishes contribute zero."))
+
+
 class JourneySteps(BaseModel):
+    transfer_risk: list[TransferRisk] | None = None
+    risk_comparison: RiskComparison | None = None
     selection_note: str | None = Field(default=None, description="Why a more dependable pickup or connection moved this journey to first place.")
     departure: AwareDatetime = Field(description="Requested time to leave the origin.")
     arrival: AwareDatetime = Field(description="Estimated arrival at the destination after the final walk.")
